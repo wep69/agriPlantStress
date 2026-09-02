@@ -36,12 +36,9 @@ Depends:
 Imports:
     S7 (>= 0.2.2),
     cli (>= 3.6.0),
-    methods,
-    stats,
-    utils
+    methods
 Suggests:
     yardstick,
-    vip,
     DALEX,
     torch,
     xgboost,
