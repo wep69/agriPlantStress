@@ -306,6 +306,11 @@ reference:
   - AgriExplanation
   - AgriModelCard
 
+- title: "S3 compatibility"
+  desc: S3 methods for S7 classes.
+  contents:
+  - agriPlantStress-s3
+
 articles:
 - title: "Workflow and foundations"
   navbar: ~
