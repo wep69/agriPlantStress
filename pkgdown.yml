@@ -1,0 +1,27 @@
+pandoc: 3.8.3
+pkgdown: 2.2.1
+pkgdown_sha: ~
+articles:
+  v00-consolidated-scientific-workflow: v00-consolidated-scientific-workflow.html
+  v01-design-provenance: v01-design-provenance.html
+  v01a-integrated-foundations-legacy: v01a-integrated-foundations-legacy.html
+  v02-instruments-qc: v02-instruments-qc.html
+  v03-chlorophyll-falker: v03-chlorophyll-falker.html
+  v04-pam-fluorescence: v04-pam-fluorescence.html
+  v05-ojip-jip-test: v05-ojip-jip-test.html
+  v06-irga-gas-exchange: v06-irga-gas-exchange.html
+  v07-water-relations: v07-water-relations.html
+  v08-thermal-flir-cwsi: v08-thermal-flir-cwsi.html
+  v09-rgb-thermal-pairing: v09-rgb-thermal-pairing.html
+  v10-nutrition-salinity: v10-nutrition-salinity.html
+  v11-dris-diagnosis: v11-dris-diagnosis.html
+  v12-cnd-coda: v12-cnd-coda.html
+  v13-dris-cnd-comparison: v13-dris-cnd-comparison.html
+  v14-spectroscopy-hsi: v14-spectroscopy-hsi.html
+  v15-wavelet-fusion-multistress: v15-wavelet-fusion-multistress.html
+  v16-ml-validation: v16-ml-validation.html
+  v17-calibration-conformal-xai: v17-calibration-conformal-xai.html
+last_built: 2026-09-02T21:13Z
+urls:
+  reference: https://wep69.github.io/agriPlantStress/reference
+  article: https://wep69.github.io/agriPlantStress/articles
