@@ -1,0 +1,5 @@
+authors,year,title,source,verification_source_1,verification_source_2
+R Core Team,2026,"Writing R Extensions, R 4.6.1",R manuals,CRAN official manual,R Core Team
+Citation File Format project,2026,Citation File Format 1.2.0,CFF documentation,official CFF site,official format
+CodeMeta Project,2026,"CodeMeta User Guide, context 3.1",CodeMeta documentation,official CodeMeta site,official project
+CRAN,2026,CRAN Repository Policy,CRAN,official CRAN policy,official repository

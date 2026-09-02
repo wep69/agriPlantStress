@@ -1,0 +1,14 @@
+instrument_type,profile,scope,variables,input_format,lifecycle
+chlorophyll_meter,generic_spad,SPAD-502Plus compatible profile,SPAD/relative chlorophyll index,csv/manual,stable
+pam_fluorometer,generic_pam,MINI-PAM-II / PAM-family profile,"Fo,Fm,Fv/Fm,Fs,Fm',Y(II),NPQ,qP,qL,ETR",csv/text,stable
+ojip_fluorometer,generic_ojip,Handy PEA+/Pocket PEA/FluorPen export profile,fast OJIP trace and JIP-test inputs,csv/xlsx export,stable
+irga,licor,LI-6800 / LI-6400-style tabular profile,"A,gs,E,Ci,Ca,VPD,Tleaf,PPFD",csv/txt,stable
+porometer,generic_porometer,leaf porometer profile,"gs,E,VPD,Tleaf",csv/manual,stable
+pressure_chamber,generic_pressure_chamber,Scholander-type chamber,leaf/stem water potential,csv/manual,stable
+thermal_camera,flir_radiometric,FLIR radiometric export profile,temperature matrix + emissivity/environment metadata,CSV/TIFF/RJPEG*,stable CSV/TIFF; experimental RJPEG
+rgb_camera,generic_rgb,DSLR/mirrorless/smartphone,RGB image + EXIF,jpg/png/tiff,stable
+multispectral,generic_multispectral,multiband proximal/UAV,reflectance bands,tiff/cube,planned
+hyperspectral,envi_hsi,ENVI BIL/BIP/BSQ-style cube,spectral-spatial reflectance,hdr+binary/tiff,planned
+spectroradiometer,generic_spectrum,leaf/canopy spectrum,reflectance vs wavelength,csv/txt,stable
+lab_nutrition,generic_lab,"ICP/OES, elemental analyzer or validated lab export","N,P,K,Ca,Mg,S,Na,Cl etc.",csv/xlsx,stable
+ec_meter,generic_ec,substrate/solution EC meter,electrical conductivity,csv/manual,stable

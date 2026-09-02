@@ -1,0 +1,9 @@
+authors,year,title,source,volume,issue,pages_or_article,doi,verification_source_1,verification_source_2
+"Roberts, David R.; Bahn, Volker; Ciuti, Simone; Boyce, Mark S.; Elith, Jane; Guillera-Arroita, Gurutzeta; et al.",2017,"Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure",Ecography,40,8,913-929,10.1111/ecog.02881,Wiley DOI metadata,independent bibliographic index
+"Valavi, Roozbeh; Elith, Jane; Lahoz-Monfort, José J.; Guillera-Arroita, Gurutzeta",2019,blockCV: an R package for generating spatially or environmentally separated folds for k-fold cross-validation of species distribution models,Methods in Ecology and Evolution,10,2,225-232,10.1111/2041-210X.13107,Wiley publisher,CRAN/package documentation
+"Angelopoulos, Anastasios N.; Bates, Stephen",2023,Conformal Prediction: A Gentle Introduction,Foundations and Trends in Machine Learning,16,4,494-591,10.1561/2200000101,publisher DOI metadata,arXiv/background record
+"Niculescu-Mizil, Alexandru; Caruana, Rich",2005,Predicting Good Probabilities with Supervised Learning,Proceedings of the 22nd International Conference on Machine Learning,,,625-632,10.1145/1102351.1102430,ACM Digital Library,independent citation index
+"Molnar, Christoph",2022,Interpretable Machine Learning,"Book, 2nd edition",,,,,author publication,open online book
+"Biecek, Przemyslaw",2018,DALEX: Explainers for Complex Predictive Models in R,Journal of Machine Learning Research,19,84,1-5,,JMLR article page,CRAN package citation
+"Lundberg, Scott M.; Lee, Su-In",2017,A Unified Approach to Interpreting Model Predictions,Advances in Neural Information Processing Systems,30,,,,NeurIPS proceedings,arXiv 1705.07874
+"Mitchell, Margaret; Wu, Simone; Zaldivar, Andrew; Barnes, Parker; Vasserman, Lucy; Hutchinson, Ben; et al.",2019,Model Cards for Model Reporting,Proceedings of FAT* 2019,,,220-229,10.1145/3287560.3287596,ACM Digital Library,Google Research publication

@@ -1,0 +1,96 @@
+TY  - JOUR
+AU  - Ram, Billy G.
+AU  - Oduor, Peter
+AU  - Igathinathane, C.
+AU  - Howatt, Kirk
+AU  - Sun, Xin
+PY  - 2024
+TI  - A systematic review of hyperspectral imaging in precision agriculture: Analysis of its current state and future prospects
+JO  - Computers and Electronics in Agriculture
+VL  - 222
+SP  - 109037
+DO  - 10.1016/j.compag.2024.109037
+ER  - 
+
+TY  - JOUR
+AU  - Sanaeifar, Alireza
+AU  - Yang, Ce
+AU  - de la Guardia, Miguel
+AU  - Zhang, Wenkai
+AU  - Li, Xiaoli
+AU  - He, Yong
+PY  - 2023
+TI  - Proximal hyperspectral sensing of abiotic stresses in plants
+JO  - Science of the Total Environment
+VL  - 861
+SP  - 160652
+DO  - 10.1016/j.scitotenv.2022.160652
+ER  - 
+
+TY  - JOUR
+AU  - Zhang, Kun
+AU  - Yan, Fangfang
+AU  - Liu, Ping
+PY  - 2024
+TI  - The application of hyperspectral imaging for wheat biotic and abiotic stress analysis: A review
+JO  - Computers and Electronics in Agriculture
+VL  - 221
+SP  - 109008
+DO  - 10.1016/j.compag.2024.109008
+ER  - 
+
+TY  - JOUR
+AU  - Faqeerzada, Mohammad Akbar
+AU  - Kim, Hangi
+AU  - Kim, Moon S.
+AU  - Baek, Insuck
+AU  - Chan, Diane E.
+AU  - Cho, Byoung-Kwan
+PY  - 2025
+TI  - Hyperspectral imaging VIS-NIR and SWIR fusion for improved drought-stress identification of strawberry plants
+JO  - Computers and Electronics in Agriculture
+VL  - 237
+IS  - C
+SP  - 110702
+DO  - 10.1016/j.compag.2025.110702
+ER  - 
+
+TY  - BOOK
+AU  - Percival, Donald B.
+AU  - Walden, Andrew T.
+PY  - 2000
+TI  - Wavelet Methods for Time Series Analysis
+JO  - Cambridge Series in Statistical and Probabilistic Mathematics
+VL  - 4
+SP  - 622 p.
+DO  - 10.1017/CBO9780511841040
+ER  - 
+
+TY  - COMP
+AU  - Ramirez-Lopez, Leonardo
+AU  - Stevens, Antoine
+PY  - 2026
+TI  - prospectr: Miscellaneous Functions for Processing and Sample Selection of Spectroscopic Data
+JO  - R package
+VL  - 0.2.11
+DO  - 10.32614/CRAN.package.prospectr
+ER  - 
+
+TY  - COMP
+AU  - Beleites, Claudia
+AU  - et al.
+PY  - 2025
+TI  - hyperSpec: Work with Hyperspectral Data, i.e. Spectra + Meta Information
+JO  - R package
+VL  - 0.100.3
+DO  - 10.32614/CRAN.package.hyperSpec
+ER  - 
+
+TY  - COMP
+AU  - Whitcher, Brandon
+PY  - 2024
+TI  - waveslim: Basic Wavelet Routines for One-, Two-, and Three-Dimensional Signal Processing
+JO  - R package
+VL  - 1.8.5
+DO  - 10.32614/CRAN.package.waveslim
+ER  - 

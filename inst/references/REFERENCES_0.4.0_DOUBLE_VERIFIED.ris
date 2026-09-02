@@ -1,0 +1,93 @@
+TY  - JOUR
+AU  - Busch, Florian A.
+AU  - Ainsworth, Elizabeth A.
+AU  - Amtmann, Anna
+AU  - et al.
+PY  - 2024
+TI  - A guide to photosynthetic gas exchange measurements: Fundamental principles, best practice and potential pitfalls
+JO  - Plant, Cell & Environment
+VL  - 47
+IS  - 9
+SP  - 3344-3364
+DO  - 10.1111/pce.14815
+ER  - 
+
+TY  - JOUR
+AU  - Duursma, Remko A.
+PY  - 2015
+TI  - Plantecophys - An R Package for Analysing and Modelling Leaf Gas Exchange Data
+JO  - PLOS ONE
+VL  - 10
+IS  - 11
+SP  - e0143346
+DO  - 10.1371/journal.pone.0143346
+ER  - 
+
+TY  - JOUR
+AU  - Tholen, Danny
+PY  - 2024
+TI  - GasanalyzeR: advancing reproducible research using a new R package for photosynthesis data workflows
+JO  - AoB PLANTS
+VL  - 16
+IS  - 4
+SP  - plae035
+DO  - 10.1093/aobpla/plae035
+ER  - 
+
+TY  - JOUR
+AU  - Rodriguez-Dominguez, Celia M.
+AU  - Forner, Alicia
+AU  - Martorell, Sebastia
+AU  - Choat, Brendan
+AU  - Lopez, Rosana
+AU  - Peters, Jennifer M. R.
+AU  - et al.
+PY  - 2022
+TI  - Leaf water potential measurements using the pressure chamber: Synthetic testing of assumptions towards best practices for precision and accuracy
+JO  - Plant, Cell & Environment
+VL  - 45
+IS  - 7
+SP  - 2037-2061
+DO  - 10.1111/pce.14330
+ER  - 
+
+TY  - JOUR
+AU  - Busch, Florian A.
+AU  - et al.
+PY  - 2026
+TI  - Leaf gas exchange measurement for steady-state stomatal conductance model calibration
+JO  - New Phytologist
+DO  - 10.1111/nph.70949
+ER  - 
+
+TY  - COMP
+AU  - Tholen, Danny
+PY  - 2025
+TI  - gasanalyzer: Import, Recompute and Analyze Data from Portable Gas Analyzers
+JO  - R package
+VL  - 0.4.3
+DO  - 10.32614/CRAN.package.gasanalyzer
+ER  - 
+
+TY  - COMP
+AU  - Duursma, Remko A.
+PY  - 2021
+TI  - plantecophys: Modelling and Analysis of Leaf Gas Exchange Data
+JO  - R package
+VL  - 1.4-6
+DO  - 10.32614/CRAN.package.plantecophys
+ER  - 
+
+TY  - COMP
+AU  - Stinziano, Joseph
+AU  - Roback, Cassaundra
+AU  - Sargent, Demi
+AU  - Murphy, Bridget
+AU  - Muir, Chris
+AU  - et al.
+PY  - 2024
+TI  - photosynthesis: Tools for Plant Ecophysiology & Modeling
+JO  - R package
+VL  - 2.1.5
+DO  - 10.32614/CRAN.package.photosynthesis
+ER  - 

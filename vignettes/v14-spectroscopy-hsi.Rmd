@@ -1,0 +1,169 @@
+---
+title: "Spectroscopy and hyperspectral imaging for crop-stress phenotyping"
+output: rmarkdown::html_vignette
+bibliography: references.bib
+vignette: >
+  %\VignetteIndexEntry{Spectroscopy and hyperspectral imaging for crop-stress phenotyping}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse=TRUE,comment="#>");library(agriPlantStress)
+```
+
+# From spectrum to biological question
+
+Hyperspectral sensing is attractive because stress can alter pigment absorption,
+red-edge behaviour, cellular structure and water-related regions before some
+visible symptoms become obvious. Recent reviews also emphasize that HSI is
+high-dimensional, sensitive to preprocessing and vulnerable to leakage when
+pixels or spectra from the same plant are split across training and testing
+[@Ram2024HSI; @Sanaeifar2023HSI].
+
+Version 0.8.0 remains descriptive. It prepares spectra and HSI features without
+training a classifier.
+
+# Long spectra
+
+```{r}
+d <- aps_demo_data("spectra")
+sp <- aps_spectrum(d,id="sample_id")
+sp
+```
+
+Each spectrum has one row in `sp@spectra`; wavelengths are columns and
+`sp@sample_data` retains treatment/replicate metadata.
+
+# QC before preprocessing
+
+```{r}
+aps_spectral_qc(sp)
+```
+
+Reflectance outside a broad screening interval is flagged, not automatically
+clipped.
+
+# SNV and MSC
+
+For a spectrum x, standard normal variate is
+
+\[
+SNV(x_j)=\frac{x_j-\bar{x}}{s_x}.
+\]
+
+```{r}
+snv <- aps_spectral_preprocess(sp,"snv")
+head(rowMeans(snv@spectra))
+head(apply(snv@spectra,1,sd))
+```
+
+MSC is available through `method="msc"`. Savitzky-Golay smoothing/derivatives
+are delegated to optional `prospectr`, whose current CRAN release is recorded in
+the release metadata.
+
+# Transparent spectral indices
+
+```{r}
+idx <- aps_indices(sp,c("NDVI","NDRE","PRI","WBI","PSRI","CRI1"))
+head(idx)
+```
+
+For example,
+
+\[
+NDVI=\frac{R_{800}-R_{670}}{R_{800}+R_{670}}
+\]
+
+and
+
+\[
+PRI=\frac{R_{531}-R_{570}}{R_{531}+R_{570}}.
+\]
+
+The nearest actual band is used only when it lies inside `tolerance_nm`.
+
+These indices are features, not unique diagnoses of N deficiency, salinity or
+drought.
+
+# Synthetic ENVI HSI
+
+Version 0.8.0 ships four small ENVI Standard scenes:
+
+```{r}
+hidx <- aps_demo_data("hsi_index")
+hidx
+```
+
+```{r eval=FALSE}
+root <- aps_demo_path("hsi")
+i <- 1
+mask <- as.matrix(read.csv(gzfile(file.path(root,hidx$mask_file[i])),
+                           check.names=FALSE)) > 0
+hsi <- aps_read_envi(
+ file.path(root,hidx$hdr_file[i]),
+ file.path(root,hidx$data_file[i]),
+ mask=mask
+)
+```
+
+Supported binary layouts are BIL, BIP and BSQ for a deliberately small set of
+well-defined ENVI numeric types. Proprietary camera raw files are not decoded.
+
+# ROI mean spectrum
+
+```{r eval=FALSE}
+roi <- aps_hsi_spectrum(hsi)
+```
+
+A pixel is not a biological replicate. The default teaching workflow summarizes
+pixels inside a mask before treatment-level inference.
+
+# HSI index maps
+
+```{r eval=FALSE}
+maps <- aps_indices(hsi,c("NDVI","NDRE","PRI"))
+```
+
+The result is one matrix per index, preserving spatial structure.
+
+# Specim-compatible workflow
+
+The instrument registry includes `specim_envi_nir`. This means:
+
+```text
+vendor acquisition -> validated radiometric/reflectance processing
+                   -> ENVI export
+                   -> agriPlantStress
+```
+
+It does not mean that undocumented proprietary raw files are reverse-engineered.
+This matters for reproducibility across firmware and calibration versions.
+
+# Integration with chemistry and physiology
+
+HSI now sits beside:
+
+```text
+spectrum / HSI
+    |
+    +-- Falker ICF
+    +-- PAM / OJIP
+    +-- IRGA
+    +-- Psi / RWC
+    +-- FLIR / RGB
+    +-- EC / Na / Cl
+    +-- tissue N P K Ca Mg S
+    +-- DRIS / CND
+```
+
+A scientifically stronger stress study asks whether spectral change is
+consistent with those independent physiological/chemical measurements rather
+than declaring a stress class from one band ratio.
+
+# Exercises
+
+1. Compare raw and SNV spectra.
+2. Change the nearest-band tolerance and explain failures.
+3. Compare mean HSI spectra using the exact mask and a deliberately expanded mask.
+4. Explain why 5000 pixels from one plant do not give n=5000.
+5. Design a calibration-transfer study across two spectral instruments.

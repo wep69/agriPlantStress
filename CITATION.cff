@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use agriPlantStress, please cite the software and the scientific methods relevant to the modules you use."
+title: "agriPlantStress: Integrated Physiological, Nutritional and Sensor-Based Diagnosis of Crop Stress"
+version: 1.0.0
+date-released: 2026-09-02
+type: software
+license: MIT
+authors:
+  - family-names: Pereira
+    given-names: Walter Esfrain
+    email: walterufpb@yahoo.com.br
+    orcid: "https://orcid.org/0000-0003-1085-0191"
+  - family-names: Pereira Martinez
+    given-names: Magali Haidee
+    orcid: "https://orcid.org/0009-0009-5419-959X"
+keywords:
+  - agronomy
+  - crop stress
+  - plant physiology
+  - plant nutrition
+  - chlorophyll fluorescence
+  - hyperspectral imaging
+  - DRIS
+  - CND
+  - machine learning

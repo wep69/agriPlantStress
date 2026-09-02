@@ -1,0 +1,13 @@
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+*.Rcheck
+*.tar.gz
+*.Rproj
+docs/
+inst/doc/
+tests/testthat/_problems/
+testthat-problems.rds
+revdep/
+cheatsheet/*.html

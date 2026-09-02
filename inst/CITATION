@@ -1,0 +1,17 @@
+citHeader("To cite agriPlantStress in publications use:")
+
+bibentry(
+  bibtype = "Manual",
+  title = "agriPlantStress: Integrated Physiological, Nutritional and Sensor-Based Diagnosis of Crop Stress",
+  author = c(
+    person("Walter Esfrain", "Pereira"),
+    person("Magali Haidee", "Pereira Martinez")
+  ),
+  year = "2026",
+  note = "R package version 1.0.0",
+  textVersion = paste(
+    "Pereira, W. E. and Pereira Martinez, M. H. (2026).",
+    "agriPlantStress: Integrated Physiological, Nutritional and Sensor-Based",
+    "Diagnosis of Crop Stress. R package version 1.0.0."
+  )
+)

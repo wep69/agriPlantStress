@@ -1,0 +1,5 @@
+scene_id,hdr_file,data_file,mask_file,lines,samples,bands,mean_reflectance_truth,NDVI_truth,NDRE_truth,PRI_truth,WBI_truth,provenance
+control,aps_demo_hsi_control.hdr,aps_demo_hsi_control.bil,aps_demo_hsi_control_mask.csv.gz,24,30,61,0.2837575674057007,0.77400154,0.43366775,-0.0017515556,1.0004638,synthetic_ENVI_BIL
+N_def,aps_demo_hsi_N_def.hdr,aps_demo_hsi_N_def.bil,aps_demo_hsi_N_def_mask.csv.gz,24,30,61,0.2641524374485016,0.7651314,0.43031743,-0.035803176,1.0004727,synthetic_ENVI_BIL
+salinity,aps_demo_hsi_salinity.hdr,aps_demo_hsi_salinity.bil,aps_demo_hsi_salinity_mask.csv.gz,24,30,61,0.2563976049423218,0.7231966,0.40916282,-0.043692864,1.0004109,synthetic_ENVI_BIL
+water_deficit,aps_demo_hsi_water_deficit.hdr,aps_demo_hsi_water_deficit.bil,aps_demo_hsi_water_deficit_mask.csv.gz,24,30,61,0.27102652192115784,0.7430005,0.41924295,-0.02318499,1.0527167,synthetic_ENVI_BIL

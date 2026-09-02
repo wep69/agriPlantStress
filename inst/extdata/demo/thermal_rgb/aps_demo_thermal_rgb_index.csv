@@ -1,0 +1,5 @@
+scene_id,thermal_file,rgb_file,mask_file,emissivity,reflected_temp_C,atmospheric_temp_C,relative_humidity_pct,distance_m,Tleaf_truth_C,Twet_demo_C,Tdry_demo_C,CWSI_demo_truth,provenance
+control,paired_control_thermal_C.csv.gz,paired_control_rgb.png,paired_control_mask.csv.gz,0.97,26,26.0,55,0.7,26.643021788515338,24.5,31.0,0.3296956597715904,synthetic_paired_scene
+water_deficit,paired_water_deficit_thermal_C.csv.gz,paired_water_deficit_rgb.png,paired_water_deficit_mask.csv.gz,0.97,26,26.0,55,0.7,28.65266787915236,24.5,31.0,0.6388719814080555,synthetic_paired_scene
+salinity,paired_salinity_thermal_C.csv.gz,paired_salinity_rgb.png,paired_salinity_mask.csv.gz,0.97,26,26.0,55,0.7,28.007152313476688,24.5,31.0,0.5395618943810289,synthetic_paired_scene
+salinity_x_K_def,paired_salinity_x_K_def_thermal_C.csv.gz,paired_salinity_x_K_def_rgb.png,paired_salinity_x_K_def_mask.csv.gz,0.97,26,26.0,55,0.7,28.79730447084566,24.5,31.0,0.6611237647454862,synthetic_paired_scene

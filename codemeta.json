@@ -1,0 +1,50 @@
+{
+  "@context": "https://w3id.org/codemeta/3.1",
+  "@type": "SoftwareSourceCode",
+  "name": "agriPlantStress",
+  "version": "1.0.0",
+  "description": "Integrated R-first scientific infrastructure for physiological, nutritional, imaging, spectral and predictive diagnosis of crop stress.",
+  "programmingLanguage": "R",
+  "applicationCategory": [
+    "Agronomy",
+    "Plant physiology",
+    "Plant nutrition",
+    "Scientific computing"
+  ],
+  "operatingSystem": [
+    "Windows",
+    "Linux",
+    "macOS"
+  ],
+  "license": "https://spdx.org/licenses/MIT",
+  "datePublished": "2026-09-02",
+  "developmentStatus": "active",
+  "author": [
+    {
+      "@type": "Person",
+      "givenName": "Walter Esfrain",
+      "familyName": "Pereira",
+      "email": "walterufpb@yahoo.com.br",
+      "@id": "https://orcid.org/0000-0003-1085-0191"
+    },
+    {
+      "@type": "Person",
+      "givenName": "Magali Haidee",
+      "familyName": "Pereira Martinez",
+      "@id": "https://orcid.org/0009-0009-5419-959X"
+    }
+  ],
+  "keywords": [
+    "agronomy",
+    "crop stress",
+    "plant physiology",
+    "plant nutrition",
+    "chlorophyll fluorescence",
+    "thermal imaging",
+    "hyperspectral imaging",
+    "DRIS",
+    "CND",
+    "sensor fusion",
+    "machine learning"
+  ]
+}

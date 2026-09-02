@@ -1,0 +1,213 @@
+---
+title: "Leakage-aware machine learning for multi-sensor crop-stress diagnosis"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Leakage-aware machine learning for multi-sensor crop-stress diagnosis}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse=TRUE,comment="#>");library(agriPlantStress)
+```
+
+# The experimental unit comes before the model
+
+A hyperspectral cube may contain millions of pixels and a PAM fluorometer may
+contain repeated readings, but neither fact creates millions of independent
+experimental units.
+
+Version 0.9.0 therefore treats splitting strategy as part of the model.
+
+```{r}
+d <- aps_demo_data("ml_fusion")
+```
+
+# Grouped split
+
+```{r}
+sp <- aps_split(
+ d,
+ method="group",
+ id_cols="field_id",
+ prop_train=.6,
+ prop_calibration=.2,
+ seed=123
+)
+aps_leakage_check(sp)
+table(sp@assignment$set)
+```
+
+The same field never crosses train, calibration and test.
+
+Depending on the experiment, `id_cols` may instead be:
+
+```text
+plant_id
+plot_id
+block + plot
+field_id
+farm_id
+site_id
+```
+
+# Spatial and temporal validation
+
+```{r eval=FALSE}
+spatial <- aps_split(
+ d,method="spatial",
+ x_col="x_m",y_col="y_m"
+)
+
+temporal <- aps_split(
+ d,method="time",
+ time_col="date_index"
+)
+```
+
+Spatial and temporal validation answer different questions. A randomly held-out
+pixel does not estimate the ability to predict a new field or future season.
+
+# Reference models
+
+The package supplies dependency-light reference engines:
+
+```text
+lm   regression
+glm  binary classification
+```
+
+and optional:
+
+```text
+ranger
+xgboost
+torch
+```
+
+Reference models are useful because every complex model should outperform a
+transparent baseline under the **same** leakage-safe assessment.
+
+```{r}
+num <- names(d)[vapply(d,is.numeric,logical(1))]
+pred <- setdiff(num,c("severity_target","x_m","y_m","date_index"))[1:4]
+
+train <- aps_split_data(sp,"train")
+cal   <- aps_split_data(sp,"calibration")
+test  <- aps_split_data(sp,"test")
+
+reg <- aps_train(
+ train,
+ outcome="severity_target",
+ predictors=pred,
+ task="regression",
+ engine="lm"
+)
+aps_evaluate(reg,test)
+```
+
+# Stress classification
+
+```{r}
+clf <- aps_train(
+ train,
+ outcome="stress_binary",
+ predictors=pred,
+ task="classification",
+ engine="glm"
+)
+aps_evaluate(clf,test)
+```
+
+The binary GLM is a reference classifier, not the final scientific model.
+
+# Hyperparameter tuning
+
+Tree/boosting engines can be tuned while keeping groups together:
+
+```{r eval=FALSE}
+grid <- expand.grid(
+ num.trees=c(300,600),
+ mtry=c(2,4),
+ min.node.size=c(1,5)
+)
+
+tu <- aps_nested_tune(
+ train,
+ outcome="stress_binary",
+ predictors=pred,
+ task="classification",
+ engine="ranger",
+ grid=grid,
+ outer_v=5,
+ inner_v=4,
+ id_cols="field_id",
+ metric="balanced_accuracy"
+)
+```
+
+Inner folds select hyperparameters. Outer folds estimate performance. The
+untouched test set is still separate.
+
+# Multitask stress + severity
+
+Classification and severity are related but non-identical outcomes:
+
+```{r}
+mt <- aps_multitask(
+ train,
+ stress_outcome="stress_binary",
+ severity_outcome="severity_target",
+ predictors=pred
+)
+```
+
+Version 0.9.0 fits separate heads sharing predictors. It does not pretend that a
+stress label and a continuous severity score are the same target.
+
+# Sensor fusion and model leakage
+
+Useful feature blocks can include:
+
+```text
+chlorophyll / Falker
+PAM / OJIP
+IRGA
+water relations
+thermal
+RGB
+spectral / HSI
+wavelet
+nutrition
+DRIS
+CND
+salinity
+```
+
+A feature derived from tissue analysis collected **after** the intended
+prediction time must not be used for an early-warning model.
+
+Feature availability time is therefore a scientific design issue, not a software
+detail.
+
+# External validation
+
+The strongest claim requires new domains:
+
+```{r eval=FALSE}
+external <- aps_split(
+ d,
+ method="external",
+ external_col="external_site"
+)
+```
+
+For agronomic stress modelling, examples include another greenhouse run,
+cultivar, soil, field, farm, year or site.
+
+# Exercises
+
+1. Compare random and field-grouped assessment.
+2. Replace `field_id` with `site`.
+3. Build a chronological split.
+4. Explain why one pixel per hyperspectral band is not one replicate.
+5. Compare LM/GLM baselines with a ranger model using identical outer folds.

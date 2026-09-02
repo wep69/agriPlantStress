@@ -1,0 +1,93 @@
+TY  - JOUR
+AU  - Roberts, David R.
+AU  - Bahn, Volker
+AU  - Ciuti, Simone
+AU  - Boyce, Mark S.
+AU  - Elith, Jane
+AU  - Guillera-Arroita, Gurutzeta
+AU  - et al.
+PY  - 2017
+TI  - Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure
+JO  - Ecography
+VL  - 40
+IS  - 8
+SP  - 913-929
+DO  - 10.1111/ecog.02881
+ER  - 
+
+TY  - JOUR
+AU  - Valavi, Roozbeh
+AU  - Elith, Jane
+AU  - Lahoz-Monfort, José J.
+AU  - Guillera-Arroita, Gurutzeta
+PY  - 2019
+TI  - blockCV: an R package for generating spatially or environmentally separated folds for k-fold cross-validation of species distribution models
+JO  - Methods in Ecology and Evolution
+VL  - 10
+IS  - 2
+SP  - 225-232
+DO  - 10.1111/2041-210X.13107
+ER  - 
+
+TY  - JOUR
+AU  - Angelopoulos, Anastasios N.
+AU  - Bates, Stephen
+PY  - 2023
+TI  - Conformal Prediction: A Gentle Introduction
+JO  - Foundations and Trends in Machine Learning
+VL  - 16
+IS  - 4
+SP  - 494-591
+DO  - 10.1561/2200000101
+ER  - 
+
+TY  - JOUR
+AU  - Niculescu-Mizil, Alexandru
+AU  - Caruana, Rich
+PY  - 2005
+TI  - Predicting Good Probabilities with Supervised Learning
+JO  - Proceedings of the 22nd International Conference on Machine Learning
+SP  - 625-632
+DO  - 10.1145/1102351.1102430
+ER  - 
+
+TY  - BOOK
+AU  - Molnar, Christoph
+PY  - 2022
+TI  - Interpretable Machine Learning
+JO  - Book, 2nd edition
+ER  - 
+
+TY  - JOUR
+AU  - Biecek, Przemyslaw
+PY  - 2018
+TI  - DALEX: Explainers for Complex Predictive Models in R
+JO  - Journal of Machine Learning Research
+VL  - 19
+IS  - 84
+SP  - 1-5
+ER  - 
+
+TY  - JOUR
+AU  - Lundberg, Scott M.
+AU  - Lee, Su-In
+PY  - 2017
+TI  - A Unified Approach to Interpreting Model Predictions
+JO  - Advances in Neural Information Processing Systems
+VL  - 30
+ER  - 
+
+TY  - JOUR
+AU  - Mitchell, Margaret
+AU  - Wu, Simone
+AU  - Zaldivar, Andrew
+AU  - Barnes, Parker
+AU  - Vasserman, Lucy
+AU  - Hutchinson, Ben
+AU  - et al.
+PY  - 2019
+TI  - Model Cards for Model Reporting
+JO  - Proceedings of FAT* 2019
+SP  - 220-229
+DO  - 10.1145/3287560.3287596
+ER  - 

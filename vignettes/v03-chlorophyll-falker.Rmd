@@ -1,0 +1,275 @@
+---
+title: "Chlorophyll meters: SPAD, CCI, and Falker clorofiLOG"
+author: "Walter Esfrain Pereira and Magali Haidee Pereira Martinez"
+output: rmarkdown::html_vignette
+bibliography: references.bib
+vignette: >
+  %\VignetteIndexEntry{Chlorophyll meters: SPAD, CCI, and Falker clorofiLOG}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse=TRUE, comment="#>")
+library(agriPlantStress)
+```
+
+# Learning goals
+
+This vignette treats a chlorophyll meter as a nondestructive optical instrument,
+not as a direct nutrient analyser. At the end, the reader should be able to:
+
+1. distinguish SPAD, CCI and Falker ICF as instrument-dependent optical indices;
+2. register a Falker clorofiLOG CFL1030 or CFL2060 without discarding protocol metadata;
+3. preserve ICF total, chlorophyll-a index and chlorophyll-b index as separate measurements;
+4. summarise repeated readings without inventing independent replication;
+5. build a study-specific calibration against laboratory pigment measurements;
+6. explain why a calibration is not automatically transferable to another crop, stage or device.
+
+# Optical indices are not concentrations
+
+Leaf chlorophyll meters infer an optical response from light transmission or
+absorption. Their numerical scales depend on instrument design. A high index
+usually indicates a stronger chlorophyll-related optical signal, but the index
+does not have the physical unit of extracted chlorophyll.
+
+The Falker clorofiLOG uses the Falker Chlorophyll Index, ICF. Manufacturer
+documentation describes ICF as dimensionless and indicates that the instrument
+uses three optical bands, including bands associated with chlorophyll A and B.
+The CFL1030 documentation gives a 0--100 ICF scale. The current CFL2060 manual
+also reports a nominal 0--100 ICF scale with 0.1 ICF resolution, but explicitly
+notes that some measurements may exceed 100 ICF. The CFL2060 workflow exposes
+total, CL A and CL B summaries and supports internal GPS plus USB/Bluetooth
+communication. These quantities are therefore kept
+as instrument indices in `agriPlantStress`, not relabelled as mg chlorophyll per
+gram or unit leaf area.
+
+# Registering CFL2060
+
+```{r}
+falker <- aps_instrument(
+  type="chlorophyll_meter",
+  manufacturer="Falker",
+  model="clorofiLOG CFL2060",
+  profile="falker_clorofilog_cfl2060"
+)
+
+protocol <- aps_protocol(
+  falker,
+  protocol_id="CFL2060-UPPER-THIRD-03",
+  settings=list(
+    readings_per_leaf=3,
+    avoid_major_veins=TRUE,
+    fixed_leaf_position=TRUE,
+    gps=TRUE
+  )
+)
+```
+
+The protocol is deliberately separate from the device. A different project can
+use the same model with another leaf position, another number of readings or
+another phenological stage.
+
+# Synthetic CFL2060 data
+
+```{r}
+d <- aps_demo_data("clorofilog_cfl2060")
+head(d)
+```
+
+The bundled data contain ICF total, ICF-a and ICF-b teaching values. They are
+synthetic and do not recreate Falker's proprietary transform from optical
+transmittance.
+
+```{r}
+chl <- aps_clorofilog(
+  d,
+  total="ICF_total",
+  chlorophyll_a="ICF_a",
+  chlorophyll_b="ICF_b",
+  instrument=falker,
+  protocol=protocol,
+  model="CFL2060"
+)
+chl
+```
+
+The three values are retained separately. `agriPlantStress` does not assume that
+a total index must be reconstructed by adding the displayed A and B index values.
+The instrument output is the source of truth.
+
+# CFL1030
+
+The legacy profile is kept because the CFL1030 remains common in published
+agronomic experiments and historical datasets.
+
+```{r}
+legacy <- aps_instrument(
+  "chlorophyll_meter",
+  manufacturer="Falker",
+  model="clorofiLOG CFL1030",
+  profile="falker_clorofilog_cfl1030"
+)
+
+d1030 <- aps_demo_data("clorofilog_cfl1030")
+x1030 <- aps_clorofilog(d1030, chlorophyll_a="ICF_a",
+                        chlorophyll_b="ICF_b", instrument=legacy,
+                        model="CFL1030")
+```
+
+The generic QC layer knows the documented 0--100 CFL1030 scale and can flag a
+value above it. A flag does not mean automatic deletion.
+
+```{r}
+m <- aps_measurement(
+  data.frame(ICF_total=c(48.2, 101.3)),
+  legacy,
+  aps_protocol(legacy,"LEGACY-QC")
+)
+aps_qc(m)
+```
+
+# Importing real exports
+
+Export layouts can differ by model, software generation and locale. The importer
+therefore uses conservative aliases and supports an explicit mapping.
+
+```{r, eval=FALSE}
+real <- aps_read_clorofilog(
+  "Falker_export.csv",
+  model="CFL2060",
+  mapping=c(
+    ICF_total="TOTAL",
+    ICF_a="CL A",
+    ICF_b="CL B",
+    latitude="Latitude",
+    longitude="Longitude"
+  )
+)
+```
+
+This explicit mapping is preferable to a fragile parser that guesses every
+column from one laboratory fixture.
+
+# Summaries and the experimental unit
+
+Suppose three optical readings are collected per leaf. The mean can reduce
+within-leaf measurement variation, but it does not create three experimental
+replicates. The plant or pot that independently received treatment remains the
+experimental unit.
+
+The synthetic data contain one teaching observation per plant and day.
+
+```{r}
+aps_chl_summary(chl,by=c("treatment","day"))
+```
+
+A useful study should report the leaf sampled, its position, developmental stage,
+time of day, measurement positions and the rule used to aggregate technical
+readings.
+
+# Relative indices
+
+A reference treatment or well-fertilised strip can be useful, but the reference
+must be explicit.
+
+```{r}
+ref <- mean(d$ICF_total[d$treatment=="control" & d$day==20])
+rel <- aps_chl_relative(chl,reference=ref,column="ICF_total",method="percent")
+head(rel[c("plant_id","day","ICF_total","ICF_total_percent")])
+```
+
+A relative index is not automatically a validated N-sufficiency index.
+Crop-specific thresholds require independent evidence.
+
+# Calibration against laboratory chlorophyll
+
+When extracted pigment concentration is available for the same experimental
+units, a study can fit a calibration.
+
+```{r}
+set.seed(42)
+cal_dat <- d[d$day==20,]
+cal_dat$lab_chl_mg_g <- 0.035*cal_dat$ICF_total + 0.15 +
+  rnorm(nrow(cal_dat),0,0.08)
+
+cal_chl <- aps_clorofilog(cal_dat,chlorophyll_a="ICF_a",
+                          chlorophyll_b="ICF_b",model="CFL2060")
+
+cal <- aps_chl_calibrate(
+  cal_chl,
+  "lab_chl_mg_g",
+  column="ICF_total",
+  model="linear",
+  response_name="laboratory chlorophyll",
+  response_unit="mg g-1"
+)
+summary(cal@fit)
+```
+
+The synthetic calibration is only a mathematical example. In real research,
+calibration and external validation should respect species, cultivar, leaf age,
+growth stage, instrument, protocol and environmental range.
+
+# Why ICF and SPAD should not be merged blindly
+
+It can be tempting to rename both to `chlorophyll` and pool them. That destroys
+instrument information. A safer structure retains `index_type`, instrument
+profile and calibration.
+
+Two instruments can be strongly correlated and still have different scales,
+sensitivities and transfer characteristics. Cross-device conversion should be a
+calibration problem, not a column-renaming problem.
+
+# Nutrient diagnosis is a later layer
+
+Chlorophyll indices often respond to N status, but they can also respond to
+senescence, water deficit, salinity, genotype and other factors. Therefore an ICF
+or SPAD change is not, by itself, a DRIS or CND diagnosis.
+
+The future `agriPlantStress` workflow is:
+
+```text
+optical index
+     |
+     +--> pigment calibration, when available
+     |
+     +--> physiology + fluorescence + IRGA + thermal
+     |
+     +--> tissue N/P/K/Ca/Mg/S/Na/Cl
+                  |
+                  +--> DRIS / CND
+```
+
+This is the reason version 0.2.0 does not convert an ICF directly into a nutrient
+recommendation.
+
+# Recommended acquisition checklist
+
+For clorofiLOG/SPAD/CCI projects record:
+
+- crop, cultivar and phenological stage;
+- leaf number/position and leaf surface;
+- distance from margin/midrib when relevant;
+- number of readings per leaf;
+- aggregation rule;
+- time of day;
+- instrument model and serial number;
+- device calibration/check procedure;
+- treatment and independent experimental unit;
+- GPS if spatial interpretation is planned;
+- whether the value is total, A index, B index, SPAD, CCI or another scale;
+- laboratory reference method if a calibration is intended.
+
+# Exercises
+
+1. Compare the rank ordering of synthetic treatments using ICF total and SPAD.
+   Explain why similar ordering does not establish a universal conversion.
+2. Create a CFL1030 object and deliberately add a value of 105. Inspect the QC
+   flag and propose the audit step required before exclusion.
+3. Fit linear and quadratic synthetic calibrations. Compare residual patterns
+   rather than choosing a model only by R-squared.
+4. Design a data key for three leaves per plant, three readings per leaf and six
+   dates. Identify the experimental unit separately.
+5. Explain why GPS coordinates from CFL2060 are useful for `agriFieldSpatial`
+   but do not themselves make technical leaf readings independent spatial data.

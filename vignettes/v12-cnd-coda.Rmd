@@ -1,0 +1,280 @@
+---
+title: "Compositional Nutrient Diagnosis: closure, clr, ilr, norms and CND-r2"
+output: rmarkdown::html_vignette
+bibliography: references.bib
+vignette: >
+  %\VignetteIndexEntry{Compositional Nutrient Diagnosis: closure, clr, ilr, norms and CND-r2}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse=TRUE,comment="#>");library(agriPlantStress)
+```
+
+# Why nutrient data are compositional
+
+Plant nutrient concentrations share a finite tissue mass. Increasing one
+component necessarily changes its relationship with the remaining composition.
+Aitchison's compositional framework treats ratios among parts as the information
+of interest rather than applying unconstrained Euclidean methods directly to
+raw percentages [@Aitchison1986].
+
+Parent and Dafir formalized Compositional Nutrient Diagnosis (CND) for plant
+nutrition [@ParentDafir1992].
+
+# Closing the composition
+
+Use the same independent synthetic survey as the DRIS release:
+
+```{r}
+d <- aps_demo_data("dris_survey")
+names(d)[match(
+ c("N_pct","P_pct","K_pct","Ca_pct","Mg_pct","S_pct"),
+ names(d))] <- c("N","P","K","Ca","Mg","S")
+```
+
+Create the CND composition:
+
+```{r}
+comp <- aps_cnd_composition(
+ d,
+ nutrients=c("N","P","K","Ca","Mg","S"),
+ units=setNames(rep("%",6),c("N","P","K","Ca","Mg","S"))
+)
+head(comp@composition)
+```
+
+For percent dry matter,
+
+\[
+R = 100-\sum_{j=1}^{p}X_j.
+\]
+
+The residual `R` closes the measured nutrient vector to the whole tissue
+composition. It is a mathematical/compositional component, not a chemically
+measured nutrient.
+
+```{r}
+range(rowSums(comp@composition))
+aps_cnd_validate(comp)
+```
+
+# Macro- and micronutrients
+
+Micronutrients often arrive in mg/kg while macronutrients arrive in percent.
+Version 0.7.0 first converts every selected nutrient to percent dry matter.
+
+```{r eval=FALSE}
+n <- aps_nutrition(
+ aps_demo_data("nutrition_survey"),
+ nutrients=c("N_pct","P_pct","K_pct","Ca_pct","Mg_pct","S_pct",
+             "Zn_mg_kg","B_mg_kg","Fe_mg_kg","Mn_mg_kg"),
+ units=c(N_pct="%",P_pct="%",K_pct="%",Ca_pct="%",Mg_pct="%",S_pct="%",
+         Zn_mg_kg="mg/kg",B_mg_kg="mg/kg",Fe_mg_kg="mg/kg",Mn_mg_kg="mg/kg")
+)
+mm <- aps_cnd_composition(n)
+```
+
+Unit conversion is explicit because closure with mixed raw units would be
+meaningless.
+
+# CLR transformation
+
+For composition
+
+\[
+\mathbf{x}=(x_1,\ldots,x_D),
+\]
+
+the geometric mean is
+
+\[
+g(\mathbf{x})=
+\left(\prod_{j=1}^{D}x_j\right)^{1/D}.
+\]
+
+The centered log-ratio coordinate is
+
+\[
+clr_i=
+\ln\left(\frac{x_i}{g(\mathbf{x})}\right).
+\]
+
+```{r}
+clr <- aps_cnd_clr(comp)
+head(clr)
+max(abs(rowSums(clr)))
+```
+
+A defining invariant is:
+
+\[
+\sum_i clr_i=0.
+\]
+
+This means the \(D\) clr coordinates are singular/redundant.
+
+# ALR
+
+```{r}
+head(aps_cnd_alr(comp,denominator="R"))
+```
+
+ALR is useful for interpretation but depends on the selected denominator and is
+not isometric.
+
+# ILR
+
+Egozcue et al. developed isometric log-ratio coordinates that represent a
+D-part composition in \(D-1\) orthonormal coordinates [@Egozcue2003].
+
+```{r}
+B <- aps_cnd_basis(comp,"helmert")
+crossprod(B)
+colSums(B)
+z <- aps_cnd_ilr(comp,B)
+```
+
+The basis is stored explicitly so an ilr coordinate is never separated from its
+definition.
+
+The transformation can be inverted:
+
+```{r}
+back <- aps_cnd_inverse_ilr(z[1:3,,drop=FALSE],B,total=100)
+back
+```
+
+# Reference CND norms
+
+Use the top yield quartile as a didactic reference:
+
+```{r}
+norms <- aps_cnd_norms(
+ comp,
+ yield="yield_t_ha",
+ reference_quantile=.75,
+ basis_method="helmert"
+)
+norms@reference_definition
+norms@norms
+```
+
+For each compositional part \(i\), the reference population provides
+
+\[
+\bar V_i
+\]
+
+and
+
+\[
+SD_i.
+\]
+
+# CND nutrient indices
+
+For specimen coordinate \(V_i\),
+
+\[
+I_i=
+\frac{V_i-\bar V_i}{SD_i}.
+\]
+
+```{r}
+cnd <- aps_cnd_indices(comp,norms,id="sample_id")
+head(cnd@indices)
+```
+
+A negative index is a relative displacement below the reference compositional
+center for that part. It is not by itself a fertilizer-response experiment.
+
+# CND-r2
+
+Following the classical CND framework,
+
+\[
+CND-r^2=
+\sum_i I_i^2.
+\]
+
+The release stores both:
+
+```{r}
+head(cnd@summary[c("sample_id","CND_r2_all","CND_r2_nutrients")])
+```
+
+`CND_r2_all` includes the residual component. That is the direct implementation
+of the closed CND system.
+
+# Mahalanobis D2
+
+Parent, Natale and Ziadi compared CND-r2 with Mahalanobis distance as a nutrient
+imbalance index [@ParentNataleZiadi2009].
+
+Because clr covariance is singular, `agriPlantStress` computes D2 using the
+D-1-dimensional ilr coordinates:
+
+\[
+D^2=
+(\mathbf{z}-\boldsymbol{\mu})^\top
+\Sigma^{-1}
+(\mathbf{z}-\boldsymbol{\mu}).
+\]
+
+```{r}
+head(aps_cnd_distance(cnd,"mahalanobis"))
+```
+
+# PCA / biplot data
+
+```{r}
+pc <- aps_cnd_pca(comp)
+head(pc$scores)
+pc$part_loadings
+```
+
+PCA is performed in ilr space, while part loadings are mapped back through the
+stored basis for interpretation.
+
+# Zeros
+
+Log-ratios do not exist for zero components.
+
+```{r eval=FALSE}
+z0 <- aps_demo_data("cnd_zeros")
+```
+
+The default is to stop, not to hide the problem.
+
+Explicit options are:
+
+```{r eval=FALSE}
+zero_method="pseudocount"
+zero_method="multiplicative"
+zero_method="zCompositions"
+```
+
+For censored compositional data, `zCompositions` offers published methods
+[@Palarea2015]. The chosen replacement must be part of the methods section.
+
+# Differential validation
+
+When package `compositions` is installed:
+
+```{r eval=FALSE}
+aps_compare_compositions(comp)
+```
+
+The internal clr is compared numerically with `compositions::clr()`.
+
+# Exercises
+
+1. Verify the residual and closure for five samples.
+2. Hand-calculate one clr coordinate.
+3. Demonstrate that multiplying all parts of a closed composition by the same
+   positive constant does not alter clr after reclosure.
+4. Compare Helmert and pivot ilr coordinates and verify that pairwise Aitchison
+   distances are unchanged.
+5. Compare CND-r2 and Mahalanobis D2 ranks.
+6. Explain why residual `R` should not be interpreted as another mineral nutrient.

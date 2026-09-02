@@ -1,0 +1,176 @@
+---
+title: "Wavelet features, multi-sensor fusion and multistress fingerprints"
+output: rmarkdown::html_vignette
+bibliography: references.bib
+vignette: >
+  %\VignetteIndexEntry{Wavelet features, multi-sensor fusion and multistress fingerprints}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse=TRUE,comment="#>");library(agriPlantStress)
+```
+
+# Why wavelets here?
+
+Wavelets separate a signal into scale-dependent approximation and detail
+components. For an orthonormal discrete wavelet transform, signal energy is
+preserved across coefficients [@PercivalWalden2000].
+
+Version 0.8.0 deliberately starts with the Haar DWT because its algorithm and
+energy accounting are transparent enough for numerical regression tests.
+
+# Wavelet features of spectra
+
+```{r}
+sp <- aps_spectrum(aps_demo_data("spectra"),id="sample_id")
+w <- aps_wave_spectrum(sp,levels=4,pad="zero")
+head(aps_wave_features(w))
+```
+
+For zero padding, the package tests Parseval-type energy equality:
+
+\[
+\|x_{pad}\|^2 = E_A + \sum_j E_{D_j}.
+\]
+
+Relative detail energies and wavelet entropy are also returned.
+
+# OJIP and time series
+
+The same feature contract applies to OJIP traces and longitudinal sensor data:
+
+```{r eval=FALSE}
+wo <- aps_wave_ojip(ojip,signal="Ft",group="trace_id",time="time_s")
+wt <- aps_wave_time(data,value="SPAD",time="day",group="plant_id")
+```
+
+This does not replace the physiologically defined OJIP/JIP parameters from
+0.3.0. Wavelets are a complementary representation.
+
+# 2D image wavelets
+
+```{r}
+M <- outer(seq(-1,1,length.out=32),seq(-1,1,length.out=32),function(x,y)exp(-4*(x^2+y^2)))
+wi <- aps_wave_image(M,levels=3)
+wi@features
+```
+
+For FLIR or RGB objects, image masks can be retained. The current implementation
+extracts scale/orientation energy and does not claim automated lesion diagnosis.
+
+# Sensor fusion by biological key
+
+```{r}
+p <- aps_demo_data("fusion_physiology")
+c <- aps_demo_data("fusion_chemistry")
+s <- aps_demo_data("fusion_spectral")
+
+fusion <- aps_sensor_fusion(
+ list(physiology=p,chemistry=c,spectral=s),
+ by="sample_id",
+ method="block_scaled"
+)
+```
+
+The critical rule is alignment by the biological key. Bands, pixels, technical
+readings and repeated observations are not silently turned into independent
+rows.
+
+`block_scaled` first standardizes features and then scales each block by its
+Frobenius norm before concatenation. This is a transparent exploratory fusion,
+not a supervised learner.
+
+# Stress fingerprints
+
+```{r}
+ctx <- aps_demo_data("fusion_context")
+z <- merge(ctx,p,by="sample_id")
+fp <- aps_stress_fingerprint(
+ z,stress="treatment",
+ features=c("SPAD","FvFm","PhiPSII","A","gs","psi_leaf","Tleaf"),
+ control="control"
+)
+head(fp@fingerprint)
+```
+
+Each feature is expressed relative to the control, optionally in control-SD or
+pooled-SD units. This creates an interpretable stress signature.
+
+A distance matrix between fingerprints is available:
+
+```{r}
+aps_stress_fingerprint_distance(fp)
+```
+
+# Explicit severity scores
+
+A severity score is only produced when the researcher supplies the expected
+stress direction and feature weights:
+
+```{r eval=FALSE}
+sev <- aps_stress_severity(
+ z,
+ features=c("SPAD","FvFm","A","Tleaf"),
+ reference=z$treatment=="control",
+ directions=c(SPAD=-1,FvFm=-1,A=-1,Tleaf=1),
+ weights=c(SPAD=1,FvFm=1,A=1,Tleaf=1),
+ id="sample_id"
+)
+```
+
+No weights are learned in this release.
+
+# Early warning
+
+```{r}
+ew <- aps_demo_data("early_warning")
+warn <- aps_early_warning(
+ ew,feature="SPAD",time="day",group="treatment",
+ control="control",threshold=1.5,direction="decrease",
+ consecutive=2
+)
+aps_detection_time(warn)
+```
+
+At each date, the stress-group mean is standardized against the contemporaneous
+control mean and SD. The first sustained threshold crossing is recorded.
+
+That is an interpretable detection rule, not a forecast probability.
+
+# Multistress labels
+
+When experimental design has explicit logical stress factors:
+
+```{r}
+x <- data.frame(
+ salinity=c(FALSE,TRUE,TRUE,FALSE),
+ K_def=c(FALSE,FALSE,TRUE,TRUE)
+)
+aps_multistress(x,c("salinity","K_def"))
+```
+
+The combined label remains separate from the measured sensor evidence.
+
+# What is intentionally deferred?
+
+Version 0.8.0 does not contain:
+
+- random forest / XGBoost classifiers;
+- CNN/transformer HSI models;
+- learned multimodal fusion;
+- SHAP/XAI;
+- conformal prediction;
+- spatially blocked final validation.
+
+Those belong to 0.9.0, where leakage-resistant validation can be designed around
+plants, plots, fields, dates and sites.
+
+# Exercises
+
+1. Verify Haar energy conservation by hand on a four-value signal.
+2. Compare spectral wavelet energies among treatments.
+3. Fuse physiology and chemistry with and without block scaling.
+4. Reverse a severity direction and explain the sign change.
+5. Compare detection times for SPAD, Fv/Fm and assimilation.
+6. Explain why an early-warning threshold chosen after seeing the test data is optimistic.

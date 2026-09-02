@@ -1,0 +1,531 @@
+---
+title: "agriPlantStress 1.0.0: Consolidated Scientific Workflow for Crop-Stress Diagnosis"
+output: rmarkdown::html_vignette
+bibliography: references.bib
+vignette: >
+  %\VignetteIndexEntry{agriPlantStress 1.0.0: Consolidated Scientific Workflow for Crop-Stress Diagnosis}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse=TRUE,comment="#>",eval=FALSE)
+library(agriPlantStress)
+```
+
+# Scientific objective
+
+`agriPlantStress` 1.0.0 organizes crop-stress evidence so that the final
+interpretation can be traced back to the experimental unit, original
+measurement, instrument/protocol, quality-control decision and scientific
+transformation.
+
+```text
+experimental design + provenance
+            |
+ instrument protocol + QC
+            |
+ +----------+----------+-----------+
+ |                     |           |
+ physiology          imaging     chemistry
+ |                     |           |
+ Falker/PAM/OJIP     FLIR/RGB/HSI EC/ions
+ IRGA/water          spectra      nutrients
+ |                     |           |
+ +----------+----------+-----------+
+            |
+        DRIS / CND
+            |
+      sensor fusion
+            |
+ grouped/spatial/time validation
+            |
+     predictive models
+            |
+ calibration + conformal uncertainty
+            |
+       XAI + model card
+```
+
+The package deliberately avoids replacing all layers with a single universal
+stress score.
+
+# 1. Experimental unit first
+
+Pixels, wavelengths and repeated readings can greatly exceed the number of
+independent plants or plots. The biological unit must therefore precede
+modelling.
+
+```{r}
+design <- aps_design(
+ data.frame(
+   plant_id=sprintf("P%03d",1:48),
+   block=rep(1:4,each=12),
+   treatment=rep(c("control","salinity","K_def","salinity_x_K_def"),12)
+ ),
+ unit_id="plant_id"
+)
+```
+
+Record block/plot/field, repeated dates, destructive sampling and technical
+replicates. This is the first defense against pseudoreplication.
+
+# 2. Instrument and protocol layer
+
+Instrument identity is scientific metadata, not a decorative label.
+
+Supported profiles span Falker chlorophyll meters, PAM/OJIP fluorometers,
+LI-COR gas-exchange systems, porometers, pressure chambers, FLIR thermal
+cameras, RGB/spectral/HSI devices, nutrition laboratories and EC meters.
+
+```{r}
+falker <- aps_instrument(
+ "chlorophyll_meter",
+ manufacturer="Falker",
+ model="CFL2060",
+ profile="falker_clorofilog_cfl2060"
+)
+aps_instrument_profiles()
+```
+
+Protocols should preserve adaptation state, light intensity, chamber settings,
+emissivity, distance, leaf/tissue position and calibration state when relevant.
+
+# 3. Chlorophyll-meter evidence
+
+```{r}
+chl <- aps_clorofilog(
+ aps_demo_data("clorofilog_cfl2060"),
+ instrument=falker
+)
+aps_chl_summary(chl)
+```
+
+ICF/SPAD/CCI are optical indices. Calibration to chemical chlorophyll or N is
+study-specific.
+
+# 4. PAM fluorescence
+
+\[
+F_v/F_m=(F_m-F_o)/F_m
+\]
+
+\[
+Y(II)=(F_m'-F_s)/F_m'
+\]
+
+\[
+NPQ=(F_m-F_m')/F_m'
+\]
+
+```{r}
+pam <- aps_pam(aps_demo_data("pam"))
+aps_fvfm(pam)
+aps_yii(pam)
+aps_npq(pam)
+```
+
+ETR requires explicit optical assumptions; generic absorptance/PSII partition
+values are not silently inserted.
+
+# 5. OJIP/JIP-test
+
+The full transient remains the primary observation.
+
+```{r}
+oj <- aps_ojip(
+ aps_demo_data("ojip"),
+ time="time_us",fluorescence="fluorescence",id="sample_id"
+)
+steps <- aps_ojip_steps(oj)
+jip <- aps_jip(oj)
+```
+
+O, K/F300, J, I and P are extracted with documented timing. Missing K/F300 is
+not silently imputed for Mo-dependent quantities.
+
+```{r}
+wr <- aps_ojip_wave_ready(oj,n=256)
+```
+
+Interpolation to a common support is not itself a wavelet transform.
+
+# 6. Gas exchange
+
+The IRGA layer preserves \(A\), \(g_s\), \(E\), \(C_i\), \(C_a\), leaf
+temperature, VPD and PPFD when available.
+
+```{r}
+# gas <- aps_irga(irga_data)
+# aps_wue(gas)
+```
+
+\[
+WUE=A/E,\qquad iWUE=A/g_s.
+\]
+
+A-Ci and light-response analyses retain their model assumptions and optional
+backend provenance.
+
+# 7. Plant water relations
+
+Pressure-chamber sign conventions remain explicit.
+
+Relative water content is:
+
+\[
+RWC=\frac{FW-DW}{TW-DW}\times100.
+\]
+
+```{r}
+aps_rwc(8,10,2)
+```
+
+Multiplying all three masses by the same positive number must leave RWC
+unchanged; 1.0.0 freezes this as a metamorphic regression test.
+
+# 8. Thermal phenotyping
+
+Radiometric interpretation retains emissivity, reflected temperature,
+atmospheric temperature, RH, distance and mask.
+
+Empirical CWSI:
+
+\[
+CWSI=\frac{T_c-T_{wet}}{T_{dry}-T_{wet}}.
+\]
+
+```{r}
+aps_cwsi(28,24,32)
+```
+
+Wet and dry references are explicit. The package does not create a universal
+crop baseline.
+
+# 9. RGB phenotyping
+
+ExG, GLI, VARI and NGRDI are transparent image features. Segmentation and
+visible symptom fractions remain descriptive.
+
+Yellowing is not uniquely N deficiency; reddening is not uniquely P deficiency;
+marginal discoloration is not automatically K deficiency.
+
+RGB and thermal scenes can be paired while registration provenance is retained.
+
+# 10. Tissue nutrition
+
+```{r}
+survey <- aps_demo_data("nutrition_survey")
+nutrition <- aps_nutrition(
+ transform(survey,N=N_pct,P=P_pct,K=K_pct,Ca=Ca_pct,Mg=Mg_pct,S=S_pct),
+ nutrients=c("N","P","K","Ca","Mg","S"),
+ units=setNames(rep("%",6),c("N","P","K","Ca","Mg","S")),
+ tissue="diagnostic leaf",
+ growth_stage="documented stage"
+)
+```
+
+Sufficiency intervals are external scientific references:
+
+```{r}
+aps_sufficiency(nutrition,aps_demo_data("sufficiency_ranges"))
+```
+
+They are not hard-coded universal recommendations.
+
+# 11. Salinity and ionic balance
+
+An `AgriSalinity` object can combine EC with Na, K, Cl, Ca and Mg and derive
+transparent ionic ratios such as:
+
+\[
+Na/K.
+\]
+
+Crop, extract and measurement-context thresholds remain external to the generic
+API.
+
+# 12. DRIS
+
+```{r}
+d <- aps_demo_data("dris_survey")
+names(d)[match(c("N_pct","P_pct","K_pct","Ca_pct","Mg_pct","S_pct"),names(d))] <-
+ c("N","P","K","Ca","Mg","S")
+
+dn <- aps_dris_norms(
+ d,c("N","P","K","Ca","Mg","S"),
+ yield="yield_t_ha",
+ reference_quantile=.75,
+ ratio_selection="canonical"
+)
+dr <- aps_dris(d[1:12,],dn,id="sample_id",method="jones")
+aps_dris_nbi(dr)
+```
+
+Jones, Beaufils and Elwali-Gascho formulas remain separate. A most-negative
+index means relative imbalance within the selected DRIS system, not proof of
+fertilizer response.
+
+# 13. CND and compositional geometry
+
+Selected nutrients are converted to a common mass basis and closed with a
+residual component.
+
+```{r}
+comp <- aps_cnd_composition(
+ d,c("N","P","K","Ca","Mg","S"),
+ units=setNames(rep("%",6),c("N","P","K","Ca","Mg","S"))
+)
+```
+
+CLR:
+
+\[
+clr_i=\log(x_i)-D^{-1}\sum_j\log(x_j),
+\qquad \sum_i clr_i=0.
+\]
+
+```{r}
+clr <- aps_cnd_clr(comp)
+rowSums(clr)
+```
+
+ILR uses \(D-1\) orthonormal coordinates with an explicit basis:
+
+```{r}
+B <- aps_cnd_basis(comp,"helmert")
+z <- aps_cnd_ilr(comp,B)
+```
+
+Mahalanobis distance is calculated in nonsingular ILR geometry.
+
+# 14. Spectroscopy and HSI
+
+Spectra retain wavelength axis and preprocessing history.
+
+```{r}
+# sp <- aps_spectrum(spectral_data)
+# sp_snv <- aps_spectral_preprocess(sp,"snv")
+# aps_indices(sp)
+```
+
+NDVI/NDRE/PRI/WBI/PSRI/CRI1 are features, not unique stress diagnoses.
+
+HSI ingestion emphasizes validated reflectance/export products and supported
+ENVI layouts rather than reverse engineering proprietary acquisition formats.
+
+# 15. Wavelet features
+
+Wavelets provide multiscale representations of spectra, OJIP, images and time
+series.
+
+The internal Haar implementation is checked for energy conservation on its
+documented padded signal. Wavelet features complement, rather than replace,
+physiological parameters.
+
+# 16. Sensor fusion
+
+Fusion occurs after summarization to the biological unit:
+
+```text
+one plant/plot/sample
+  ├ fluorescence
+  ├ gas exchange
+  ├ water/thermal/RGB
+  ├ spectral/wavelet
+  └ chemistry/DRIS/CND
+           ↓
+        one row
+```
+
+Pixels and wavelengths are not replicates.
+
+# 17. Multistress and early warning
+
+Known factorial treatments can be labelled explicitly, e.g.
+`salinity_x_K_def`, while measured features remain evidence.
+
+Early-warning analysis asks which signal crosses a predeclared criterion first,
+for example:
+
+\[
+t_{PRI},t_{PAM},t_{IRGA},t_{thermal},t_{visual}.
+\]
+
+# 18. Leakage-aware predictive modelling
+
+```{r}
+ml <- aps_demo_data("ml_fusion")
+split <- aps_split(
+ ml,method="group",id_cols="field_id",
+ prop_train=.6,prop_calibration=.2,seed=123
+)
+aps_leakage_check(split)
+```
+
+For spatial transfer, use spatial blocks. For future-time prediction, use
+chronological assessment. For deployment claims, use external site/year/cultivar
+data where possible.
+
+# 19. Transparent baselines
+
+```{r}
+num <- names(ml)[vapply(ml,is.numeric,logical(1))]
+pred <- setdiff(num,c("severity_target","x_m","y_m","date_index"))[1:4]
+train <- aps_split_data(split,"train")
+cal <- aps_split_data(split,"calibration")
+test <- aps_split_data(split,"test")
+
+reg <- aps_train(train,"severity_target",pred,"regression","lm")
+aps_evaluate(reg,test)
+```
+
+Optional ranger/xgboost/torch models should outperform a transparent baseline
+under the same assessment structure before complexity is justified.
+
+# 20. Nested tuning
+
+Inner folds select hyperparameters. Outer folds estimate generalization.
+Untouched final test/external data remain outside both processes.
+
+```{r}
+# aps_nested_tune(...)
+```
+
+# 21. Probability calibration
+
+```{r}
+clf <- aps_train(train,"stress_binary",pred,"classification","glm")
+platt <- aps_calibrate_probability(clf,cal,"platt")
+```
+
+The calibration partition is separate from training.
+
+# 22. Conformal uncertainty
+
+For regression:
+
+\[
+s_i=|y_i-\hat y_i|.
+\]
+
+The implemented split-conformal interval is:
+
+\[
+[\hat y-q,\hat y+q].
+\]
+
+```{r}
+cf <- aps_conformal(reg,cal,alpha=.10)
+aps_conformal_predict(reg,cf,test)
+```
+
+Coverage relies on the relevant exchangeability assumption and can degrade
+under domain shift.
+
+# 23. Explainability
+
+```{r}
+ex <- aps_explain(reg,test,repeats=5)
+ex@importance
+```
+
+Permutation importance is predictive, not causal. Strong importance for CWSI,
+PRI or a nutrient index does not prove mechanism or fertilizer response.
+
+# 24. Model cards
+
+```{r}
+card <- aps_model_card(
+ reg,split=split,evaluation=aps_evaluate(reg,test),
+ intended_use="crop-stress research",
+ limitations=c("validate in target crop/site",
+               "feature acquisition time must match deployment time")
+)
+card@table
+```
+
+The card keeps performance attached to its intended use, validation structure
+and limitations.
+
+# 25. Integrated factorial experiment
+
+A salinity × potassium study may use:
+
+- randomized blocks and persistent plant IDs;
+- repeated Falker/PAM/thermal/spectral readings;
+- selected OJIP and IRGA dates;
+- destructive RWC/tissue chemistry;
+- final biomass/yield.
+
+A defensible path is:
+
+```text
+protocol/QC
+   ↓
+sensor-specific physiology
+   ↓
+time-aligned biological units
+   ↓
+absolute nutrients + DRIS + CND
+   ↓
+early-warning analysis
+   ↓
+fusion
+   ↓
+group/site/time validation
+   ↓
+baseline + candidate model
+   ↓
+calibration + conformal uncertainty
+   ↓
+XAI + model card
+```
+
+# 26. Claim hierarchy
+
+**Measurement:** leaf temperature increased.
+
+**Physiological association:** higher temperature coincided with lower
+stomatal conductance.
+
+**Diagnostic association:** thermal/fluorescence features discriminated a known
+stress treatment.
+
+**Agronomic causal/recommendation:** an intervention corrects yield loss.
+
+The fourth claim requires intervention/response evidence. DRIS/CND rankings or
+ML importance alone cannot supply it.
+
+# 27. Reproducibility archive
+
+Archive package version, design, raw provenance, instruments, protocols,
+calibrations, QC, unit IDs, formula/backend versions, DRIS/CND reference
+definitions, CoDA zero handling, spectral preprocessing, fusion keys, split
+strategy, tuning grid, calibration set, conformal alpha, seeds, external domain,
+model card and `sessionInfo()`.
+
+# 28. Stable 1.0.0 API
+
+The complete frozen public contract is:
+
+```text
+inst/specification/API_FREEZE_1.0.0.csv
+```
+
+with cryptographic export fingerprint:
+
+```text
+inst/specification/API_FINGERPRINT_1.0.0.sha256
+```
+
+No export from the final 0.9.0 namespace is intentionally removed.
+
+# Conclusion
+
+The package's purpose is not to automate agronomic judgment into one score.
+Its purpose is to make experimental, physiological, chemical, imaging,
+spectral, statistical and predictive evidence interoperable without losing
+their assumptions.
+
+Version 1.0.0 freezes that architecture as the first Consolidated Scientific
+Release.

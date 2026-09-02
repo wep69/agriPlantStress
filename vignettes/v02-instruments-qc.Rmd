@@ -1,0 +1,273 @@
+---
+title: "Instrument registry, protocols, calibration, import, and quality control"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Instrument registry, protocols, calibration, import, and quality control}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+library(agriPlantStress)
+```
+
+# Why instruments need a data model
+
+Two files can contain a column named `value` while representing entirely
+different scientific quantities. A robust workflow therefore identifies the
+instrument family and acquisition protocol before interpreting columns.
+
+Version 0.1.0 registers thirteen profiles:
+
+```{r}
+aps_instrument_profiles()
+```
+
+A profile is not a promise that every vendor export is already supported. It is
+a stable semantic contract used to stage parsers and specialist algorithms.
+
+# Chlorophyll meter
+
+```{r}
+spad <- aps_instrument(
+  "chlorophyll_meter",
+  manufacturer = "Konica Minolta",
+  model = "SPAD-502Plus"
+)
+
+p_spad <- aps_protocol(
+  spad,
+  "SPAD-SAME-LEAF-POSITION",
+  settings = list(readings_per_leaf = 3, avoid_major_veins = TRUE)
+)
+```
+
+The package records the optical index and protocol. It does not automatically
+convert SPAD to N concentration.
+
+# PAM fluorescence
+
+```{r}
+pam <- aps_instrument(
+  "pam_fluorometer",
+  manufacturer = "Walz",
+  model = "PAM-family"
+)
+
+p_pam <- aps_protocol(
+  pam,
+  "PAM-DARK-LIGHT",
+  settings = list(record_saturation_pulses = TRUE),
+  adaptation = list(dark_minutes = 30)
+)
+```
+
+Later versions will calculate Fv/Fm, Y(II), NPQ, qP/qL, and ETR only when the
+required raw quantities and acquisition state are present.
+
+# OJIP
+
+```{r}
+ojip <- aps_instrument("ojip_fluorometer", model = "fast fluorescence")
+p_ojip <- aps_protocol(
+  ojip,
+  "OJIP-DARK-ADAPTED",
+  settings = list(preserve_full_trace = TRUE),
+  adaptation = list(dark_minutes = 30)
+)
+```
+
+The full trace is a primary measurement. JIP-test indices are derived evidence.
+
+# IRGA
+
+```{r}
+irga <- aps_instrument("irga", manufacturer = "LI-COR", model = "LI-6800")
+p_irga <- aps_protocol(
+  irga,
+  "IRGA-STEADY-STATE",
+  settings = list(
+    ppfd_umol_m2_s = 1200,
+    reference_CO2_umol_mol = 400,
+    record_VPD = TRUE,
+    record_leaf_temperature = TRUE
+  )
+)
+```
+
+A later LI-COR adapter will map real export fields into canonical variables while
+retaining the original source file and mapping.
+
+# Porometer and pressure chamber
+
+```{r}
+porometer <- aps_instrument("porometer", model = "generic")
+pressure <- aps_instrument("pressure_chamber", model = "Scholander-type")
+```
+
+For water potential, protocol metadata should include tissue, measurement timing,
+bagging where applicable, excision delay, and reporting units. For porometry,
+leaf position, environmental conditions, equilibration/stability criteria, and
+time of day can materially affect interpretation.
+
+# FLIR
+
+```{r}
+flir <- aps_instrument(
+  "thermal_camera",
+  manufacturer = "Teledyne FLIR",
+  model = "radiometric"
+)
+
+p_flir <- aps_protocol(
+  flir,
+  "FLIR-RADIOMETRIC-LEAF",
+  settings = list(
+    emissivity = 0.97,
+    reflected_temperature_C = 26,
+    atmospheric_temperature_C = 26,
+    relative_humidity_percent = 55,
+    distance_m = 0.7
+  )
+)
+```
+
+A stable future thermal workflow will use numeric radiometric temperatures. A
+palette screenshot is visualisation, not the raw thermal measurement.
+
+# RGB, multispectral, HSI, and spectra
+
+```{r}
+rgb <- aps_instrument("rgb_camera", model = "camera")
+hsi <- aps_instrument("hyperspectral", model = "ENVI-compatible cube")
+spec <- aps_instrument("spectroradiometer", model = "field/leaf spectrum")
+```
+
+The hyperspectral profile is marked `planned` because a stable importer requires
+validated handling of wavelength metadata, calibration references, cube layout,
+and file variants. Registering the profile now permits datasets to preserve
+instrument identity without claiming that all HSI formats are already supported.
+
+# Laboratory nutrition and salinity
+
+```{r}
+lab <- aps_instrument("lab_nutrition", model = "validated laboratory export")
+ec <- aps_instrument("ec_meter", model = "EC meter")
+```
+
+A laboratory result also has a protocol: tissue sampled, growth stage, sample
+preparation, analytical method, laboratory, reporting basis, detection limits,
+and QC. This becomes essential when DRIS and CND are added.
+
+# Calibration records
+
+```{r}
+cal <- aps_calibration(
+  flir,
+  date = "2026-09-01",
+  method = "laboratory verification",
+  reference = "traceable reference procedure",
+  pass = TRUE
+)
+```
+
+The example illustrates metadata structure only. It does not define a universal
+FLIR calibration procedure.
+
+# Generic import
+
+A stable importer must not guess column meaning aggressively. The user supplies a
+profile and can supply an explicit mapping.
+
+```{r, eval=FALSE}
+m <- aps_import(
+  "export.csv",
+  profile = "generic_spad",
+  mapping = c(
+    plant_id = "PlantID",
+    SPAD = "Reading"
+  )
+)
+```
+
+The imported object records an MD5 hash of the file. This makes it possible to
+verify whether a later analysis used exactly the same source export.
+
+Excel support is optional and uses `readxl`. CSV/TSV/RDS remain available without
+Excel dependencies.
+
+# Measurement objects
+
+```{r}
+dat <- aps_demo_data("integrated")
+spad_dat <- dat[c("plant_id", "day", "SPAD")]
+
+m <- aps_measurement(
+  spad_dat,
+  spad,
+  p_spad,
+  unit = list(SPAD = "index"),
+  subject_id = "plant_id",
+  derived = FALSE
+)
+```
+
+Future derived objects can set `derived = TRUE`. That distinction prevents a
+machine-learning prediction from being presented as though it were a direct
+instrument reading.
+
+# QC principles
+
+```{r}
+qc <- aps_qc(m)
+qc
+```
+
+The package applies generic checks for missing values, non-finite numeric values,
+and exact duplicate rows. The SPAD profile also flags values outside the
+instrument-scale range used by the teaching contract. A flag is not an automatic
+exclusion.
+
+Project rules can be added:
+
+```{r}
+qc2 <- aps_qc(
+  m,
+  rules = list(
+    negative_index = function(d) !is.na(d$SPAD) & d$SPAD < 0
+  )
+)
+```
+
+`action = "error"` is useful in production pipelines where flagged data should
+stop processing. `action = "repair"` does not authorise automatic scientific
+data correction; version 0.1.0 deliberately returns measurement values
+unchanged.
+
+# `aps_doctor()`
+
+```{r}
+aps_doctor()
+```
+
+The doctor reports core version requirements, bundled assets, the instrument
+registry, and optional packages. Specialist backends are intentionally not
+required by 0.1.0.
+
+# Designing a new adapter
+
+Before adding an instrument-specific importer:
+
+1. collect multiple real export files, preferably from different firmware/software versions;
+2. retain vendor headers and metadata;
+3. document canonical variable names and units;
+4. test missing and renamed columns;
+5. preserve the source file hash;
+6. compare imported values against the vendor export numerically;
+7. add a data card for de-identified test fixtures;
+8. create differential tests if a validated reference parser exists;
+9. mark the adapter experimental until the fixtures cover the supported formats.
+
+This process is slower than writing `read.csv()` around one file. It is also what
+turns a convenience script into scientific infrastructure.

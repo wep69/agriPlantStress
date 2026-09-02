@@ -1,0 +1,162 @@
+TY  - JOUR
+AU  - Baker, Neil R.
+PY  - 2008
+TI  - Chlorophyll fluorescence: a probe of photosynthesis in vivo
+JO  - Annual Review of Plant Biology
+VL  - 59
+SP  - 89-113
+DO  - 10.1146/annurev.arplant.59.032607.092759
+ER  - 
+
+TY  - JOUR
+AU  - Murchie, E.H.
+AU  - Lawson, T.
+PY  - 2013
+TI  - Chlorophyll fluorescence analysis: a guide to good practice and understanding some new applications
+JO  - Journal of Experimental Botany
+VL  - 64
+IS  - 13
+SP  - 3983-3998
+DO  - 10.1093/jxb/ert208
+ER  - 
+
+TY  - JOUR
+AU  - Kramer, David M.
+AU  - Johnson, Giles
+AU  - Kiirats, Olavi
+AU  - Edwards, Gerald E.
+PY  - 2004
+TI  - New fluorescence parameters for the determination of QA redox state and excitation energy fluxes
+JO  - Photosynthesis Research
+VL  - 79
+IS  - 2
+SP  - 209-218
+DO  - 10.1023/B:PRES.0000015391.99477.0d
+ER  - 
+
+TY  - JOUR
+AU  - Parent, Léon-Étienne
+AU  - Dafir, M.
+PY  - 1992
+TI  - A theoretical concept of compositional nutrient diagnosis
+JO  - Journal of the American Society for Horticultural Science
+VL  - 117
+IS  - 2
+SP  - 239-242
+DO  - 10.21273/JASHS.117.2.239
+ER  - 
+
+TY  - BOOK
+AU  - Beaufils, E.R.
+PY  - 1973
+TI  - Diagnosis and Recommendation Integrated System (DRIS): A General Scheme for Experimentation and Calibration Based on Principles Developed from Research in Plant Nutrition
+JO  - Soil Science Bulletin
+VL  - 1
+SP  - 132 p.
+ER  - 
+
+TY  - JOUR
+AU  - Duursma, Remko A.
+PY  - 2015
+TI  - Plantecophys - An R Package for Analysing and Modelling Leaf Gas Exchange Data
+JO  - PLOS ONE
+VL  - 10
+IS  - 11
+SP  - e0143346
+DO  - 10.1371/journal.pone.0143346
+ER  - 
+
+TY  - JOUR
+AU  - Valavi, Roozbeh
+AU  - Elith, Jane
+AU  - Lahoz-Monfort, José J.
+AU  - Guillera-Arroita, Gurutzeta
+PY  - 2019
+TI  - blockCV: An R package for generating spatially or environmentally separated folds for k-fold cross-validation of species distribution models
+JO  - Methods in Ecology and Evolution
+VL  - 10
+IS  - 2
+SP  - 225-232
+DO  - 10.1111/2041-210X.13107
+ER  - 
+
+TY  - JOUR
+AU  - Zhou, Zheng
+AU  - Majeed, Yaqoob
+AU  - Diverres Naranjo, Geraldine
+AU  - Gambacorta, Elena M.T.
+PY  - 2021
+TI  - Assessment for crop water stress with infrared thermal imagery in precision agriculture: A review and future prospects for deep learning applications
+JO  - Computers and Electronics in Agriculture
+VL  - 182
+SP  - 106019
+DO  - 10.1016/j.compag.2021.106019
+ER  - 
+
+TY  - JOUR
+AU  - Wicharuck, Suwimon
+AU  - Suang, Sutasinee
+AU  - Chaichana, Chatchawan
+AU  - Chromkaew, Yupa
+AU  - Mawan, Nipon
+AU  - Soilueang, Phonlawat
+AU  - Khongdee, Nuttapon
+PY  - 2024
+TI  - The implementation of the SPAD-502 Chlorophyll meter for the quantification of nitrogen content in Arabica coffee leaves
+JO  - MethodsX
+VL  - 12
+SP  - 102566
+DO  - 10.1016/j.mex.2024.102566
+ER  - 
+
+TY  - JOUR
+AU  - Ram, Billy G.
+AU  - Oduor, Peter
+AU  - Igathinathane, C.
+AU  - Howatt, Kirk
+AU  - Sun, Xin
+PY  - 2024
+TI  - A systematic review of hyperspectral imaging in precision agriculture: Analysis of its current state and future prospects
+JO  - Computers and Electronics in Agriculture
+VL  - 222
+SP  - 109037
+DO  - 10.1016/j.compag.2024.109037
+ER  - 
+
+TY  - JOUR
+AU  - Velazquez-Chavez, L.J.
+AU  - Daccache, Andre
+AU  - Mohamed, A.Z.
+AU  - Centritto, M.
+PY  - 2024
+TI  - Plant-based and remote sensing for water status monitoring of orchard crops: Systematic review and meta-analysis
+JO  - Agricultural Water Management
+VL  - 303
+SP  - 109051
+DO  - 10.1016/j.agwat.2024.109051
+ER  - 
+
+TY  - JOUR
+AU  - Soares, Cíntia Cristina
+AU  - Regazzo, Jamile Raquel
+AU  - Silva, Thiago Lima da
+AU  - Tavares, Marcos Silva
+PY  - 2026
+TI  - Applications of Machine Learning and Deep Learning for Foliar Nutritional Deficiency: A Systematic Review
+JO  - AgriEngineering
+VL  - 8
+IS  - 3
+SP  - 101
+DO  - 10.3390/agriengineering8030101
+ER  - 
+
+TY  - COMP
+AU  - da Silva Ribeiro, Joao Everthon
+AU  - da Silva, Toshik Iarley
+AU  - Rodriguez, Ronald Maldonado
+PY  - 2026
+TI  - fluorojip: Analysis of Chlorophyll a Fluorescence Transient Parameters
+JO  - R package fluorojip
+VL  - 0.1.1
+DO  - 10.32614/CRAN.package.fluorojip
+ER  - 

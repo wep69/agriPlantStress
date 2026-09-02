@@ -1,0 +1,242 @@
+---
+title: "DRIS from reference population to uncertainty-aware nutritional diagnosis"
+output: rmarkdown::html_vignette
+bibliography: references.bib
+vignette: >
+  %\VignetteIndexEntry{DRIS from reference population to uncertainty-aware nutritional diagnosis}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse=TRUE,comment="#>");library(agriPlantStress)
+```
+
+# What DRIS actually diagnoses
+
+The Diagnosis and Recommendation Integrated System was developed to interpret
+plant composition through nutrient ratios and their deviation from a reference
+population [@WalworthSumner1987]. A DRIS result depends on:
+
+1. the analytical dataset;
+2. the reference population;
+3. nutrient-ratio orientation;
+4. the DRIS function formula;
+5. the nutrients included.
+
+None of these should be hidden.
+
+# Independent survey data
+
+```{r}
+d <- aps_demo_data("dris_survey")
+names(d)[match(
+  c("N_pct","P_pct","K_pct","Ca_pct","Mg_pct","S_pct"),
+  names(d)
+)] <- c("N","P","K","Ca","Mg","S")
+```
+
+The 480 rows represent independent synthetic field units. This is preferable
+for norm construction to treating repeated leaves or repeated dates as
+independent reference observations.
+
+# Reference population
+
+The simplest teaching example defines the upper yield quartile as reference:
+
+```{r}
+norms <- aps_dris_norms(
+  d,
+  nutrients=c("N","P","K","Ca","Mg","S"),
+  yield="yield_t_ha",
+  reference_quantile=.75,
+  ratio_selection="canonical"
+)
+head(norms@norms)
+norms@reference_definition
+```
+
+For advisory research, the reference definition should be validated and may
+need environmental, cultivar, age or regional stratification.
+
+# Ratio orientation
+
+Version 0.6.0 supports:
+
+- `canonical`: one ratio per nutrient pair in the supplied nutrient order;
+- `variance`: orientation selected from relative low/reference variance;
+- `correlation`: orientation selected from association with yield;
+- `explicit`: researcher supplies numerator/denominator pairs.
+
+Different orientation-selection criteria occur in the DRIS literature.
+They are not silently interchanged.
+
+# Jones function
+
+For a sample ratio \(A/B\), reference mean \(a/b\), standard deviation \(s\)
+and sensitivity constant \(k\),
+
+\[
+f(A/B)=
+\frac{A/B-a/b}{s}k.
+\]
+
+This reduced function was proposed by Jones [@Jones1981DRIS].
+
+```{r}
+j <- aps_dris(
+  d[1:12,],
+  norms,
+  id="sample_id",
+  method="jones"
+)
+head(j@functions)
+head(j@indices)
+```
+
+# Beaufils function
+
+For \(A/B<a/b\),
+
+\[
+f(A/B)=
+\left(1-\frac{a/b}{A/B}\right)
+\frac{100k}{CV},
+\]
+
+while for \(A/B>a/b\),
+
+\[
+f(A/B)=
+\left(\frac{A/B}{a/b}-1\right)
+\frac{100k}{CV}.
+\]
+
+```{r}
+b <- aps_dris(d[1:12,],norms,id="sample_id",method="beaufils")
+```
+
+# Elwali-Gascho modification
+
+The Elwali-Gascho form uses the Beaufils-type function outside a band around the
+reference mean and sets the ratio function to zero inside approximately
+mean plus/minus one standard deviation.
+
+```{r}
+e <- aps_dris(d[1:12,],norms,id="sample_id",
+              method="elwali_gascho")
+```
+
+The formula used is stored in every result.
+
+# Nutrient indices
+
+For nutrient \(A\), functions where \(A\) is the numerator contribute
+positively and functions where it is the denominator contribute negatively:
+
+\[
+I_A =
+\frac{
+\sum f(A/B_i)-\sum f(B_j/A)
+}{
+m+n
+}.
+\]
+
+```{r}
+aps_dris_rank(j,"deficiency")
+```
+
+A more-negative index means **relative deficiency in the selected DRIS balance**.
+It does not prove that applying that nutrient will increase yield.
+
+# Nutritional balance
+
+The Nutritional Balance Index is
+
+\[
+NBI = \sum_i |I_i|,
+\]
+
+and
+
+\[
+NBI_m=\frac{1}{p}\sum_i|I_i|.
+\]
+
+```{r}
+aps_dris_nbi(j)
+```
+
+The sum of nutrient indices is also retained as a numerical invariant and
+should be near zero when the complete pair system is available.
+
+# Near-balance band
+
+A researcher may define an explicit index band:
+
+```{r}
+aps_dris_status(j,balanced_band=.2)
+```
+
+The package does not prescribe a universal cutoff.
+
+# Reference uncertainty by bootstrap
+
+A single reference sample can produce deceptively deterministic rankings.
+Version 0.6.0 can bootstrap the reference population:
+
+```{r eval=FALSE}
+bt <- aps_dris_bootstrap(
+  norms,
+  d[1:5,],
+  id="sample_id",
+  method="jones",
+  B=500,
+  seed=42
+)
+head(bt@intervals)
+head(bt@rank_probability)
+```
+
+The output includes confidence intervals for each nutrient index and the
+probability that each nutrient is the most-negative index.
+
+This is deliberately described as **reference-sample uncertainty**, not total
+diagnostic uncertainty.
+
+# Frozen numerical checks
+
+The package ships golden Jones norms/functions/indices independently generated
+from the synthetic survey. These are software regression fixtures, not
+agronomic norms.
+
+```{r}
+aps_demo_data("dris_norms_golden")
+aps_demo_data("dris_indices_golden")
+```
+
+# DRIS versus sufficiency ranges
+
+Sufficiency ranges evaluate absolute concentration against an external interval.
+DRIS evaluates relative nutrient balance against a multivariate reference
+population. They answer related but non-identical questions
+[@MouraoFilho2004].
+
+A good diagnostic report can show both.
+
+# Preparing for CND
+
+CND differs conceptually because it explicitly treats nutrient composition with
+log-ratio transformations. That layer is intentionally reserved for 0.7.0
+rather than being approximated inside DRIS.
+
+# Exercises
+
+1. Rebuild norms using the 80th rather than 75th yield percentile.
+2. Compare canonical, variance and correlation ratio orientation.
+3. Compare Jones, Beaufils and Elwali-Gascho indices.
+4. Verify that the nutrient-index sum is approximately zero.
+5. Bootstrap five samples and compare deterministic rank with
+   `p_most_negative`.
+6. Explain why "most negative DRIS index" and "largest fertilizer yield
+   response" are not logically equivalent.

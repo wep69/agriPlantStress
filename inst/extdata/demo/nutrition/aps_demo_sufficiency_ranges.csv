@@ -1,0 +1,7 @@
+nutrient,lower,upper,unit,source
+N,2.9,3.7,%,synthetic_teaching_range
+P,0.27,0.39,%,synthetic_teaching_range
+K,2.4,3.5,%,synthetic_teaching_range
+Ca,1.25,1.9,%,synthetic_teaching_range
+Mg,0.36,0.6,%,synthetic_teaching_range
+S,0.23,0.36,%,synthetic_teaching_range

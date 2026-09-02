@@ -1,0 +1,443 @@
+---
+title: "OJIP transients and the JIP-test: preserving the curve before calculating indices"
+author: "Walter Esfrain Pereira and Magali Haidee Pereira Martinez"
+output: rmarkdown::html_vignette
+bibliography: references.bib
+vignette: >
+  %\VignetteIndexEntry{OJIP transients and the JIP-test: preserving the curve before calculating indices}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse=TRUE,comment="#>")
+library(agriPlantStress)
+```
+
+# Learning objectives
+
+The OJIP transient is a time-resolved physiological signal. The most important
+software-design decision is therefore to preserve the complete curve before
+reducing it to JIP-test parameters. This vignette develops a workflow in which:
+
+1. the original time and fluorescence remain available;
+2. the O, K, J, I and P extraction rule is explicit;
+3. parameters that require K/F300 are not guessed when K is unavailable;
+4. normalization is reversible in the sense that raw fluorescence is preserved;
+5. quality-control flags do not delete traces;
+6. a common logarithmic time support prepares later wavelet analysis;
+7. `fluorojip` can be used as an optional differential-validation reference.
+
+The JIP-test equations implemented here follow the classical framework of
+@Strasser2004 and the methodological synthesis of @StirbetGovindjee2011.
+
+# The curve is the primary observation
+
+A typical fast chlorophyll-a fluorescence induction begins near O, rises through
+intermediate J and I phases, and reaches P or maximum fluorescence. The familiar
+step times are approximately:
+
+- O: first reliable fluorescence measurement, often near 20--50 microseconds;
+- K/F300: approximately 300 microseconds;
+- J: approximately 2 milliseconds;
+- I: approximately 30 milliseconds;
+- P: the maximum fluorescence reached by the induction.
+
+Instrument sampling schedules differ. Therefore `agriPlantStress` records the
+actual time base rather than assuming that every file has a value at exactly
+20, 300, 2000 and 30000 microseconds.
+
+# Create an OJIP object
+
+```{r}
+d <- aps_demo_data("ojip")
+head(d)
+```
+
+The demonstration table is synthetic. It contains complete traces for six
+didactic stress labels.
+
+```{r}
+oj <- aps_ojip(
+  d,
+  time="time_us",
+  fluorescence="fluorescence_a.u.",
+  id="sample_id",
+  treatment="treatment",
+  time_unit="us"
+)
+oj
+```
+
+The original columns remain in `oj@data`. An internal canonical microsecond
+column is added so traces with seconds or milliseconds can use the same
+downstream API.
+
+# Step extraction
+
+```{r}
+steps <- aps_ojip_steps(oj,method="nearest")
+head(steps)
+```
+
+The default targets are O=20 us, K=300 us, J=2 ms and I=30 ms. P is the observed
+maximum. The output also stores the actual P time and a complementary area
+estimate.
+
+For an instrument whose sampling points do not coincide closely with the target
+times, interpolation on log time can be requested.
+
+```{r}
+steps_i <- aps_ojip_steps(oj,method="linear_log")
+```
+
+The extraction method belongs in the analysis record because it can affect
+subsequent parameters.
+
+# Basic normalized variables
+
+With
+
+\[
+F_v=F_m-F_o,
+\]
+
+relative variable fluorescence at J and I is
+
+\[
+V_J=\frac{F_J-F_o}{F_m-F_o}
+\]
+
+and
+
+\[
+V_I=\frac{F_I-F_o}{F_m-F_o}.
+\]
+
+The maximum quantum yield of primary PSII photochemistry is
+
+\[
+\phi_{P0}=\frac{F_m-F_o}{F_m}.
+\]
+
+The probability that a trapped electron moves beyond the primary quinone
+acceptor is
+
+\[
+\psi_{E0}=1-V_J.
+\]
+
+The corresponding electron-transport quantum yield is
+
+\[
+\phi_{E0}=\phi_{P0}\psi_{E0}.
+\]
+
+The probability describing transfer from intersystem electron acceptors toward
+the PSI-end-acceptor side is
+
+\[
+\delta_{R0}=\frac{1-V_I}{1-V_J}.
+\]
+
+These are mathematical transformations of a measurement under the assumptions
+of the JIP framework. They are not unique causal identifiers of a particular
+stress.
+
+# Why K/F300 matters
+
+The initial slope term is calculated as
+
+\[
+M_0 =
+4\frac{F_{300\mu s}-F_o}{F_m-F_o}.
+\]
+
+From it,
+
+\[
+TR_0/RC=\frac{M_0}{V_J}
+\]
+
+\[
+ABS/RC=
+\frac{M_0/V_J}{\phi_{P0}}
+\]
+
+\[
+ET_0/RC=
+\frac{M_0}{V_J}(1-V_J)
+\]
+
+and
+
+\[
+DI_0/RC=ABS/RC-TR_0/RC.
+\]
+
+If F300 is absent, version 0.3.0 does not fabricate \(M_0\). Consequently the
+reaction-centre fluxes and PIabs that require this information remain `NA`. This
+policy intentionally agrees with the conservative behaviour documented for the
+current `fluorojip` implementation.
+
+# Calculate the JIP-test
+
+```{r}
+jip <- aps_jip(oj)
+head(jip@parameters)
+```
+
+The performance index on absorption basis is
+
+\[
+PI_{ABS} =
+\frac{RC}{ABS}
+\left(\frac{\phi_{P0}}{1-\phi_{P0}}\right)
+\left(\frac{\psi_{E0}}{1-\psi_{E0}}\right).
+\]
+
+```{r}
+head(aps_pi_abs(jip))
+```
+
+`PI_abs` integrates several components of PSII performance. A treatment effect
+on PIabs should be interpreted together with its constituent parameters and the
+experimental context, not as a mechanistic diagnosis by itself.
+
+# Hand-checkable example
+
+```{r}
+simple <- data.frame(
+  sample_id="S1",
+  Fo=200,
+  F300=260,
+  Fj=600,
+  Fi=850,
+  Fm=1000,
+  Area=50000
+)
+
+s <- aps_jip(simple)
+s@parameters
+```
+
+This dataset is constructed so several equations are easily verified:
+
+\[
+F_v/F_m=0.8,\qquad V_J=0.5,\qquad M_0=0.3.
+\]
+
+Students should calculate the other flux terms manually and compare them with
+the R output.
+
+# Missing K is informative
+
+```{r}
+without_k <- data.frame(
+  sample_id="S1",
+  Fo=200,
+  Fj=600,
+  Fi=850,
+  Fm=1000
+)
+
+aps_jip(without_k)@parameters
+```
+
+The absence of PIabs is not a software failure. It records that the information
+required by the chosen formula was not observed.
+
+This is an important general principle in `agriPlantStress`: missing scientific
+information should not be replaced by an undocumented assumption simply to
+produce a complete table.
+
+# Normalizing complete curves
+
+OP normalization is
+
+\[
+V_{OP}(t)=
+\frac{F_t-F_o}{F_m-F_o}.
+\]
+
+```{r}
+op <- aps_ojip_normalize(oj,basis="OP")
+head(op)
+```
+
+Other bases can emphasize phases of the transient:
+
+```{r}
+oj_norm <- aps_ojip_normalize(oj,basis="OJ")
+oi_norm <- aps_ojip_normalize(oj,basis="OI")
+jp_norm <- aps_ojip_normalize(oj,basis="JP")
+```
+
+Normalization aids shape comparison but does not replace the raw curve.
+
+# Quality control
+
+```{r}
+qc <- aps_ojip_qc(oj)
+qc
+```
+
+Version 0.3.0 checks:
+
+- nonpositive/nonfinite times;
+- nonfinite fluorescence;
+- duplicated times;
+- non-increasing time sequence;
+- temporal coverage around O, K, J and I;
+- Fm greater than Fo;
+- gross violations of the expected increasing O/K/J/I/P sequence.
+
+The last rule is a screening rule, not a universal biological theorem. Real
+curves can contain noise and unusual shapes. A flag means inspect the trace and
+acquisition conditions.
+
+# Trace plots
+
+A base-R log-time plot can be produced directly from the stored data.
+
+```{r fig.width=7, fig.height=5}
+one <- oj@data[oj@data$sample_id==unique(oj@data$sample_id)[1],]
+plot(
+  one$.aps_time_us,
+  one$`fluorescence_a.u.`,
+  log="x",type="l",
+  xlab="Time (microseconds)",
+  ylab="Fluorescence (a.u.)"
+)
+```
+
+The raw curve is more diagnostically informative than a bar plot of one JIP
+parameter because unusual kinetics, saturation, timing problems or shape changes
+remain visible.
+
+# Descriptive treatment summaries
+
+```{r}
+aps_jip_summary(
+  jip,
+  by="treatment",
+  parameters=c("Fv_Fm","Vj","Vi","Mo","PI_abs","ABS_RC","ETo_RC","DIo_RC")
+)
+```
+
+These summaries are descriptive. If several traces arise from repeated readings
+on the same plant, a treatment comparison must respect the plant-level
+experimental design. The package does not convert trace count into biological
+replication.
+
+# Differential validation with fluorojip
+
+`fluorojip` 0.1.1 provides an independent R implementation of overlapping
+JIP-test quantities. It is therefore used as an optional differential-test
+backend rather than made a mandatory dependency.
+
+```{r eval=FALSE}
+aps_compare_fluorojip(jip,tolerance=1e-7)
+```
+
+The package compares only quantities whose definitions can be aligned
+explicitly. It deliberately avoids declaring all vendor-specific cross-section
+terms interchangeable.
+
+# Preparing for wavelets without applying a wavelet yet
+
+The complete OJIP transient is naturally multiscale: important dynamics occur
+from microseconds to hundreds of milliseconds or seconds. A conventional evenly
+spaced linear-time grid allocates very few points to the early rise. For later
+wavelet analysis it is useful to interpolate each trace to a common logarithmic
+time support.
+
+```{r}
+w <- aps_ojip_wave_ready(
+  oj,
+  n=256,
+  normalize="OP"
+)
+head(w)
+```
+
+Each trace now has the same 256 log-time points. No CWT, MODWT or wavelet packet
+has been calculated. The object is only prepared for the later multiscale module.
+
+This separation matters scientifically: interpolation and normalization are
+preprocessing operations; a wavelet transform is a separate analytical model
+with its own mother wavelet, scales, boundary choices and significance/feature
+definitions.
+
+# Agronomic interpretation
+
+OJIP/JIP parameters have been used to study nutrient deficiency, drought,
+salinity, temperature stress and other environmental constraints. The same JIP
+parameter can respond to different perturbations. Therefore an eventual
+`agriPlantStress` diagnosis should integrate OJIP with other evidence:
+
+```text
+OJIP / JIP
+    |
+    +---- chlorophyll meter / Falker ICF
+    |
+    +---- PAM fluorescence
+    |
+    +---- IRGA
+    |
+    +---- water potential / porometry
+    |
+    +---- FLIR
+    |
+    +---- tissue N, P, K, Ca, Mg, S, Na, Cl
+                  |
+                  v
+           DRIS / CND + sensor fusion
+```
+
+The goal is not to train a classifier that labels every unusual OJIP curve as
+"salinity". The goal is to determine whether the multivariate physiological and
+nutritional evidence supports that interpretation and how uncertain it is.
+
+# Reporting checklist
+
+A reproducible OJIP study should retain or report:
+
+1. fluorometer make/model and firmware/software;
+2. dark-adaptation protocol;
+3. excitation intensity and acquisition settings;
+4. original time grid;
+5. original fluorescence values;
+6. leaf position, age and time of day;
+7. trace identifier linked to plant/plot;
+8. O/K/J/I extraction rule;
+9. whether P is the observed maximum or fixed-time value;
+10. area definition;
+11. JIP formula set;
+12. QC flags and exclusion justifications;
+13. experimental unit and repeated-measure structure.
+
+# Exercises
+
+1. Verify \(M_0\), \(TR_0/RC\), \(ABS/RC\), \(ET_0/RC\) and \(DI_0/RC\) by hand
+   using the simple example.
+2. Delete F300 and explain why PIabs becomes unavailable.
+3. Compare nearest-step extraction with log-time interpolation.
+4. Normalize one curve using OP, OJ and OI bases and explain what each phase
+   emphasizes.
+5. Create a trace with duplicated times and a non-increasing segment. Inspect QC
+   without deleting the trace.
+6. Generate a 128-point and a 512-point wavelet-ready representation. Explain
+   why greater interpolation density does not create new experimental
+   information.
+7. Design an experiment combining CFL2060, PAM and OJIP on the same plants and
+   identify which measurements require dark adaptation and how measurement
+   order could influence physiology.
+
+# Conclusion
+
+Version 0.3.0 treats the OJIP curve as data rather than merely as a source of
+indices. The complete transient, step extraction, mathematical JIP
+transformations, QC, optional differential validation and common log-time
+resampling are kept as separate, auditable operations. This architecture creates
+a defensible foundation for later wavelet-based stress fingerprints.

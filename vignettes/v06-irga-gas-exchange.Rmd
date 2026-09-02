@@ -1,0 +1,139 @@
+---
+title: "IRGA gas exchange: acquisition, WUE, A-Ci and light responses"
+output: rmarkdown::html_vignette
+bibliography: references.bib
+vignette: >
+  %\VignetteIndexEntry{IRGA gas exchange: acquisition, WUE, A-Ci and light responses}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse=TRUE,comment="#>");library(agriPlantStress)
+```
+
+# Scientific aim
+
+Version 0.4.0 adds gas exchange without treating every instrument-exported
+column as a detector-level observation. Modern guidance emphasizes experimental
+stability, chamber control, leak/seal checks, units, and explicit assumptions in
+derived variables [@Busch2024GasExchange].
+
+The canonical variables are \(A\), \(g_s\), \(E\), \(C_i\), and when available
+\(C_a\), VPD, leaf temperature, PPFD, RH and atmospheric pressure.
+
+# LI-6800 protocol
+
+```{r}
+i <- aps_instrument("irga",manufacturer="LI-COR",model="LI-6800",
+                    profile="licor_li6800")
+p <- aps_protocol(i,"STEADY-STATE-01",
+                  settings=list(CO2=410,PPFD=1200,record_VPD=TRUE))
+d <- aps_demo_data("irga_spot")
+g <- aps_irga(d,Ca="Ca",Tleaf="Tleaf",VPD="VPD",PPFD="PPFD",
+              RH="RH",Patm="Patm",instrument=i,protocol=p)
+```
+
+Instrument equilibrium and stomatal steady state are different concepts. A
+recent New Phytologist study found substantial leaf-to-leaf variability and
+showed that controlled steady-state measurements can require long stabilization
+periods. Protocols should therefore record the biological stability criterion.
+
+# Transparent derived variables
+
+\[
+WUE=A/E,\qquad iWUE=A/g_s,\qquad C_i/C_a=C_i/C_a.
+\]
+
+```{r}
+head(aps_wue(g))
+head(aps_gas_exchange(g))
+```
+
+The ratios inherit the units of the supplied quantities.
+
+# Quality control
+
+```{r}
+aps_irga_qc(g)
+```
+
+Flags identify broad inconsistencies. They do not automatically delete
+measurements.
+
+# Importing LI-COR files
+
+For exported tables, use explicit mapping when needed:
+
+```{r eval=FALSE}
+x <- aps_read_licor("export.csv",model="LI6800",backend="internal",
+ mapping=c(A="A",gs="gsw",E="E",Ci="Ci",Ca="Ca",Tleaf="Tleaf",
+           VPD="VPDleaf",PPFD="Qin"))
+```
+
+For native files, the preferred optional path is `gasanalyzer`
+[@Tholen2024], which already supports LI-6800 and LI-6400/6400XT imports and
+recalculation:
+
+```{r eval=FALSE}
+x <- aps_read_licor("native_file",model="LI6800",
+                    backend="gasanalyzer",recalculate=TRUE)
+```
+
+# A-Ci curves
+
+```{r}
+a <- aps_demo_data("aci")
+ga <- aps_irga(a,A="A",gs="gs",E="E",Ci="Ci",Ca="Ca",
+               Tleaf="Tleaf",PPFD="PPFD")
+desc <- aps_aci(ga,group="curve_id",backend="descriptive")
+head(desc@parameters)
+```
+
+The bundled A-Ci curves are mathematical teaching curves, **not FvCB
+simulations**. Descriptive mode therefore leaves Vcmax/Jmax as `NA`.
+
+For actual biochemical fitting:
+
+```{r eval=FALSE}
+f1 <- aps_aci(ga,group="curve_id",backend="plantecophys")
+f2 <- aps_aci(ga,group="curve_id",backend="photosynthesis")
+```
+
+`plantecophys` provides the established `fitaci()` workflow [@Duursma2015].
+The selected backend and version are part of the scientific method and should be
+reported.
+
+# Assimilation-light response
+
+```{r}
+q <- aps_demo_data("light_curve")
+gq <- aps_irga(q,A="A",gs="gs",E="E",Ci="Ci",Ca="Ca",
+               Tleaf="Tleaf",PPFD="PPFD")
+lr <- aps_light_response(gq,group="curve_id",backend="internal")
+head(lr@parameters)
+```
+
+The internal didactic model is a non-rectangular hyperbola. Specialist analyses
+can use the optional `photosynthesis` backend.
+
+# Experimental design
+
+Each fitted curve belongs to a biological leaf/plant. Curve points are not
+independent treatment replicates. Analyse extracted curve parameters using the
+experimental design, block structure and repeated-measure hierarchy.
+
+# Integration with PAM
+
+LI-6800 can acquire gas exchange and fluorescence over the same sample area.
+`agriPlantStress` still stores `AgriGasExchange` and `AgriPAM` separately and
+links them by plant/leaf/event, preserving the distinct primary signals.
+
+# Exercises
+
+1. Verify WUE, iWUE and Ci/Ca manually.
+2. Compare an internal mapping with a gasanalyzer import using a real
+   de-identified LI-COR fixture.
+3. Explain why a low-Ci slope cannot be relabelled Vcmax.
+4. Fit synthetic light curves and compare fitted parameters with generator
+   truth without calling the error an instrument error.
+5. Design synchronized PAM + IRGA measurements under salinity x K deficiency.

@@ -1,0 +1,190 @@
+export,type,module,R_file,introduced_in,lifecycle,notes,release_status
+AgriPlantDesign,S7 class,Earlier modules,001-classes.R,0.1.0,stable,,stable API in 1.0.0
+AgriInstrument,S7 class,Earlier modules,001-classes.R,0.1.0,stable,,stable API in 1.0.0
+AgriProtocol,S7 class,Earlier modules,001-classes.R,0.1.0,stable,,stable API in 1.0.0
+AgriCalibration,S7 class,Earlier modules,001-classes.R,0.1.0,stable,,stable API in 1.0.0
+AgriMeasurement,S7 class,Earlier modules,001-classes.R,0.1.0,stable,,stable API in 1.0.0
+AgriPlantData,S7 class,Earlier modules,001-classes.R,0.1.0,stable,,stable API in 1.0.0
+AgriPlantPlan,S7 class,Earlier modules,001-classes.R,0.1.0,stable,,stable API in 1.0.0
+aps_design,function,Earlier modules,data-design.R,0.1.0,stable,,stable API in 1.0.0
+aps_data,function,Earlier modules,data-design.R,0.1.0,stable,,stable API in 1.0.0
+aps_validate,function,Earlier modules,data-design.R,0.1.0,stable,,stable API in 1.0.0
+aps_plan,function,Earlier modules,data-design.R,0.1.0,stable,,stable API in 1.0.0
+aps_link,function,Earlier modules,data-design.R,0.1.0,stable,,stable API in 1.0.0
+aps_instrument,function,Earlier modules,instruments.R,0.1.0,stable,,stable API in 1.0.0
+aps_protocol,function,Earlier modules,instruments.R,0.1.0,stable,,stable API in 1.0.0
+aps_calibration,function,Earlier modules,instruments.R,0.1.0,stable,,stable API in 1.0.0
+aps_measurement,function,Earlier modules,instruments.R,0.1.0,stable,,stable API in 1.0.0
+aps_import,function,Earlier modules,instruments.R,0.1.0,stable,,stable API in 1.0.0
+aps_qc,function,Earlier modules,instruments.R,0.1.0,stable,,stable API in 1.0.0
+aps_capabilities,function,Earlier modules,instruments.R,0.1.0,stable,,stable API in 1.0.0
+aps_doctor,function,Earlier modules,instruments.R,0.1.0,stable,,stable API in 1.0.0
+aps_instrument_profiles,function,Earlier modules,instruments.R,0.1.0,stable,,stable API in 1.0.0
+aps_demo_path,function,Earlier modules,demo-data.R,0.1.0,stable,,stable API in 1.0.0
+aps_demo_data,function,Earlier modules,demo-data.R,0.1.0,stable,,stable API in 1.0.0
+AgriChlorophyll,S7 class,Earlier modules,001-classes.R,0.2.0,stable,,stable API in 1.0.0
+AgriPAM,S7 class,Earlier modules,001-classes.R,0.2.0,stable,,stable API in 1.0.0
+AgriLightCurve,S7 class,Earlier modules,001-classes.R,0.2.0,stable,,stable API in 1.0.0
+AgriCalibrationModel,S7 class,Earlier modules,001-classes.R,0.2.0,stable,,stable API in 1.0.0
+aps_chlorophyll,function,Earlier modules,chlorophyll.R,0.2.0,stable,,stable API in 1.0.0
+aps_spad,function,Earlier modules,chlorophyll.R,0.2.0,stable,,stable API in 1.0.0
+aps_clorofilog,function,Earlier modules,chlorophyll.R,0.2.0,stable,,stable API in 1.0.0
+aps_read_clorofilog,function,Earlier modules,chlorophyll.R,0.2.0,stable,,stable API in 1.0.0
+aps_chl_summary,function,Earlier modules,chlorophyll.R,0.2.0,stable,,stable API in 1.0.0
+aps_chl_relative,function,Earlier modules,chlorophyll.R,0.2.0,stable,,stable API in 1.0.0
+aps_chl_calibrate,function,Earlier modules,chlorophyll.R,0.2.0,stable,,stable API in 1.0.0
+aps_chl_predict,function,Earlier modules,chlorophyll.R,0.2.0,stable,,stable API in 1.0.0
+aps_chl_curve,function,Earlier modules,chlorophyll.R,0.2.0,stable,,stable API in 1.0.0
+aps_pam,function,Earlier modules,pam.R,0.2.0,stable,,stable API in 1.0.0
+aps_fvfm,function,Earlier modules,pam.R,0.2.0,stable,,stable API in 1.0.0
+aps_yii,function,Earlier modules,pam.R,0.2.0,stable,,stable API in 1.0.0
+aps_npq,function,Earlier modules,pam.R,0.2.0,stable,,stable API in 1.0.0
+aps_qp,function,Earlier modules,pam.R,0.2.0,stable,,stable API in 1.0.0
+aps_ql,function,Earlier modules,pam.R,0.2.0,stable,,stable API in 1.0.0
+aps_etr,function,Earlier modules,pam.R,0.2.0,stable,,stable API in 1.0.0
+aps_rlc,function,Earlier modules,pam.R,0.2.0,stable,,stable API in 1.0.0
+aps_pam_qc,function,Earlier modules,pam.R,0.2.0,stable,,stable API in 1.0.0
+AgriOJIP,S7 class,Earlier modules,001-classes.R,0.3.0,stable,,stable API in 1.0.0
+AgriJIP,S7 class,Earlier modules,001-classes.R,0.3.0,stable,,stable API in 1.0.0
+aps_ojip,function,Earlier modules,ojip.R,0.3.0,stable,,stable API in 1.0.0
+aps_ojip_steps,function,Earlier modules,ojip.R,0.3.0,stable,,stable API in 1.0.0
+aps_jip,function,Earlier modules,ojip.R,0.3.0,stable,,stable API in 1.0.0
+aps_pi_abs,function,Earlier modules,ojip.R,0.3.0,stable,,stable API in 1.0.0
+aps_ojip_normalize,function,Earlier modules,ojip.R,0.3.0,stable,,stable API in 1.0.0
+aps_ojip_qc,function,Earlier modules,ojip.R,0.3.0,stable,,stable API in 1.0.0
+aps_ojip_wave_ready,function,Earlier modules,ojip.R,0.3.0,stable,,stable API in 1.0.0
+aps_compare_fluorojip,function,Earlier modules,ojip.R,0.3.0,stable,Stable package API; numerical availability depends on optional third-party backend.,stable API in 1.0.0
+aps_jip_summary,function,Earlier modules,ojip.R,0.3.0,stable,,stable API in 1.0.0
+AgriGasExchange,S7 class,Earlier modules,001-classes.R,0.4.0,stable,,stable API in 1.0.0
+AgriACi,S7 class,Earlier modules,001-classes.R,0.4.0,stable,,stable API in 1.0.0
+AgriLightResponse,S7 class,Earlier modules,001-classes.R,0.4.0,stable,,stable API in 1.0.0
+AgriPorometry,S7 class,Earlier modules,001-classes.R,0.4.0,stable,,stable API in 1.0.0
+AgriWaterPotential,S7 class,Earlier modules,001-classes.R,0.4.0,stable,,stable API in 1.0.0
+AgriWaterStatus,S7 class,Earlier modules,001-classes.R,0.4.0,stable,,stable API in 1.0.0
+aps_irga,function,Earlier modules,irga.R,0.4.0,stable,,stable API in 1.0.0
+aps_gas_exchange,function,Earlier modules,irga.R,0.4.0,stable,,stable API in 1.0.0
+aps_wue,function,Earlier modules,irga.R,0.4.0,stable,,stable API in 1.0.0
+aps_read_licor,function,Earlier modules,irga.R,0.4.0,stable,,stable API in 1.0.0
+aps_irga_qc,function,Earlier modules,irga.R,0.4.0,stable,,stable API in 1.0.0
+aps_aci,function,Earlier modules,irga.R,0.4.0,stable,,stable API in 1.0.0
+aps_light_response,function,Earlier modules,irga.R,0.4.0,stable,,stable API in 1.0.0
+aps_porometer,function,Earlier modules,water-status.R,0.4.0,stable,,stable API in 1.0.0
+aps_pressure_chamber,function,Earlier modules,water-status.R,0.4.0,stable,,stable API in 1.0.0
+aps_rwc,function,Earlier modules,water-status.R,0.4.0,stable,,stable API in 1.0.0
+aps_water_status,function,Earlier modules,water-status.R,0.4.0,stable,,stable API in 1.0.0
+aps_water_qc,function,Earlier modules,water-status.R,0.4.0,stable,,stable API in 1.0.0
+AgriThermal,S7 class,Earlier modules,001-classes.R,0.5.0,stable,,stable API in 1.0.0
+AgriRGB,S7 class,Earlier modules,001-classes.R,0.5.0,stable,,stable API in 1.0.0
+AgriThermalRGB,S7 class,Earlier modules,001-classes.R,0.5.0,stable,,stable API in 1.0.0
+aps_thermal,function,Earlier modules,thermal.R,0.5.0,stable,,stable API in 1.0.0
+aps_read_flir,function,Earlier modules,thermal.R,0.5.0,stable,,stable API in 1.0.0
+aps_leaf_temperature,function,Earlier modules,thermal.R,0.5.0,stable,,stable API in 1.0.0
+aps_delta_t,function,Earlier modules,thermal.R,0.5.0,stable,,stable API in 1.0.0
+aps_cwsi,function,Earlier modules,thermal.R,0.5.0,stable,,stable API in 1.0.0
+aps_thermal_summary,function,Earlier modules,thermal.R,0.5.0,stable,,stable API in 1.0.0
+aps_thermal_qc,function,Earlier modules,thermal.R,0.5.0,stable,,stable API in 1.0.0
+aps_read_rgb,function,Earlier modules,rgb.R,0.5.0,stable,,stable API in 1.0.0
+aps_rgb,function,Earlier modules,rgb.R,0.5.0,stable,,stable API in 1.0.0
+aps_rgb_indices,function,Earlier modules,rgb.R,0.5.0,stable,,stable API in 1.0.0
+aps_rgb_segment,function,Earlier modules,rgb.R,0.5.0,stable,,stable API in 1.0.0
+aps_rgb_traits,function,Earlier modules,rgb.R,0.5.0,stable,,stable API in 1.0.0
+aps_rgb_qc,function,Earlier modules,rgb.R,0.5.0,stable,,stable API in 1.0.0
+aps_coregister,function,Earlier modules,rgb.R,0.5.0,stable,,stable API in 1.0.0
+AgriNutrition,S7 class,Earlier modules,001-classes.R,0.6.0,stable,,stable API in 1.0.0
+AgriSufficiency,S7 class,Earlier modules,001-classes.R,0.6.0,stable,,stable API in 1.0.0
+AgriSalinity,S7 class,Earlier modules,001-classes.R,0.6.0,stable,,stable API in 1.0.0
+AgriDRISNorms,S7 class,Earlier modules,001-classes.R,0.6.0,stable,,stable API in 1.0.0
+AgriDRIS,S7 class,Earlier modules,001-classes.R,0.6.0,stable,,stable API in 1.0.0
+AgriDRISBootstrap,S7 class,Earlier modules,001-classes.R,0.6.0,stable,,stable API in 1.0.0
+aps_nutrition,function,Earlier modules,nutrition.R,0.6.0,stable,,stable API in 1.0.0
+aps_nutrition_convert,function,Earlier modules,nutrition.R,0.6.0,stable,,stable API in 1.0.0
+aps_nutrition_qc,function,Earlier modules,nutrition.R,0.6.0,stable,,stable API in 1.0.0
+aps_sufficiency,function,Earlier modules,nutrition.R,0.6.0,stable,,stable API in 1.0.0
+aps_salinity,function,Earlier modules,salinity.R,0.6.0,stable,,stable API in 1.0.0
+aps_na_k,function,Earlier modules,salinity.R,0.6.0,stable,,stable API in 1.0.0
+aps_salinity_classify,function,Earlier modules,salinity.R,0.6.0,stable,,stable API in 1.0.0
+aps_salinity_qc,function,Earlier modules,salinity.R,0.6.0,stable,,stable API in 1.0.0
+aps_salinity_summary,function,Earlier modules,salinity.R,0.6.0,stable,,stable API in 1.0.0
+aps_dris_norms,function,Earlier modules,dris.R,0.6.0,stable,,stable API in 1.0.0
+aps_dris_functions,function,Earlier modules,dris.R,0.6.0,stable,,stable API in 1.0.0
+aps_dris,function,Earlier modules,dris.R,0.6.0,stable,,stable API in 1.0.0
+aps_dris_nbi,function,Earlier modules,dris.R,0.6.0,stable,,stable API in 1.0.0
+aps_dris_rank,function,Earlier modules,dris.R,0.6.0,stable,,stable API in 1.0.0
+aps_dris_status,function,Earlier modules,dris.R,0.6.0,stable,,stable API in 1.0.0
+aps_dris_bootstrap,function,Earlier modules,dris.R,0.6.0,stable,,stable API in 1.0.0
+AgriComposition,S7 class,Earlier modules,001-classes.R,0.7.0,stable,,stable API in 1.0.0
+AgriCNDNorms,S7 class,Earlier modules,001-classes.R,0.7.0,stable,,stable API in 1.0.0
+AgriCND,S7 class,Earlier modules,001-classes.R,0.7.0,stable,,stable API in 1.0.0
+AgriCNDBootstrap,S7 class,Earlier modules,001-classes.R,0.7.0,stable,,stable API in 1.0.0
+AgriDiagnosisComparison,S7 class,Earlier modules,001-classes.R,0.7.0,stable,,stable API in 1.0.0
+aps_cnd_composition,function,Earlier modules,cnd.R,0.7.0,stable,,stable API in 1.0.0
+aps_coda_zero_replace,function,Earlier modules,cnd.R,0.7.0,stable,,stable API in 1.0.0
+aps_cnd_clr,function,Earlier modules,cnd.R,0.7.0,stable,,stable API in 1.0.0
+aps_cnd_alr,function,Earlier modules,cnd.R,0.7.0,stable,,stable API in 1.0.0
+aps_cnd_basis,function,Earlier modules,cnd.R,0.7.0,stable,,stable API in 1.0.0
+aps_cnd_ilr,function,Earlier modules,cnd.R,0.7.0,stable,,stable API in 1.0.0
+aps_cnd_inverse_ilr,function,Earlier modules,cnd.R,0.7.0,stable,,stable API in 1.0.0
+aps_cnd_norms,function,Earlier modules,cnd.R,0.7.0,stable,,stable API in 1.0.0
+aps_cnd_indices,function,Earlier modules,cnd.R,0.7.0,stable,,stable API in 1.0.0
+aps_cnd_distance,function,Earlier modules,cnd.R,0.7.0,stable,,stable API in 1.0.0
+aps_cnd_status,function,Earlier modules,cnd.R,0.7.0,stable,,stable API in 1.0.0
+aps_cnd_validate,function,Earlier modules,cnd.R,0.7.0,stable,,stable API in 1.0.0
+aps_cnd_pca,function,Earlier modules,cnd.R,0.7.0,stable,,stable API in 1.0.0
+aps_compare_compositions,function,Earlier modules,cnd.R,0.7.0,stable,Stable package API; numerical availability depends on optional third-party backend.,stable API in 1.0.0
+aps_cnd_bootstrap,function,Earlier modules,cnd.R,0.7.0,stable,,stable API in 1.0.0
+aps_compare_diagnosis,function,Earlier modules,cnd.R,0.7.0,stable,,stable API in 1.0.0
+AgriSpectrum,S7 class,Earlier modules,001-classes.R,0.8.0,stable,,stable API in 1.0.0
+AgriHSI,S7 class,Earlier modules,001-classes.R,0.8.0,stable,,stable API in 1.0.0
+AgriWaveletFeatures,S7 class,Earlier modules,001-classes.R,0.8.0,stable,,stable API in 1.0.0
+AgriSensorFusion,S7 class,Earlier modules,001-classes.R,0.8.0,stable,,stable API in 1.0.0
+AgriStressFingerprint,S7 class,Earlier modules,001-classes.R,0.8.0,stable,,stable API in 1.0.0
+AgriEarlyWarning,S7 class,Earlier modules,001-classes.R,0.8.0,stable,,stable API in 1.0.0
+aps_spectrum,function,Earlier modules,spectroscopy.R,0.8.0,stable,,stable API in 1.0.0
+aps_hsi,function,Earlier modules,spectroscopy.R,0.8.0,stable,,stable API in 1.0.0
+aps_read_envi,function,Earlier modules,spectroscopy.R,0.8.0,stable,,stable API in 1.0.0
+aps_spectral_preprocess,function,Earlier modules,spectroscopy.R,0.8.0,stable,,stable API in 1.0.0
+aps_spectral_resample,function,Earlier modules,spectroscopy.R,0.8.0,stable,,stable API in 1.0.0
+aps_indices,function,Earlier modules,spectroscopy.R,0.8.0,stable,,stable API in 1.0.0
+aps_hsi_spectrum,function,Earlier modules,spectroscopy.R,0.8.0,stable,,stable API in 1.0.0
+aps_spectral_qc,function,Earlier modules,spectroscopy.R,0.8.0,stable,,stable API in 1.0.0
+aps_as_hyperSpec,function,Earlier modules,spectroscopy.R,0.8.0,stable,Stable package API; numerical availability depends on optional third-party backend.,stable API in 1.0.0
+aps_wave_spectrum,function,Earlier modules,wavelet-features.R,0.8.0,stable,,stable API in 1.0.0
+aps_wave_ojip,function,Earlier modules,wavelet-features.R,0.8.0,stable,,stable API in 1.0.0
+aps_wave_image,function,Earlier modules,wavelet-features.R,0.8.0,stable,,stable API in 1.0.0
+aps_wave_time,function,Earlier modules,wavelet-features.R,0.8.0,stable,,stable API in 1.0.0
+aps_wave_features,function,Earlier modules,wavelet-features.R,0.8.0,stable,,stable API in 1.0.0
+aps_wave_compare,function,Earlier modules,wavelet-features.R,0.8.0,stable,,stable API in 1.0.0
+aps_compare_waveslim,function,Earlier modules,wavelet-features.R,0.8.0,stable,Stable package API; numerical availability depends on optional third-party backend.,stable API in 1.0.0
+aps_sensor_fusion,function,Earlier modules,fusion-stress.R,0.8.0,stable,,stable API in 1.0.0
+aps_multiblock,function,Earlier modules,fusion-stress.R,0.8.0,stable,,stable API in 1.0.0
+aps_multistress,function,Earlier modules,fusion-stress.R,0.8.0,stable,,stable API in 1.0.0
+aps_stress_fingerprint,function,Earlier modules,fusion-stress.R,0.8.0,stable,,stable API in 1.0.0
+aps_stress_severity,function,Earlier modules,fusion-stress.R,0.8.0,stable,,stable API in 1.0.0
+aps_early_warning,function,Earlier modules,fusion-stress.R,0.8.0,stable,,stable API in 1.0.0
+aps_detection_time,function,Earlier modules,fusion-stress.R,0.8.0,stable,,stable API in 1.0.0
+aps_stress_fingerprint_distance,function,Earlier modules,fusion-stress.R,0.8.0,stable,,stable API in 1.0.0
+AgriSplit,S7 class,M17 Validation/resampling,001-classes.R,0.9.0,stable,,stable API in 1.0.0
+AgriModel,S7 class,M18 Predictive modelling,001-classes.R,0.9.0,stable,,stable API in 1.0.0
+AgriTuning,S7 class,M18 Predictive modelling,001-classes.R,0.9.0,stable,,stable API in 1.0.0
+AgriConformal,S7 class,M19 Calibration/conformal/XAI,001-classes.R,0.9.0,stable,,stable API in 1.0.0
+AgriExplanation,S7 class,M19 Calibration/conformal/XAI,001-classes.R,0.9.0,stable,,stable API in 1.0.0
+AgriModelCard,S7 class,M19 Calibration/conformal/XAI,001-classes.R,0.9.0,stable,,stable API in 1.0.0
+AgriMultiTask,S7 class,M18 Predictive modelling,001-classes.R,0.9.0,stable,,stable API in 1.0.0
+aps_split,function,M17 Validation/resampling,model-validation.R,0.9.0,stable,,stable API in 1.0.0
+aps_split_data,function,M17 Validation/resampling,model-validation.R,0.9.0,stable,,stable API in 1.0.0
+aps_leakage_check,function,M17 Validation/resampling,model-validation.R,0.9.0,stable,,stable API in 1.0.0
+aps_folds,function,M17 Validation/resampling,model-validation.R,0.9.0,stable,,stable API in 1.0.0
+aps_train,function,M18 Predictive modelling,ml-core.R,0.9.0,stable,Stable package API; optional engine implementations may evolve under the same documented contract.,stable API in 1.0.0
+aps_predict,function,M18 Predictive modelling,ml-core.R,0.9.0,stable,Stable package API; optional engine implementations may evolve under the same documented contract.,stable API in 1.0.0
+aps_evaluate,function,M18 Predictive modelling,ml-core.R,0.9.0,stable,,stable API in 1.0.0
+aps_tune,function,M18 Predictive modelling,ml-core.R,0.9.0,stable,Stable package API; optional engine implementations may evolve under the same documented contract.,stable API in 1.0.0
+aps_nested_tune,function,M18 Predictive modelling,ml-core.R,0.9.0,stable,Stable package API; optional engine implementations may evolve under the same documented contract.,stable API in 1.0.0
+aps_multitask,function,M18 Predictive modelling,ml-core.R,0.9.0,stable,,stable API in 1.0.0
+aps_calibrate_probability,function,M19 Calibration/conformal/XAI,model-xai.R,0.9.0,stable,,stable API in 1.0.0
+aps_apply_calibration,function,M19 Calibration/conformal/XAI,model-xai.R,0.9.0,stable,,stable API in 1.0.0
+aps_conformal,function,M19 Calibration/conformal/XAI,model-xai.R,0.9.0,stable,,stable API in 1.0.0
+aps_conformal_predict,function,M19 Calibration/conformal/XAI,model-xai.R,0.9.0,stable,,stable API in 1.0.0
+aps_explain,function,M19 Calibration/conformal/XAI,model-xai.R,0.9.0,stable,,stable API in 1.0.0
+aps_model_card,function,M19 Calibration/conformal/XAI,model-xai.R,0.9.0,stable,,stable API in 1.0.0
+aps_write_model_card,function,M19 Calibration/conformal/XAI,model-xai.R,0.9.0,stable,,stable API in 1.0.0
+AgriProbabilityCalibration,S7 class,M19 Calibration/conformal/XAI,001-classes.R,0.9.0,stable,,stable API in 1.0.0

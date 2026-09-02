@@ -1,0 +1,311 @@
+---
+title: "PAM chlorophyll fluorescence: from raw signals to interpretable PSII metrics"
+author: "Walter Esfrain Pereira and Magali Haidee Pereira Martinez"
+output: rmarkdown::html_vignette
+bibliography: references.bib
+vignette: >
+  %\VignetteIndexEntry{PAM chlorophyll fluorescence: from raw signals to interpretable PSII metrics}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse=TRUE, comment="#>")
+library(agriPlantStress)
+```
+
+# Why preserve raw fluorescence?
+
+PAM fluorometry can produce compact physiological indices, but those indices are
+functions of primary fluorescence measurements and acquisition state. A table
+containing only `Fv/Fm` loses information about Fo, Fm, the adaptation protocol
+and the instrument settings needed to assess data quality.
+
+Version 0.2.0 therefore begins with Fo and Fm and, when light-adapted
+measurements are available, Fs, Fm' and Fo'. Parameters are then derived with
+explicit equations.
+
+# Registering a PAM protocol
+
+```{r}
+pam_i <- aps_instrument(
+  type="pam_fluorometer",
+  manufacturer="Walz",
+  model="PAM-family"
+)
+
+pam_p <- aps_protocol(
+  pam_i,
+  protocol_id="PAM-DARK-LIGHT-01",
+  settings=list(
+    record_saturating_pulses=TRUE,
+    record_PAR=TRUE,
+    same_leaf_position=TRUE
+  ),
+  adaptation=list(dark_minutes=30)
+)
+```
+
+Thirty minutes is an example protocol value, not a universal requirement for all
+species and questions. The appropriate adaptation procedure belongs to the
+study protocol.
+
+# The core equations
+
+For dark-adapted minimum and maximum fluorescence,
+
+\[
+F_v = F_m - F_o
+\]
+
+and
+
+\[
+F_v/F_m = \frac{F_m-F_o}{F_m}.
+\]
+
+For a light-adapted leaf with steady fluorescence \(F_s\) and a saturating-pulse
+maximum \(F_m'\), the operating efficiency of PSII is
+
+\[
+\Phi_{PSII} =
+\frac{F_m'-F_s}{F_m'}.
+\]
+
+Non-photochemical quenching is
+
+\[
+NPQ =
+\frac{F_m-F_m'}{F_m'}.
+\]
+
+When \(F_o'\) is available,
+
+\[
+q_P =
+\frac{F_m'-F_s}{F_m'-F_o'}
+\]
+
+and the lake-model quantity is
+
+\[
+q_L =
+q_P\frac{F_o'}{F_s}.
+\]
+
+The distinction between qP and qL matters because they reflect different
+assumptions about PSII connectivity. The package therefore reports them
+separately rather than using one name for both.
+
+# A hand-checkable example
+
+```{r}
+small <- data.frame(
+  Fo=200,
+  Fm=1000,
+  Fs=400,
+  Fmp=800,
+  Fop=160,
+  PAR=1000
+)
+
+aps_fvfm(small)
+aps_yii(small)
+aps_npq(small)
+aps_qp(small)
+aps_ql(small)
+```
+
+The numbers are deliberately simple so the equations can be checked by hand.
+
+# ETR assumptions must be visible
+
+A common approximate PSII electron-transport calculation is
+
+\[
+ETR =
+\Phi_{PSII}
+\times PAR
+\times \alpha_{leaf}
+\times f_{PSII},
+\]
+
+where \(\alpha_{leaf}\) is leaf absorptance and \(f_{PSII}\) is the assumed
+fraction of absorbed excitation associated with PSII.
+
+`agriPlantStress` refuses to insert 0.84 and 0.5 silently.
+
+```{r, error=TRUE}
+aps_etr(small)
+```
+
+The assumptions must be explicit:
+
+```{r}
+aps_etr(
+  small,
+  absorptance=0.84,
+  psii_fraction=0.50
+)
+```
+
+Those example values should not be interpreted as measured properties of the
+synthetic plants.
+
+# Working with the bundled PAM fixture
+
+```{r}
+d <- aps_demo_data("pam")
+head(d)
+```
+
+Construct the physiological object:
+
+```{r}
+pam <- aps_pam(
+  d,
+  instrument=pam_i,
+  protocol=pam_p,
+  absorptance=0.84,
+  psii_fraction=0.50
+)
+```
+
+The constructor derives parameters only when the required raw measurements are
+present.
+
+```{r}
+head(pam@data[c("Fo","Fm","FvFm","PhiPSII","NPQ","qP","qL","ETR")])
+```
+
+The fixture contains `_truth` columns for deterministic numerical testing.
+
+```{r}
+max(abs(pam@data$FvFm - d$FvFm_truth))
+max(abs(pam@data$qL - d$qL_truth))
+```
+
+These are software truths, not biological target values.
+
+# PAM quality control
+
+```{r}
+qc <- aps_pam_qc(pam,dark_adapt_min=20)
+qc
+```
+
+The QC layer tests mathematical or protocol consistency such as:
+
+- Fm must exceed Fo for a conventional positive Fv/Fm;
+- Fm' should exceed Fs for positive operating efficiency;
+- Fo' < Fs < Fm' for the measurements required by qP/qL;
+- efficiency quantities should respect mathematical 0--1 bounds;
+- NPQ should not be negative under the conventional definition;
+- optional dark-adaptation expectations can be checked against protocol metadata.
+
+A QC flag is not proof that the plant is physiologically invalid. It is a reason
+to inspect acquisition, naming, saturation-pulse quality and data mapping.
+
+# Rapid light curves
+
+The synthetic fixture varies PAR only for demonstration. A real RLC should be
+collected with a controlled sequence and sufficient time/settings to address the
+study question.
+
+```{r}
+rlc <- aps_rlc(
+  pam,
+  group="treatment",
+  model="descriptive"
+)
+rlc@data
+```
+
+A simple Webb saturation model is also available:
+
+```{r}
+rlc_fit <- aps_rlc(
+  pam,
+  group="treatment",
+  model="webb"
+)
+rlc_fit@data
+```
+
+The nonlinear fit is a descriptive physiological model. Experimental inference
+about treatment effects requires a design-aware model of fitted parameters or
+the full response, especially when several curves come from the same
+experimental unit.
+
+# Stress interpretation
+
+A change in Fv/Fm, PhiPSII, NPQ or qL can be consistent with stress, but none is a
+unique barcode for N deficiency, salinity or drought. The same variable can
+respond to multiple constraints and to measurement conditions.
+
+This is why `agriPlantStress` is designed for eventual evidence fusion:
+
+```text
+PAM
+ + chlorophyll index
+ + IRGA
+ + water potential
+ + thermal
+ + tissue nutrients
+ + salinity
+        |
+        v
+multistress diagnosis
+```
+
+The fluorescence module supplies photochemical evidence; it does not replace
+the rest of plant physiology.
+
+# Linking PAM and Falker measurements
+
+```{r}
+falker <- aps_demo_data("clorofilog_cfl2060")
+pam_day20 <- pam@data[pam@data$day==20,
+  c("plant_id","FvFm","PhiPSII","NPQ","qL")]
+icf_day20 <- falker[falker$day==20,
+  c("plant_id","ICF_total","ICF_a","ICF_b")]
+
+joint <- aps_link(
+  pam_day20,
+  icf_day20,
+  by="plant_id",
+  relationship="one-to-one"
+)
+head(joint)
+```
+
+The linked table can explore complementary pigment/photochemical responses while
+preserving plant identity.
+
+# Reporting requirements
+
+A fluorescence table should report or retain enough information to reconstruct:
+
+- instrument and probe/chamber;
+- dark/light adaptation state;
+- measuring/actinic/saturating-light protocol;
+- Fo and Fm;
+- Fs and Fm' for light-adapted efficiency;
+- Fo' source when qP/qL is reported;
+- PAR;
+- absorptance and PSII allocation assumptions for ETR;
+- time of day and leaf position;
+- experimental-unit identity;
+- handling of repeated measurements and technical replicates.
+
+# Exercises
+
+1. Verify every formula in the hand-checkable example manually.
+2. Change Fo so that Fo > Fm and inspect `aps_pam_qc()`.
+3. Calculate ETR with two alternative absorptance assumptions. Explain why the
+   change is methodological rather than a new instrument observation.
+4. Compare qP and qL in the synthetic data. Explain why they should not be
+   combined into a single generic "photochemical quenching" column.
+5. Design an experiment that combines CFL2060, PAM, IRGA and FLIR on the same
+   tagged plants. Specify which measurements can be repeated nondestructively and
+   which acquisition conditions must be synchronized.

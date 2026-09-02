@@ -1,0 +1,156 @@
+---
+title: "Plant tissue nutrition, sufficiency ranges and salinity"
+output: rmarkdown::html_vignette
+bibliography: references.bib
+vignette: >
+  %\VignetteIndexEntry{Plant tissue nutrition, sufficiency ranges and salinity}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse=TRUE,comment="#>");library(agriPlantStress)
+```
+
+# Nutrition begins with sampling metadata
+
+A foliar concentration is not interpretable in isolation from crop, organ,
+leaf position, phenological stage, analytical method and units. Version 0.6.0
+therefore makes the tissue/stage/unit context part of the nutrition object.
+
+The demonstration survey contains 480 **independent synthetic field samples**,
+unlike the repeated-measures physiological dataset used in earlier vignettes.
+
+```{r}
+d <- aps_demo_data("nutrition_survey")
+head(d)
+```
+
+# Create a macronutrient object
+
+```{r}
+n <- aps_nutrition(
+  transform(d,
+    N=N_pct,P=P_pct,K=K_pct,Ca=Ca_pct,Mg=Mg_pct,S=S_pct),
+  nutrients=c("N","P","K","Ca","Mg","S"),
+  units=c(N="%",P="%",K="%",Ca="%",Mg="%",S="%"),
+  tissue="diagnostic leaf",
+  growth_stage="synthetic survey stage"
+)
+```
+
+# Unit conversion
+
+The same concentrations can be expressed in g/kg:
+
+```{r}
+ng <- aps_nutrition_convert(
+  n,
+  c(N="g/kg",P="g/kg",K="g/kg",Ca="g/kg",Mg="g/kg",S="g/kg")
+)
+head(ng@data[c("N","P","K")])
+```
+
+DRIS functions are scale-consistent when both sample and norm use identical
+units, but explicit units remain essential for interoperability and sufficiency
+ranges.
+
+# Quality control
+
+```{r}
+aps_nutrition_qc(n)
+```
+
+Version 0.6.0 flags non-positive or non-finite nutrient concentrations. It does
+not declare high N, low K or any other biological state without a reference.
+
+# Sufficiency ranges
+
+The package does not embed universal crop thresholds. Instead, ranges are data:
+
+```{r}
+r <- aps_demo_data("sufficiency_ranges")
+r
+```
+
+These ranges are synthetic teaching values.
+
+```{r}
+s <- aps_sufficiency(n,ranges=r,id=NULL)
+head(s@diagnosis)
+```
+
+A real study should document the source population, tissue, growth stage and
+analytical method for every range.
+
+# Salinity as an environmental and ionic problem
+
+The longitudinal synthetic dataset links substrate EC with tissue Na, K, Cl,
+Ca, Mg and plant responses:
+
+```{r}
+sd <- aps_demo_data("salinity_longitudinal")
+sal <- aps_salinity(
+  sd,
+  EC="substrate_EC_dS_m",
+  Na="Na_pct",K="K_pct",Cl="Cl_pct",Ca="Ca_pct",Mg="Mg_pct",
+  context="substrate",
+  units=list(EC="dS/m",Na="%",K="%",Cl="%",Ca="%",Mg="%")
+)
+```
+
+The sodium-potassium ratio is
+
+\[
+Na/K=\frac{Na}{K}.
+\]
+
+```{r}
+head(sal@data[c("EC","Na","K","Na_K")])
+```
+
+A high Na/K can be physiologically meaningful because plants generally maintain
+high cellular K relative to Na under saline conditions. However, no universal
+foliar Na/K threshold is imposed in this package.
+
+# Explicit salinity classes
+
+If a validated protocol supplies thresholds, they can be passed explicitly:
+
+```{r}
+sal@data$class_demo <- aps_salinity_classify(
+  sal,
+  breaks=c(0,2,4,6,Inf),
+  labels=c("class1","class2","class3","class4")
+)
+```
+
+These class labels are deliberately generic because the example breakpoints
+are not crop recommendations.
+
+# Integration with physiology
+
+The same plant/time identity can connect:
+
+```text
+EC / Na / Cl / Na:K
+       |
+       +---- leaf N P K Ca Mg S
+       +---- Falker ICF
+       +---- PAM / OJIP
+       +---- IRGA A gs E
+       +---- Psi / RWC
+       +---- FLIR Tleaf / CWSI
+       +---- RGB visible symptoms
+```
+
+This is one of the central scientific aims of `agriPlantStress`: visible and
+physiological stress signatures can be evaluated against chemical ground truth.
+
+# Exercises
+
+1. Convert the macro nutrients from percent to g/kg and back.
+2. Supply a unit-mismatched sufficiency table and inspect the error.
+3. Plot EC versus Na/K by treatment while respecting repeated measurements.
+4. Compare K concentration and Na/K under salinity x K deficiency.
+5. Design a sampling protocol in which tissue chemistry is destructive but
+   Falker/PAM/IRGA/FLIR are repeated on the same plants.

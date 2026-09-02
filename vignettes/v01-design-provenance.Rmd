@@ -1,0 +1,190 @@
+---
+title: "Experimental units, repeated measurements, and provenance"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Experimental units, repeated measurements, and provenance}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+library(agriPlantStress)
+```
+
+# Purpose
+
+This vignette develops the statistical foundation behind `AgriPlantDesign` and
+`AgriPlantData`. The central lesson is that a data row is not automatically an
+independent replicate. Modern phenotyping instruments can generate thousands or
+millions of rows from a small number of independently treated plants. The
+software must therefore carry the experimental unit separately from the
+observation key.
+
+# Experimental unit versus measurement unit
+
+Suppose salinity is imposed to pots. Each pot contains one plant. Three leaves
+are measured on each plant, and three SPAD readings are taken per leaf. If the
+salinity solution was independently assigned to pots, the pot/plant is the
+experimental unit. Leaves and SPAD positions provide within-unit information;
+they do not multiply the treatment replication.
+
+A suitable design is:
+
+```{r}
+d <- aps_design(
+  "RCBD",
+  treatments = c("control", "salinity"),
+  blocks = "block",
+  subjects = "plant_id",
+  time = "day",
+  experimental_unit = "plant_id"
+)
+```
+
+If the data contain one aggregated value per plant and day, a natural observation
+key is `plant_id + day`. If the three leaves are retained separately, the
+observation key might be `plant_id + day + leaf_id`. If raw SPAD positions are
+retained, a fourth field such as `reading_id` is needed.
+
+None of these choices changes the independent experimental unit.
+
+# Repeated measurements
+
+Repeated measurements create within-subject dependence. A model that ignores
+this dependence may underestimate uncertainty. Version 0.1.0 does not yet fit
+repeated-measures models; instead, it records enough structure so later releases
+can choose a defensible covariance/model framework.
+
+```{r}
+dat <- aps_demo_data("integrated")
+x <- aps_data(
+  dat,
+  design = d,
+  key = c("plant_id", "day"),
+  provenance = list(source = "synthetic demo", seed = 20260902)
+)
+```
+
+An attempt to use `plant_id` alone as the observation key fails because each
+plant appears on multiple days. That failure is useful: it prevents software from
+pretending the repeated rows are duplicates or independent replicates without an
+explicit decision.
+
+# Destructive versus nondestructive data
+
+A common design combines repeated nondestructive sensor measurements with a
+destructive final harvest. This produces tables with different row
+cardinalities.
+
+- Sensor table: many rows per plant.
+- Final tissue analysis: one row per plant.
+- Biomass harvest: one row per plant.
+- Pixel table: potentially many thousands of rows per plant/image.
+- OJIP trace: hundreds or thousands of time points per measurement event.
+
+These tables should not be flattened indiscriminately. The `aps_link()` function
+requires the expected relationship.
+
+```{r}
+lab <- dat[dat$day == 20,
+           c("plant_id", "N_pct", "K_pct", "Na_pct")]
+lab <- lab[!duplicated(lab$plant_id), ]
+
+sensor <- dat[c("plant_id", "day", "SPAD", "FvFm")]
+
+z <- aps_link(sensor, lab, by = "plant_id", relationship = "many-to-one")
+```
+
+If the laboratory table contains two rows with the same `plant_id`, a
+many-to-one relationship is no longer true. The package refuses the link rather
+than silently multiplying sensor records.
+
+# Provenance is analysis data
+
+Provenance is often treated as documentation added after analysis. In
+`agriPlantStress`, provenance is part of the scientific object. Examples include:
+
+- source file;
+- acquisition date;
+- instrument serial/model;
+- protocol version;
+- calibration record;
+- unit conversion;
+- operator;
+- simulation seed;
+- software version;
+- file hash.
+
+The goal is not surveillance of operators. The goal is to make a result
+reconstructable.
+
+# Units and measurement basis
+
+A number without a unit or basis can be ambiguous. Tissue nutrient data may be
+reported on a dry-matter or fresh-matter basis. Gas exchange contains several
+area- and time-normalised units. Water potential uses a sign convention. EC
+depends on extraction/solution method. SPAD is an index rather than a
+concentration.
+
+Version 0.1.0 stores named unit metadata:
+
+```{r}
+x2 <- aps_data(
+  dat,
+  design = d,
+  key = c("plant_id", "day"),
+  units = list(
+    N_pct = "% dry matter",
+    K_pct = "% dry matter",
+    psi_leaf_MPa = "MPa",
+    substrate_EC_dS_m = "dS m-1"
+  )
+)
+```
+
+Later versions can use the optional `units` backend for formal conversion where
+units are physically compatible. The package will not convert quantities merely
+because their labels look similar.
+
+# Planning for machine learning
+
+Experimental design also defines valid resampling. A row-wise random split is
+rarely a safe default for repeated plant measurements. If the scientific goal is
+prediction for new plants, plant identity must be grouped. If the goal is
+prediction for new fields, field/site must be separated. If the goal is a future
+season, a temporal split is needed.
+
+The foundation release does not fit the model, but it ensures the information
+required to build those splits is not discarded.
+
+# Validation patterns
+
+Use `aps_validate()` after constructing or transforming a scientific object.
+
+```{r}
+aps_validate(x2)
+```
+
+Validation is intentionally conservative. `repair = TRUE` is not permission to
+alter scientific measurements. Only safe metadata normalisation may be proposed.
+Outlier removal, transformations, or data exclusions require an explicit,
+auditable analytical decision.
+
+# Practical checklist
+
+For every table in a new project, record:
+
+1. independent treatment-assignment unit;
+2. subject/unit identifier;
+3. observation key;
+4. time variable;
+5. technical replicate identifiers;
+6. destructive/nondestructive status;
+7. instrument/profile;
+8. units and basis;
+9. file/protocol provenance;
+10. linkage keys to other tables.
+
+This checklist is more valuable than choosing a sophisticated model after the
+identities have already been lost.

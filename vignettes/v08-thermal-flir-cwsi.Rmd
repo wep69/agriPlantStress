@@ -1,0 +1,164 @@
+---
+title: "Radiometric thermal phenotyping with FLIR-style metadata and CWSI"
+output: rmarkdown::html_vignette
+bibliography: references.bib
+vignette: >
+  %\VignetteIndexEntry{Radiometric thermal phenotyping with FLIR-style metadata and CWSI}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse=TRUE,comment="#>");library(agriPlantStress)
+```
+
+# Measurement before index
+
+Thermal images are often plotted as if every pixel were a direct thermometer.
+Quantitative infrared thermography is more demanding. FLIR documentation
+requires object/environment parameters such as emissivity, reflected apparent
+temperature, distance, relative humidity and atmospheric temperature.
+
+Version 0.5.0 therefore separates:
+
+1. a radiometric temperature matrix already expressed in degrees Celsius;
+2. acquisition/export metadata;
+3. a plant/canopy mask;
+4. derived summaries such as mean leaf temperature and CWSI.
+
+It does **not** attempt to reverse-engineer proprietary radiometric JPEG counts.
+
+# Synthetic FLIR export
+
+```{r}
+idx <- aps_demo_data("thermal_rgb_index")
+root <- aps_demo_path("thermal_rgb")
+idx
+```
+
+Load one synthetic radiometric temperature export and its plant mask:
+
+```{r}
+i <- 1
+T <- as.matrix(read.csv(gzfile(file.path(root,idx$thermal_file[i])),
+                    check.names=FALSE))
+M <- as.matrix(read.csv(gzfile(file.path(root,idx$mask_file[i])),
+                    check.names=FALSE)) > 0
+
+flir <- aps_instrument(
+  "thermal_camera",
+  manufacturer="FLIR",
+  model="radiometric camera",
+  profile="flir_radiometric"
+)
+
+th <- aps_thermal(
+  T,mask=M,
+  emissivity=idx$emissivity[i],
+  reflected_temp_C=idx$reflected_temp_C[i],
+  atmospheric_temp_C=idx$atmospheric_temp_C[i],
+  relative_humidity_pct=idx$relative_humidity_pct[i],
+  distance_m=idx$distance_m[i],
+  instrument=flir
+)
+```
+
+# Temperature summary
+
+```{r}
+aps_thermal_summary(th)
+aps_leaf_temperature(th)
+```
+
+A mean canopy temperature is a statistic over the mask, not an intrinsic
+property of the file. Background inclusion, sunlit/shaded mixtures and mixed
+pixels can alter the result.
+
+# Difference from air temperature
+
+\[
+\Delta T=T_{leaf}-T_{air}.
+\]
+
+```{r}
+aps_delta_t(
+  aps_leaf_temperature(th),
+  idx$atmospheric_temp_C[i]
+)
+```
+
+This difference is informative but still depends on radiation, wind, VPD and
+other environmental conditions.
+
+# Empirical CWSI
+
+A widely used empirical normalization is
+
+\[
+CWSI=
+\frac{T_c-T_{wet}}{T_{dry}-T_{wet}}.
+\]
+
+The wet and dry references represent lower and upper thermal bounds under the
+measurement conditions. `agriPlantStress` does not invent them.
+
+```{r}
+aps_cwsi(
+  aps_leaf_temperature(th),
+  idx$Twet_demo_C[i],
+  idx$Tdry_demo_C[i]
+)
+```
+
+The references in the synthetic dataset are **teaching values**, not validated
+crop baselines.
+
+# Why not clamp by default?
+
+Values below zero or above one can occur when reference surfaces or conditions
+are imperfect. Silently truncating them would hide information. The default is
+therefore `clamp=FALSE`.
+
+```{r}
+aps_cwsi(c(23,28,34),24,32)
+aps_cwsi(c(23,28,34),24,32,clamp=TRUE)
+```
+
+# Quality control
+
+```{r}
+aps_thermal_qc(th)
+```
+
+For quantitative workflows the QC layer expects the five radiometric/object
+parameters. A missing parameter is a provenance/QC problem, not necessarily a
+reason to discard the temperature matrix.
+
+# Integration with physiology
+
+Thermal evidence becomes substantially more useful when interpreted alongside
+the water-relations layer already implemented:
+
+```text
+FLIR Tc / CWSI
+       |
+       +---- IRGA gs, E, VPD
+       |
+       +---- porometer gs
+       |
+       +---- pressure chamber Psi
+       |
+       +---- RWC
+```
+
+The meta-analysis/review literature shows strong relationships between
+temperature-based stress indices and plant water-status variables, but those
+relationships depend on crop, scale and protocol.
+
+# Exercises
+
+1. Change the mask and quantify the change in mean canopy temperature.
+2. Change Twet by 1 degree C and quantify CWSI sensitivity.
+3. Explain why emissivity belongs to provenance even when the exported matrix
+   already contains temperature.
+4. Design wet/dry reference acquisition for a field salinity experiment.
+5. Plan synchronized FLIR + IRGA + pressure-chamber measurements.

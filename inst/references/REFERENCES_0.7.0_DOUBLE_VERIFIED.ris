@@ -1,0 +1,112 @@
+TY  - JOUR
+AU  - Parent, Léon-Étienne
+AU  - Dafir, M.
+PY  - 1992
+TI  - A Theoretical Concept of Compositional Nutrient Diagnosis
+JO  - Journal of the American Society for Horticultural Science
+VL  - 117
+IS  - 2
+SP  - 239-242
+DO  - 10.21273/JASHS.117.2.239
+ER  - 
+
+TY  - BOOK
+AU  - Aitchison, J.
+PY  - 1986
+TI  - The Statistical Analysis of Compositional Data
+JO  - Monographs on Statistics and Applied Probability
+SP  - 416 p.
+DO  - 10.1007/978-94-009-4109-0
+ER  - 
+
+TY  - JOUR
+AU  - Egozcue, J. J.
+AU  - Pawlowsky-Glahn, V.
+AU  - Mateu-Figueras, G.
+AU  - Barceló-Vidal, C.
+PY  - 2003
+TI  - Isometric Logratio Transformations for Compositional Data Analysis
+JO  - Mathematical Geology
+VL  - 35
+IS  - 3
+SP  - 279-300
+DO  - 10.1023/A:1023818214614
+ER  - 
+
+TY  - JOUR
+AU  - Parent, Léon Etienne
+AU  - Natale, William
+AU  - Ziadi, Noura
+PY  - 2009
+TI  - Compositional nutrient diagnosis of corn using the Mahalanobis distance as nutrient imbalance index
+JO  - Canadian Journal of Soil Science
+VL  - 89
+IS  - 4
+SP  - 383-390
+DO  - 10.4141/cjss08050
+ER  - 
+
+TY  - JOUR
+AU  - Ferreira, Ane Caroline Melo
+AU  - et al.
+PY  - 2023
+TI  - Accuracy of DRIS and CND methods and nutrient sufficiency ranges for soybean crops in the Northeast of Brazil
+JO  - Acta Scientiarum. Agronomy
+VL  - 45
+IS  - 1
+SP  - e59006
+DO  - 10.4025/actasciagron.v45i1.59006
+ER  - 
+
+TY  - JOUR
+AU  - Parent, Léon Etienne
+PY  - 2025
+TI  - Compositional and Machine Learning Tools to Model Plant Nutrition: Overview and Perspectives
+JO  - Horticulturae
+VL  - 11
+IS  - 2
+SP  - 161
+DO  - 10.3390/horticulturae11020161
+ER  - 
+
+TY  - BOOK
+AU  - van den Boogaart, K. Gerald
+AU  - Tolosana-Delgado, Raimon
+PY  - 2013
+TI  - Analyzing Compositional Data with R
+JO  - Use R!
+SP  - 258 p.
+DO  - 10.1007/978-3-642-36809-7
+ER  - 
+
+TY  - JOUR
+AU  - Palarea-Albaladejo, Javier
+AU  - Martín-Fernández, Josep Antoni
+PY  - 2015
+TI  - zCompositions – R package for multivariate imputation of left-censored data under a compositional approach
+JO  - Chemometrics and Intelligent Laboratory Systems
+VL  - 143
+SP  - 85-96
+DO  - 10.1016/j.chemolab.2015.02.019
+ER  - 
+
+TY  - COMP
+AU  - van den Boogaart, K. Gerald
+AU  - Tolosana-Delgado, Raimon
+AU  - Bren, Matevz
+PY  - 2025
+TI  - compositions: Compositional Data Analysis
+JO  - R package
+VL  - 2.0-9
+DO  - 10.32614/CRAN.package.compositions
+ER  - 
+
+TY  - COMP
+AU  - Palarea-Albaladejo, Javier
+AU  - Martín-Fernández, Josep Antoni
+PY  - 2026
+TI  - zCompositions: Treatment of Zeros, Left-Censored and Missing Values in Compositional Data Sets
+JO  - R package
+VL  - 1.6.2
+DO  - 10.32614/CRAN.package.zCompositions
+ER  - 

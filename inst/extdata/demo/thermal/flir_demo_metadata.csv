@@ -1,0 +1,5 @@
+file,emissivity,reflected_temp_C,atmospheric_temp_C,relative_humidity_pct,distance_m,provenance
+thermal_control_C.csv.gz,0.97,26,26,55,0.7,synthetic
+thermal_water_deficit_C.csv.gz,0.97,26,26,55,0.7,synthetic
+thermal_salinity_C.csv.gz,0.97,26,26,55,0.7,synthetic
+thermal_salinity_x_K_def_C.csv.gz,0.97,26,26,55,0.7,synthetic

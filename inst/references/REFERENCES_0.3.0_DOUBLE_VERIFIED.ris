@@ -1,0 +1,46 @@
+TY  - JOUR
+AU  - Strasser, Reto J.
+AU  - Tsimilli-Michael, Merope
+AU  - Srivastava, Alaka
+PY  - 2004
+TI  - Analysis of the Chlorophyll a Fluorescence Transient
+JO  - Chlorophyll a Fluorescence: A Signature of Photosynthesis
+VL  - 19
+SP  - 321-362
+DO  - 10.1007/978-1-4020-3218-9_12
+ER  - 
+
+TY  - JOUR
+AU  - Stirbet, Alexandrina
+AU  - Govindjee
+PY  - 2011
+TI  - On the relation between the Kautsky effect (chlorophyll a fluorescence induction) and Photosystem II: basics and applications of the OJIP fluorescence transient
+JO  - Journal of Photochemistry and Photobiology B: Biology
+VL  - 104(1-2)
+SP  - 236-257
+DO  - 10.1016/j.jphotobiol.2010.12.010
+ER  - 
+
+TY  - COMP
+AU  - da Silva Ribeiro, Joao Everthon
+AU  - da Silva, Toshik Iarley
+AU  - Rodriguez, Ronald Maldonado
+PY  - 2026
+TI  - fluorojip: Analysis of Chlorophyll a Fluorescence Transient Parameters
+JO  - R package
+VL  - 0.1.1
+ER  - 
+
+TY  - GEN
+AU  - Hansatech Instruments Ltd
+PY  - 2026
+TI  - Handy PEA+ Manual
+JO  - Technical manual
+ER  - 
+
+TY  - GEN
+AU  - Hansatech Instruments Ltd
+PY  - 2026
+TI  - Pocket PEA Manual
+JO  - Technical manual
+ER  - 

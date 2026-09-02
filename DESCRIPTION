@@ -1,0 +1,71 @@
+Package: agriPlantStress
+Type: Package
+Title: Integrated Physiological, Nutritional and Sensor-Based Diagnosis of Crop Stress
+Version: 1.0.0
+Authors@R: c(
+    person("Walter Esfrain", "Pereira",
+           email = "walterufpb@yahoo.com.br",
+           role = c("aut", "cre", "cph"),
+           comment = c(ORCID = "0000-0003-1085-0191")),
+    person("Magali Haidee", "Pereira Martinez",
+           role = "aut",
+           comment = c(ORCID = "0009-0009-5419-959X"))
+    )
+URL: https://wep69.github.io/agriPlantStress/,
+    https://github.com/wep69/agriPlantStress
+BugReports: https://github.com/wep69/agriPlantStress/issues
+Description: Provides a consolidated R-first scientific workflow for integrated
+    diagnosis and modelling of crop stress. Version 1.0.0 stabilizes the public
+    API developed across versions 0.1.0-0.9.0 and integrates experimental
+    design, provenance, instrument protocols and quality control with
+    chlorophyll meters, PAM fluorescence, OJIP/JIP-test, gas exchange, plant
+    water relations, radiometric thermal imaging, RGB phenotyping, tissue
+    nutrition, salinity, DRIS, CND/compositional analysis, spectroscopy,
+    hyperspectral imaging, wavelet features, multi-sensor fusion, early warning
+    and leakage-aware predictive modelling. Grouped, spatial, temporal and
+    external validation remain explicit. Probability calibration, split
+    conformal uncertainty, interpretable-model summaries and model cards are
+    provided without treating predictive association as causal physiology.
+    Optional scientific backends remain non-mandatory. The 1.x lifecycle
+    commits to documented compatibility for public function names, S7 classes
+    and principal arguments, with deprecations announced through migration
+    notes before removal in a future major release.
+License: MIT + file LICENSE
+Depends:
+    R (>= 4.3.0)
+Imports:
+    S7 (>= 0.2.2),
+    cli (>= 3.6.0),
+    methods,
+    stats,
+    utils
+Suggests:
+    yardstick,
+    vip,
+    DALEX,
+    torch,
+    xgboost,
+    ranger,
+    waveslim (>= 1.8.5),
+    hyperSpec (>= 0.100.3),
+    prospectr (>= 0.2.11),
+    zCompositions (>= 1.6.2),
+    compositions (>= 2.0-9),
+    png,
+    photosynthesis (>= 2.1.5),
+    plantecophys (>= 1.4-6),
+    gasanalyzer (>= 0.4.3),
+    fluorojip (>= 0.1.1),
+    knitr,
+    rmarkdown,
+    testthat (>= 3.2.0),
+    readxl,
+    units,
+    tibble,
+    waldo,
+    covr
+VignetteBuilder: knitr
+Config/testthat/edition: 3
+Encoding: UTF-8
+Language: en-US
+RoxygenNote: 7.3.3

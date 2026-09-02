@@ -1,0 +1,437 @@
+check,passed
+single definition: AgriPlantDesign,True
+manual alias: AgriPlantDesign,True
+single definition: AgriInstrument,True
+manual alias: AgriInstrument,True
+single definition: AgriProtocol,True
+manual alias: AgriProtocol,True
+single definition: AgriCalibration,True
+manual alias: AgriCalibration,True
+single definition: AgriMeasurement,True
+manual alias: AgriMeasurement,True
+single definition: AgriPlantData,True
+manual alias: AgriPlantData,True
+single definition: AgriPlantPlan,True
+manual alias: AgriPlantPlan,True
+single definition: aps_design,True
+manual alias: aps_design,True
+single definition: aps_data,True
+manual alias: aps_data,True
+single definition: aps_validate,True
+manual alias: aps_validate,True
+single definition: aps_plan,True
+manual alias: aps_plan,True
+single definition: aps_link,True
+manual alias: aps_link,True
+single definition: aps_instrument,True
+manual alias: aps_instrument,True
+single definition: aps_protocol,True
+manual alias: aps_protocol,True
+single definition: aps_calibration,True
+manual alias: aps_calibration,True
+single definition: aps_measurement,True
+manual alias: aps_measurement,True
+single definition: aps_import,True
+manual alias: aps_import,True
+single definition: aps_qc,True
+manual alias: aps_qc,True
+single definition: aps_capabilities,True
+manual alias: aps_capabilities,True
+single definition: aps_doctor,True
+manual alias: aps_doctor,True
+single definition: aps_instrument_profiles,True
+manual alias: aps_instrument_profiles,True
+single definition: aps_demo_path,True
+manual alias: aps_demo_path,True
+single definition: aps_demo_data,True
+manual alias: aps_demo_data,True
+single definition: AgriChlorophyll,True
+manual alias: AgriChlorophyll,True
+single definition: AgriPAM,True
+manual alias: AgriPAM,True
+single definition: AgriLightCurve,True
+manual alias: AgriLightCurve,True
+single definition: AgriCalibrationModel,True
+manual alias: AgriCalibrationModel,True
+single definition: aps_chlorophyll,True
+manual alias: aps_chlorophyll,True
+single definition: aps_spad,True
+manual alias: aps_spad,True
+single definition: aps_clorofilog,True
+manual alias: aps_clorofilog,True
+single definition: aps_read_clorofilog,True
+manual alias: aps_read_clorofilog,True
+single definition: aps_chl_summary,True
+manual alias: aps_chl_summary,True
+single definition: aps_chl_relative,True
+manual alias: aps_chl_relative,True
+single definition: aps_chl_calibrate,True
+manual alias: aps_chl_calibrate,True
+single definition: aps_chl_predict,True
+manual alias: aps_chl_predict,True
+single definition: aps_chl_curve,True
+manual alias: aps_chl_curve,True
+single definition: aps_pam,True
+manual alias: aps_pam,True
+single definition: aps_fvfm,True
+manual alias: aps_fvfm,True
+single definition: aps_yii,True
+manual alias: aps_yii,True
+single definition: aps_npq,True
+manual alias: aps_npq,True
+single definition: aps_qp,True
+manual alias: aps_qp,True
+single definition: aps_ql,True
+manual alias: aps_ql,True
+single definition: aps_etr,True
+manual alias: aps_etr,True
+single definition: aps_rlc,True
+manual alias: aps_rlc,True
+single definition: aps_pam_qc,True
+manual alias: aps_pam_qc,True
+single definition: AgriOJIP,True
+manual alias: AgriOJIP,True
+single definition: AgriJIP,True
+manual alias: AgriJIP,True
+single definition: aps_ojip,True
+manual alias: aps_ojip,True
+single definition: aps_ojip_steps,True
+manual alias: aps_ojip_steps,True
+single definition: aps_jip,True
+manual alias: aps_jip,True
+single definition: aps_pi_abs,True
+manual alias: aps_pi_abs,True
+single definition: aps_ojip_normalize,True
+manual alias: aps_ojip_normalize,True
+single definition: aps_ojip_qc,True
+manual alias: aps_ojip_qc,True
+single definition: aps_ojip_wave_ready,True
+manual alias: aps_ojip_wave_ready,True
+single definition: aps_compare_fluorojip,True
+manual alias: aps_compare_fluorojip,True
+single definition: aps_jip_summary,True
+manual alias: aps_jip_summary,True
+single definition: AgriGasExchange,True
+manual alias: AgriGasExchange,True
+single definition: AgriACi,True
+manual alias: AgriACi,True
+single definition: AgriLightResponse,True
+manual alias: AgriLightResponse,True
+single definition: AgriPorometry,True
+manual alias: AgriPorometry,True
+single definition: AgriWaterPotential,True
+manual alias: AgriWaterPotential,True
+single definition: AgriWaterStatus,True
+manual alias: AgriWaterStatus,True
+single definition: aps_irga,True
+manual alias: aps_irga,True
+single definition: aps_gas_exchange,True
+manual alias: aps_gas_exchange,True
+single definition: aps_wue,True
+manual alias: aps_wue,True
+single definition: aps_read_licor,True
+manual alias: aps_read_licor,True
+single definition: aps_irga_qc,True
+manual alias: aps_irga_qc,True
+single definition: aps_aci,True
+manual alias: aps_aci,True
+single definition: aps_light_response,True
+manual alias: aps_light_response,True
+single definition: aps_porometer,True
+manual alias: aps_porometer,True
+single definition: aps_pressure_chamber,True
+manual alias: aps_pressure_chamber,True
+single definition: aps_rwc,True
+manual alias: aps_rwc,True
+single definition: aps_water_status,True
+manual alias: aps_water_status,True
+single definition: aps_water_qc,True
+manual alias: aps_water_qc,True
+single definition: AgriThermal,True
+manual alias: AgriThermal,True
+single definition: AgriRGB,True
+manual alias: AgriRGB,True
+single definition: AgriThermalRGB,True
+manual alias: AgriThermalRGB,True
+single definition: aps_thermal,True
+manual alias: aps_thermal,True
+single definition: aps_read_flir,True
+manual alias: aps_read_flir,True
+single definition: aps_leaf_temperature,True
+manual alias: aps_leaf_temperature,True
+single definition: aps_delta_t,True
+manual alias: aps_delta_t,True
+single definition: aps_cwsi,True
+manual alias: aps_cwsi,True
+single definition: aps_thermal_summary,True
+manual alias: aps_thermal_summary,True
+single definition: aps_thermal_qc,True
+manual alias: aps_thermal_qc,True
+single definition: aps_read_rgb,True
+manual alias: aps_read_rgb,True
+single definition: aps_rgb,True
+manual alias: aps_rgb,True
+single definition: aps_rgb_indices,True
+manual alias: aps_rgb_indices,True
+single definition: aps_rgb_segment,True
+manual alias: aps_rgb_segment,True
+single definition: aps_rgb_traits,True
+manual alias: aps_rgb_traits,True
+single definition: aps_rgb_qc,True
+manual alias: aps_rgb_qc,True
+single definition: aps_coregister,True
+manual alias: aps_coregister,True
+single definition: AgriNutrition,True
+manual alias: AgriNutrition,True
+single definition: AgriSufficiency,True
+manual alias: AgriSufficiency,True
+single definition: AgriSalinity,True
+manual alias: AgriSalinity,True
+single definition: AgriDRISNorms,True
+manual alias: AgriDRISNorms,True
+single definition: AgriDRIS,True
+manual alias: AgriDRIS,True
+single definition: AgriDRISBootstrap,True
+manual alias: AgriDRISBootstrap,True
+single definition: aps_nutrition,True
+manual alias: aps_nutrition,True
+single definition: aps_nutrition_convert,True
+manual alias: aps_nutrition_convert,True
+single definition: aps_nutrition_qc,True
+manual alias: aps_nutrition_qc,True
+single definition: aps_sufficiency,True
+manual alias: aps_sufficiency,True
+single definition: aps_salinity,True
+manual alias: aps_salinity,True
+single definition: aps_na_k,True
+manual alias: aps_na_k,True
+single definition: aps_salinity_classify,True
+manual alias: aps_salinity_classify,True
+single definition: aps_salinity_qc,True
+manual alias: aps_salinity_qc,True
+single definition: aps_salinity_summary,True
+manual alias: aps_salinity_summary,True
+single definition: aps_dris_norms,True
+manual alias: aps_dris_norms,True
+single definition: aps_dris_functions,True
+manual alias: aps_dris_functions,True
+single definition: aps_dris,True
+manual alias: aps_dris,True
+single definition: aps_dris_nbi,True
+manual alias: aps_dris_nbi,True
+single definition: aps_dris_rank,True
+manual alias: aps_dris_rank,True
+single definition: aps_dris_status,True
+manual alias: aps_dris_status,True
+single definition: aps_dris_bootstrap,True
+manual alias: aps_dris_bootstrap,True
+single definition: AgriComposition,True
+manual alias: AgriComposition,True
+single definition: AgriCNDNorms,True
+manual alias: AgriCNDNorms,True
+single definition: AgriCND,True
+manual alias: AgriCND,True
+single definition: AgriCNDBootstrap,True
+manual alias: AgriCNDBootstrap,True
+single definition: AgriDiagnosisComparison,True
+manual alias: AgriDiagnosisComparison,True
+single definition: aps_cnd_composition,True
+manual alias: aps_cnd_composition,True
+single definition: aps_coda_zero_replace,True
+manual alias: aps_coda_zero_replace,True
+single definition: aps_cnd_clr,True
+manual alias: aps_cnd_clr,True
+single definition: aps_cnd_alr,True
+manual alias: aps_cnd_alr,True
+single definition: aps_cnd_basis,True
+manual alias: aps_cnd_basis,True
+single definition: aps_cnd_ilr,True
+manual alias: aps_cnd_ilr,True
+single definition: aps_cnd_inverse_ilr,True
+manual alias: aps_cnd_inverse_ilr,True
+single definition: aps_cnd_norms,True
+manual alias: aps_cnd_norms,True
+single definition: aps_cnd_indices,True
+manual alias: aps_cnd_indices,True
+single definition: aps_cnd_distance,True
+manual alias: aps_cnd_distance,True
+single definition: aps_cnd_status,True
+manual alias: aps_cnd_status,True
+single definition: aps_cnd_validate,True
+manual alias: aps_cnd_validate,True
+single definition: aps_cnd_pca,True
+manual alias: aps_cnd_pca,True
+single definition: aps_compare_compositions,True
+manual alias: aps_compare_compositions,True
+single definition: aps_cnd_bootstrap,True
+manual alias: aps_cnd_bootstrap,True
+single definition: aps_compare_diagnosis,True
+manual alias: aps_compare_diagnosis,True
+single definition: AgriSpectrum,True
+manual alias: AgriSpectrum,True
+single definition: AgriHSI,True
+manual alias: AgriHSI,True
+single definition: AgriWaveletFeatures,True
+manual alias: AgriWaveletFeatures,True
+single definition: AgriSensorFusion,True
+manual alias: AgriSensorFusion,True
+single definition: AgriStressFingerprint,True
+manual alias: AgriStressFingerprint,True
+single definition: AgriEarlyWarning,True
+manual alias: AgriEarlyWarning,True
+single definition: aps_spectrum,True
+manual alias: aps_spectrum,True
+single definition: aps_hsi,True
+manual alias: aps_hsi,True
+single definition: aps_read_envi,True
+manual alias: aps_read_envi,True
+single definition: aps_spectral_preprocess,True
+manual alias: aps_spectral_preprocess,True
+single definition: aps_spectral_resample,True
+manual alias: aps_spectral_resample,True
+single definition: aps_indices,True
+manual alias: aps_indices,True
+single definition: aps_hsi_spectrum,True
+manual alias: aps_hsi_spectrum,True
+single definition: aps_spectral_qc,True
+manual alias: aps_spectral_qc,True
+single definition: aps_as_hyperSpec,True
+manual alias: aps_as_hyperSpec,True
+single definition: aps_wave_spectrum,True
+manual alias: aps_wave_spectrum,True
+single definition: aps_wave_ojip,True
+manual alias: aps_wave_ojip,True
+single definition: aps_wave_image,True
+manual alias: aps_wave_image,True
+single definition: aps_wave_time,True
+manual alias: aps_wave_time,True
+single definition: aps_wave_features,True
+manual alias: aps_wave_features,True
+single definition: aps_wave_compare,True
+manual alias: aps_wave_compare,True
+single definition: aps_compare_waveslim,True
+manual alias: aps_compare_waveslim,True
+single definition: aps_sensor_fusion,True
+manual alias: aps_sensor_fusion,True
+single definition: aps_multiblock,True
+manual alias: aps_multiblock,True
+single definition: aps_multistress,True
+manual alias: aps_multistress,True
+single definition: aps_stress_fingerprint,True
+manual alias: aps_stress_fingerprint,True
+single definition: aps_stress_severity,True
+manual alias: aps_stress_severity,True
+single definition: aps_early_warning,True
+manual alias: aps_early_warning,True
+single definition: aps_detection_time,True
+manual alias: aps_detection_time,True
+single definition: aps_stress_fingerprint_distance,True
+manual alias: aps_stress_fingerprint_distance,True
+single definition: AgriSplit,True
+manual alias: AgriSplit,True
+single definition: AgriModel,True
+manual alias: AgriModel,True
+single definition: AgriTuning,True
+manual alias: AgriTuning,True
+single definition: AgriConformal,True
+manual alias: AgriConformal,True
+single definition: AgriExplanation,True
+manual alias: AgriExplanation,True
+single definition: AgriModelCard,True
+manual alias: AgriModelCard,True
+single definition: AgriMultiTask,True
+manual alias: AgriMultiTask,True
+single definition: aps_split,True
+manual alias: aps_split,True
+single definition: aps_split_data,True
+manual alias: aps_split_data,True
+single definition: aps_leakage_check,True
+manual alias: aps_leakage_check,True
+single definition: aps_folds,True
+manual alias: aps_folds,True
+single definition: aps_train,True
+manual alias: aps_train,True
+single definition: aps_predict,True
+manual alias: aps_predict,True
+single definition: aps_evaluate,True
+manual alias: aps_evaluate,True
+single definition: aps_tune,True
+manual alias: aps_tune,True
+single definition: aps_nested_tune,True
+manual alias: aps_nested_tune,True
+single definition: aps_multitask,True
+manual alias: aps_multitask,True
+single definition: aps_calibrate_probability,True
+manual alias: aps_calibrate_probability,True
+single definition: aps_apply_calibration,True
+manual alias: aps_apply_calibration,True
+single definition: aps_conformal,True
+manual alias: aps_conformal,True
+single definition: aps_conformal_predict,True
+manual alias: aps_conformal_predict,True
+single definition: aps_explain,True
+manual alias: aps_explain,True
+single definition: aps_model_card,True
+manual alias: aps_model_card,True
+single definition: aps_write_model_card,True
+manual alias: aps_write_model_card,True
+single definition: AgriProbabilityCalibration,True
+manual alias: AgriProbabilityCalibration,True
+balanced R delimiters: 000-utils.R,True
+balanced R delimiters: 001-classes.R,True
+balanced R delimiters: chlorophyll.R,True
+balanced R delimiters: cnd.R,True
+balanced R delimiters: data-design.R,True
+balanced R delimiters: demo-data.R,True
+balanced R delimiters: dris.R,True
+balanced R delimiters: fusion-stress.R,True
+balanced R delimiters: instruments.R,True
+balanced R delimiters: irga.R,True
+balanced R delimiters: ml-core.R,True
+balanced R delimiters: model-validation.R,True
+balanced R delimiters: model-xai.R,True
+balanced R delimiters: nutrition.R,True
+balanced R delimiters: ojip.R,True
+balanced R delimiters: pam.R,True
+balanced R delimiters: rgb.R,True
+balanced R delimiters: s3-compat.R,True
+balanced R delimiters: salinity.R,True
+balanced R delimiters: spectroscopy.R,True
+balanced R delimiters: thermal.R,True
+balanced R delimiters: water-status.R,True
+balanced R delimiters: wavelet-features.R,True
+balanced R delimiters: zzz.R,True
+DESCRIPTION 1.0.0,True
+CFF 1.2.0,True
+CFF software version,True
+CodeMeta 3.1,True
+CodeMeta version,True
+API unique,True
+API stable,True
+API no 0.9 removals,True
+API fingerprint,True
+aps_predict single implementation,True
+integrative vignette,True
+integrative vignette substantial,True
+migration guide,True
+Windows guide,True
+release checklist,True
+benchmark protocol,True
+reverse dependency protocol,True
+scientific invariants,True
+accessibility,True
+release tests,True
+metamorphic tests,True
+CI Windows,True
+CI devel,True
+metadata reconciliation,True
+historical namespace recovered 0.1.0,True
+historical namespace recovered 0.2.0,True
+historical namespace recovered 0.3.0,True
+historical namespace recovered 0.4.0,True
+historical namespace recovered 0.5.0,True
+historical namespace recovered 0.6.0,True
+historical namespace recovered 0.7.0,True
+historical namespace recovered 0.8.0,True
+historical namespace recovered 0.9.0,True
+0.9 export count preserved,True

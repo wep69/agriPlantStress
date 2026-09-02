@@ -1,0 +1,9 @@
+authors,year,title,source,volume,issue,pages_or_article,doi,verification_source_1,verification_source_2
+"Busch, Florian A.; Ainsworth, Elizabeth A.; Amtmann, Anna; et al.",2024,"A guide to photosynthetic gas exchange measurements: Fundamental principles, best practice and potential pitfalls","Plant, Cell & Environment",47,9,3344-3364,10.1111/pce.14815,Wiley publisher,PubMed PMID 38321805
+"Duursma, Remko A.",2015,Plantecophys - An R Package for Analysing and Modelling Leaf Gas Exchange Data,PLOS ONE,10,11,e0143346,10.1371/journal.pone.0143346,PLOS publisher,PubMed PMID 26581080
+"Tholen, Danny",2024,GasanalyzeR: advancing reproducible research using a new R package for photosynthesis data workflows,AoB PLANTS,16,4,plae035,10.1093/aobpla/plae035,Oxford Academic,PubMed PMID 39040093
+"Rodriguez-Dominguez, Celia M.; Forner, Alicia; Martorell, Sebastia; Choat, Brendan; Lopez, Rosana; Peters, Jennifer M. R.; et al.",2022,Leaf water potential measurements using the pressure chamber: Synthetic testing of assumptions towards best practices for precision and accuracy,"Plant, Cell & Environment",45,7,2037-2061,10.1111/pce.14330,Wiley publisher,PubMed PMID 35394651
+"Busch, Florian A.; et al.",2026,Leaf gas exchange measurement for steady-state stomatal conductance model calibration,New Phytologist,,,,10.1111/nph.70949,PubMed PMID 41684132,PMC full text
+"Tholen, Danny",2025,"gasanalyzer: Import, Recompute and Analyze Data from Portable Gas Analyzers",R package,0.4.3,,,10.32614/CRAN.package.gasanalyzer,CRAN,CRAN citation
+"Duursma, Remko A.",2021,plantecophys: Modelling and Analysis of Leaf Gas Exchange Data,R package,1.4-6,,,10.32614/CRAN.package.plantecophys,CRAN,reference manual
+"Stinziano, Joseph; Roback, Cassaundra; Sargent, Demi; Murphy, Bridget; Muir, Chris; et al.",2024,photosynthesis: Tools for Plant Ecophysiology & Modeling,R package,2.1.5,,,10.32614/CRAN.package.photosynthesis,CRAN,reference manual

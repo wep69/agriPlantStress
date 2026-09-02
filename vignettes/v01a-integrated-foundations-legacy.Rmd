@@ -1,0 +1,524 @@
+---
+title: "Integrated foundations for crop-stress experiments"
+author: "Walter Esfrain Pereira and Magali Haidee Pereira Martinez"
+output: rmarkdown::html_vignette
+bibliography: references.bib
+vignette: >
+  %\VignetteIndexEntry{Integrated foundations for crop-stress experiments}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+library(agriPlantStress)
+```
+
+# Why a foundation release comes before diagnostic algorithms
+
+Plant-stress research increasingly combines measurements that were historically
+analysed in separate experiments. A single plant may be measured with a
+chlorophyll meter, a PAM fluorometer, an infrared gas analyser, a porometer, a
+pressure chamber, a thermal camera, an RGB camera, and a spectroradiometer. A
+destructive leaf sample may subsequently be used for N, P, K, Ca, Mg, S, Na and
+Cl determinations. The same experiment may include electrical conductivity,
+substrate water status, repeated dates, genotypes, nutrient treatments, salinity
+levels, and environmental covariates.
+
+The statistical difficulty begins before a model is fitted. The data have several
+different identities: plant, leaf, plot, pot, block, image, spectrum, instrument
+file, date, and technical replicate. If these identities are not preserved,
+software can easily treat repeated readings as independent replication. The
+problem becomes more serious in machine learning because pixels, spectra, or
+measurements from the same plant can leak into both training and assessment
+sets. A high apparent accuracy can then measure memorisation of experimental
+units rather than generalisation.
+
+`agriPlantStress` 0.1.0 therefore focuses on scientific identity, provenance, and
+instrument context. Later versions add physiological calculations and diagnostic
+models. This ordering is intentional: a model is only interpretable when the
+package knows what was measured, on which unit, by which protocol, and at which
+time.
+
+# A running experiment
+
+Consider a greenhouse RCBD designed to distinguish nutrient and osmotic/ionic
+stress. Treatments include a control, N deficiency, K deficiency, salinity,
+water deficit, and salinity combined with K deficiency. Plants are the
+independent experimental units. The same tagged plants are measured repeatedly.
+
+```{r design}
+design <- aps_design(
+  type = "RCBD",
+  treatments = c(
+    "control", "N_def", "K_def",
+    "salinity", "water_deficit", "salinity_x_K_def"
+  ),
+  blocks = "block",
+  subjects = "plant_id",
+  time = "day",
+  experimental_unit = "plant_id",
+  hierarchy = list(block = "plant_id")
+)
+design
+```
+
+The `experimental_unit` field has a statistical meaning. It does not mean "the
+smallest row in the data set". If three SPAD readings are taken on one leaf, the
+three readings are technical or within-leaf observations unless the experimental
+design says otherwise. If four leaves are sampled from the same pot that received
+one treatment assignment, those leaves are not automatically four independent
+replicates.
+
+# Observation keys are different from experimental units
+
+The bundled integrated teaching data contain repeated observations.
+
+```{r demo}
+dat <- aps_demo_data("integrated")
+dim(dat)
+head(dat[c("plant_id", "block", "treatment", "day", "SPAD", "FvFm")])
+```
+
+The independent experimental unit is `plant_id`, while the row-level observation
+key is `plant_id + day`.
+
+```{r data-object}
+x <- aps_data(
+  dat,
+  design = design,
+  key = c("plant_id", "day"),
+  units = list(
+    SPAD = "index",
+    FvFm = "dimensionless",
+    PhiPSII = "dimensionless",
+    NPQ = "dimensionless",
+    A_umol_m2_s = "umol m-2 s-1",
+    gs_mol_m2_s = "mol m-2 s-1",
+    psi_leaf_MPa = "MPa",
+    substrate_EC_dS_m = "dS m-1"
+  ),
+  provenance = list(
+    source = "synthetic teaching dataset",
+    simulation_seed = 20260902,
+    intended_use = "documentation and software validation"
+  )
+)
+aps_validate(x)
+```
+
+The package rejects a non-unique observation key instead of quietly assigning
+independence to duplicated rows. This is useful for repeated-measures experiments:
+independence belongs to the design; uniqueness belongs to the data record.
+
+# Instruments are scientific objects
+
+An instrument profile establishes a contract without pretending that all devices
+of a family export identical files.
+
+```{r profiles}
+profiles <- aps_instrument_profiles()
+profiles[, c("instrument_type", "profile", "lifecycle")]
+```
+
+For example, a chlorophyll meter is registered independently of a future
+calibration between its optical index and an absolute pigment or nutrient
+measurement.
+
+```{r spad}
+spad_meter <- aps_instrument(
+  type = "chlorophyll_meter",
+  manufacturer = "Konica Minolta",
+  model = "SPAD-502Plus",
+  serial = "DEMO-NOT-A-REAL-SERIAL",
+  metadata = list(location = "greenhouse")
+)
+
+spad_protocol <- aps_protocol(
+  spad_meter,
+  protocol_id = "SPAD-3READINGS-MIDDLE-LEAF",
+  settings = list(
+    readings_per_leaf = 3,
+    avoid_midrib = TRUE,
+    same_leaf_position = TRUE
+  ),
+  operator = "operator_A"
+)
+```
+
+Version 0.1.0 does not interpret SPAD as an absolute chlorophyll concentration.
+The device provides an optical index. A later calibration may relate that index
+to laboratory chlorophyll or tissue N, but the calibration must remain visible
+in the provenance. The same principle applies to fluorescence. Chlorophyll
+fluorescence is powerful because it probes photosynthetic function, but correct
+interpretation depends on acquisition state and protocol [@Baker2008;
+@MurchieLawson2013].
+
+# PAM and OJIP must not be conflated
+
+Two fluorescence families are already represented in the instrument registry.
+
+```{r fluorometers}
+pam <- aps_instrument(
+  type = "pam_fluorometer",
+  manufacturer = "Walz",
+  model = "PAM-family demo"
+)
+
+ojip <- aps_instrument(
+  type = "ojip_fluorometer",
+  manufacturer = "Hansatech/other",
+  model = "fast-fluorescence demo"
+)
+```
+
+A PAM saturation-pulse workflow and a fast OJIP transient are not interchangeable
+datasets. Later releases will calculate parameters appropriate to each family,
+but 0.1.0 already prevents loss of the family/profile identity.
+
+A PAM protocol should record, when relevant, dark adaptation, actinic light,
+measuring light, saturation pulses, PPFD, and leaf position. An OJIP protocol
+should preserve the full fast trace, its time base, dark-adaptation information,
+and instrument settings. The package will never reduce a raw transient to a few
+indices without keeping a link to the source trace.
+
+# IRGA: preserve raw exchange variables before fitting curves
+
+Gas-exchange software often makes it easy to jump directly to fitted A-Ci
+parameters. That is not the first step in this package. The first step is to
+preserve the measurement context.
+
+```{r irga}
+irga <- aps_instrument(
+  type = "irga",
+  manufacturer = "LI-COR",
+  model = "LI-6800"
+)
+
+irga_protocol <- aps_protocol(
+  irga,
+  protocol_id = "STEADY-STATE-LEAF",
+  settings = list(
+    chamber = "leaf chamber",
+    ppfd_umol_m2_s = 1200,
+    reference_CO2_umol_mol = 400
+  )
+)
+```
+
+Future versions will provide an IRGA-specific parser and physiological class.
+Established curve-fitting backends such as `plantecophys` will be used where
+appropriate rather than reimplementing mature models simply to create a new
+interface [@Duursma2015]. The contribution of `agriPlantStress` is the linkage
+between experiment, protocol, plant identity, stress treatment, physiological
+evidence, uncertainty, and eventual multimodal diagnosis.
+
+# FLIR: radiometric temperature is not a colour palette
+
+Thermal imaging is especially vulnerable to provenance loss. A JPEG screenshot
+with a colourful thermal palette is not a temperature matrix. Version 0.1.0
+registers a `flir_radiometric` profile so later thermal functions can enforce the
+scientific distinction.
+
+```{r flir}
+flir <- aps_instrument(
+  type = "thermal_camera",
+  manufacturer = "Teledyne FLIR",
+  model = "radiometric camera"
+)
+
+flir_protocol <- aps_protocol(
+  flir,
+  protocol_id = "LEAF-THERMAL-RADIOMETRIC",
+  settings = list(
+    emissivity = 0.97,
+    reflected_temperature_C = 26,
+    atmospheric_temperature_C = 26,
+    relative_humidity_percent = 55,
+    distance_m = 0.7
+  )
+)
+```
+
+Those values are teaching settings, not universal recommendations. Real
+radiometric analysis must use the settings appropriate to the camera, target,
+distance, and environment. Later versions will reject workflows that attempt to
+derive numerical temperature from display colours.
+
+# Pressure chamber and porometer
+
+Water status can be represented by measurements at very different points in the
+soil-plant-atmosphere continuum. A porometer estimates leaf conductance under its
+measurement conditions. A pressure chamber measures a water-potential endpoint
+whose meaning depends on tissue, timing, sampling, bagging, excision, and
+pressurisation procedure.
+
+```{r water-instruments}
+poro <- aps_instrument(type = "porometer", model = "generic leaf porometer")
+chamber <- aps_instrument(type = "pressure_chamber", model = "Scholander-type")
+
+chamber_protocol <- aps_protocol(
+  chamber,
+  protocol_id = "MIDDAY-LEAF-PSI",
+  settings = list(
+    tissue = "leaf",
+    report_unit = "MPa",
+    record_excision_delay = TRUE
+  )
+)
+```
+
+The goal is not to enforce one physiological protocol for every crop. It is to
+make the protocol an inspectable part of the data object so a study cannot
+silently merge incompatible measurements.
+
+# Calibration is separate from acquisition
+
+A device can be correctly operated while still requiring calibration or a
+reference procedure. Calibration has its own object.
+
+```{r calibration}
+cal <- aps_calibration(
+  spad_meter,
+  date = "2026-09-01",
+  method = "reference-leaf verification",
+  reference = "project internal reference protocol",
+  pass = TRUE
+)
+cal
+```
+
+Later releases will expand this concept for reflectance white/dark references,
+thermal radiometry, spectral transfer, and instrument-specific calibration
+models.
+
+# Constructing instrument-linked measurements
+
+A measurement object connects data, instrument, protocol, units, subject
+identity, and direct-versus-derived status.
+
+```{r measurement}
+spad_rows <- dat[c("plant_id", "day", "SPAD")]
+m <- aps_measurement(
+  spad_rows,
+  instrument = spad_meter,
+  protocol = spad_protocol,
+  unit = list(SPAD = "index"),
+  subject_id = "plant_id",
+  derived = FALSE
+)
+m
+```
+
+The `derived` flag is conceptually important. A direct detector reading, a
+calculated ratio, a fitted parameter, and a machine-learning prediction are not
+the same type of evidence. Future versions will propagate this distinction
+through stress fingerprints and reports.
+
+# Quality control means flags, not silent deletion
+
+```{r qc}
+qc <- aps_qc(m)
+qc
+head(qc$flags)
+```
+
+The default QC checks missingness, non-finite numeric values, duplicate rows, and
+some profile-aware conditions. It does not delete observations. A flagged point
+may be a data error, a true extreme biological response, a protocol violation,
+or an unusual but valid measurement. Scientific decisions about exclusion need
+an auditable justification.
+
+A project-specific rule can be supplied as a function.
+
+```{r custom-qc}
+qc2 <- aps_qc(
+  m,
+  rules = list(
+    extreme_daily_change = function(d) {
+      # Demonstration only: this is not a validated biological threshold.
+      # Note: ave() coerces logical to numeric when x is numeric, so use
+      # unsplit/lapply to preserve logical type required by aps_qc().
+      unsplit(
+        lapply(split(d$SPAD, d$plant_id), function(z) c(FALSE, abs(diff(z)) > 20)),
+        d$plant_id
+      )
+    }
+  )
+)
+qc2
+```
+
+Thresholds in teaching code must be labelled as demonstrations unless supported
+for the crop, instrument, growth stage, and protocol being studied.
+
+# File import and provenance
+
+The generic importer is intentionally conservative. It handles common tabular
+formats, applies explicit column mappings, records an MD5 hash, and returns an
+instrument-linked measurement.
+
+```{r import-example, eval=FALSE}
+imported <- aps_import(
+  "spad_export.csv",
+  profile = "generic_spad",
+  mapping = c(
+    plant_id = "Plant",
+    SPAD = "Reading"
+  )
+)
+```
+
+Instrument-specific parsers will be added only when their export contracts have
+been tested with real files. A "works on one spreadsheet" parser is not treated
+as a stable device adapter.
+
+# Linking destructive and nondestructive measurements
+
+A central use case is linking a repeated sensor table to a one-row-per-plant
+laboratory table. Cardinality should be asserted.
+
+```{r link}
+leaf_lab <- dat[dat$day == max(dat$day),
+                c("plant_id", "N_pct", "K_pct", "Na_pct")]
+leaf_lab <- leaf_lab[!duplicated(leaf_lab$plant_id), ]
+
+sensor_day20 <- dat[dat$day == max(dat$day),
+                    c("plant_id", "SPAD", "FvFm", "A_umol_m2_s")]
+
+linked <- aps_link(
+  sensor_day20,
+  leaf_lab,
+  by = "plant_id",
+  relationship = "one-to-one"
+)
+head(linked)
+```
+
+When repeated sensor rows are linked to one laboratory result, the correct
+relationship is many-to-one.
+
+```{r many-one}
+linked_long <- aps_link(
+  dat[c("plant_id", "day", "SPAD")],
+  leaf_lab,
+  by = "plant_id",
+  relationship = "many-to-one"
+)
+```
+
+This explicit relationship vocabulary reduces accidental many-to-many joins,
+which can silently multiply rows and create severe pseudoreplication.
+
+# From acquisition to a scientific plan
+
+```{r plan}
+plan <- aps_plan(
+  question = paste(
+    "Do nondestructive physiological measurements detect salinity and",
+    "nutrient stress before visible symptoms?"
+  ),
+  outcomes = c("SPAD", "FvFm", "A_umol_m2_s", "psi_leaf_MPa"),
+  predictors = c("treatment", "day"),
+  design = design,
+  instruments = list(spad_meter, pam, irga, flir, chamber),
+  analysis = list(
+    repeated_measures = TRUE,
+    future_modules = c("early warning", "sensor fusion", "DRIS/CND")
+  )
+)
+plan
+```
+
+An analysis plan does not fit a model. It records the scientific intent that
+later model-fitting functions can check against the design.
+
+# Synthetic assets and what they cannot prove
+
+The package contains synthetic integrated measurements, OJIP traces, spectra,
+RGB leaf illustrations, and thermal matrices. Their purpose is software
+validation and teaching. Numerical patterns were designed to be plausible enough
+to demonstrate workflows, but they are not calibrated crop models.
+
+Therefore, the synthetic assets cannot establish:
+
+- a diagnostic threshold for N or K deficiency;
+- a salinity tolerance threshold;
+- a relationship between SPAD and tissue N for a real crop;
+- a valid Fv/Fm stress cutoff;
+- real FLIR accuracy or CWSI performance;
+- image-classification accuracy;
+- fertilizer recommendations.
+
+The distinction between a software demonstration and biological evidence is a
+core package invariant.
+
+# Looking ahead to DRIS and CND
+
+Later releases will integrate tissue composition with DRIS and CND. CND is
+fundamentally compositional, and the package will preserve the composition,
+residual component, log-ratio basis, reference population, and uncertainty rather
+than returning an anonymous score [@ParentDafir1992].
+
+The data model introduced here is what allows nondestructive measurements to be
+compared with a later destructive nutrient diagnosis without confusing repeated
+sensor measurements with independent nutrient samples.
+
+# Validation for future machine learning
+
+When image and deep-learning modules arrive, the experimental-unit identity
+defined in `AgriPlantDesign` will govern data splitting. If pixels from one plant
+occur in training, pixels from that same plant should not usually be treated as
+independent external assessment data. For spatial field data, spatially separated
+resampling such as the principles implemented in `blockCV` becomes relevant
+[@Valavi2019].
+
+This is why the package begins with design rather than with a neural network.
+
+# Reproducibility checklist
+
+Before moving from data acquisition to modelling, verify:
+
+1. What unit received the treatment independently?
+2. What column identifies that unit?
+3. Which columns form the unique observation key?
+4. Which measurements are repeated on the same unit?
+5. Which measurements are technical replicates?
+6. Which instrument/profile generated each measurement?
+7. Is the protocol identifiable and versioned?
+8. Is calibration or reference information available?
+9. Are measurement units and bases explicit?
+10. Are file hashes/provenance recorded?
+11. Are QC flags retained rather than silently deleted?
+12. Are destructive samples linkable to the correct nondestructive unit?
+13. Can a future train/test split keep experimental units separated?
+
+If any answer is unclear, model fitting should wait until the ambiguity is
+resolved.
+
+# Exercises
+
+1. Create a factorial design for three salinity levels and three K levels.
+   Decide whether a pot, plant, or leaf is the experimental unit and justify it.
+2. Register a PAM fluorometer and design a protocol object that records dark
+   adaptation and saturation-pulse settings.
+3. Construct a deliberately duplicated laboratory table and verify that
+   `aps_link(..., relationship = "many-to-one")` rejects it.
+4. Add a custom QC rule that flags impossible negative electrical conductivity
+   values. Do not delete the rows.
+5. Explain why a thermal PNG and a radiometric temperature matrix should be
+   represented differently.
+6. Propose an observation key for three leaves per plant, two measurement
+   positions per leaf, and six dates without changing the experimental unit.
+7. Identify which variables in the synthetic dataset are direct measurements,
+   which are derived, and which represent simulation truth unavailable in a real
+   experiment.
+
+# Conclusion
+
+Version 0.1.0 is deliberately a foundation release. It makes experimental unit,
+observation identity, instrument, protocol, calibration, and provenance explicit.
+Those contracts are prerequisites for scientifically defensible fluorescence,
+IRGA, thermal imaging, DRIS/CND, wavelet, and AI workflows. Later analytical
+modules can change and improve while the meaning of the raw evidence remains
+stable.

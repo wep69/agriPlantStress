@@ -1,0 +1,214 @@
+---
+title: "DRIS versus CND versus sufficiency ranges: agreement, disagreement and uncertainty"
+output: rmarkdown::html_vignette
+bibliography: references.bib
+vignette: >
+  %\VignetteIndexEntry{DRIS versus CND versus sufficiency ranges: agreement, disagreement and uncertainty}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse=TRUE,comment="#>");library(agriPlantStress)
+```
+
+# Three diagnostic questions
+
+The package now contains three distinct nutritional frameworks.
+
+**Sufficiency ranges** ask whether an absolute tissue concentration falls below,
+inside or above an externally defined interval.
+
+**DRIS** asks how bivariate nutrient ratios deviate from a selected reference
+population.
+
+**CND** asks how the complete closed nutrient composition deviates in
+log-ratio space from a selected reference population.
+
+They should not be expected to produce identical diagnoses
+[@Ferreira2023DRISCND].
+
+# Prepare the same synthetic survey
+
+```{r}
+d <- aps_demo_data("dris_survey")
+names(d)[match(
+ c("N_pct","P_pct","K_pct","Ca_pct","Mg_pct","S_pct"),
+ names(d))] <- c("N","P","K","Ca","Mg","S")
+nu <- c("N","P","K","Ca","Mg","S")
+```
+
+# DRIS
+
+```{r}
+dn <- aps_dris_norms(
+ d,nu,yield="yield_t_ha",
+ reference_quantile=.75,
+ ratio_selection="canonical"
+)
+dr <- aps_dris(d[1:12,],dn,id="sample_id",method="jones")
+```
+
+# CND
+
+```{r}
+comp <- aps_cnd_composition(
+ d,nu,units=setNames(rep("%",6),nu)
+)
+cn <- aps_cnd_norms(comp,yield="yield_t_ha",reference_quantile=.75)
+
+small <- aps_cnd_composition(
+ d[1:12,],nu,units=setNames(rep("%",6),nu)
+)
+cd <- aps_cnd_indices(small,cn,id="sample_id")
+```
+
+# Direct comparison
+
+```{r}
+cmp <- aps_compare_diagnosis(dr,cd)
+head(cmp@table)
+cmp@agreement
+```
+
+For each specimen the comparison reports the Spearman association between
+DRIS and CND nutrient indices plus status agreement.
+
+High agreement does not prove either framework is agronomically correct. It
+only shows that two mathematical systems rank the nutrients similarly.
+
+# Why can the methods disagree?
+
+## Different geometry
+
+DRIS combines selected bivariate ratios.
+
+CND uses all components simultaneously after closure:
+
+\[
+(N,P,K,Ca,Mg,S,R).
+\]
+
+The residual affects the compositional center.
+
+## Different scaling
+
+DRIS functions can use Jones, Beaufils or Elwali-Gascho scaling.
+
+CND uses standardized clr coordinates.
+
+## Different reference definitions
+
+Two analyses using different high-yield populations should be expected to
+produce different norms.
+
+# Add sufficiency ranges
+
+Use the synthetic ranges only for demonstrating the API:
+
+```{r}
+survey <- aps_demo_data("nutrition_survey")[1:12,]
+n <- aps_nutrition(
+ transform(survey,N=N_pct,P=P_pct,K=K_pct,Ca=Ca_pct,Mg=Mg_pct,S=S_pct),
+ nutrients=nu,units=setNames(rep("%",6),nu)
+)
+sf <- aps_sufficiency(n,aps_demo_data("sufficiency_ranges"))
+```
+
+To compare all three systems, sample identifiers must refer to the same
+biological units. In a real analysis, supply explicit IDs consistently to every
+object.
+
+# CND bootstrap
+
+```{r eval=FALSE}
+bt <- aps_cnd_bootstrap(
+ cn,
+ small,
+ id="sample_id",
+ B=500,
+ conf=.95,
+ seed=20260902
+)
+head(bt@intervals)
+head(bt@rank_probability)
+head(bt@distance_intervals)
+```
+
+Instead of reporting only “K is the most limiting nutrient,” a study can report
+the fraction of reference-population bootstrap replicates in which K has the
+most-negative CND index.
+
+# DRIS and CND bootstrap side by side
+
+The DRIS layer from 0.6.0 and the CND layer from 0.7.0 now permit the same
+question:
+
+```text
+How stable is the nutrient ranking to resampling of the reference population?
+```
+
+This turns a deterministic ranking into an uncertainty-aware diagnostic.
+
+# CND-r2 versus D2
+
+CND-r2 is
+
+\[
+\sum I_i^2,
+\]
+
+where standardized clr coordinates are squared separately.
+
+Mahalanobis D2 incorporates covariance among independent ilr coordinates.
+Parent et al. showed that the two can behave differently as imbalance/outlier
+criteria [@ParentNataleZiadi2009].
+
+Thresholds should therefore be validated in an agronomic calibration/validation
+dataset rather than imported mechanically.
+
+# Sensor integration
+
+The nutrition module can now be connected to all preceding releases:
+
+```text
+CND / DRIS / tissue concentrations
+              |
+              +-- Falker ICF
+              +-- PAM / OJIP
+              +-- IRGA A, gs, E
+              +-- Psi / RWC
+              +-- FLIR Tc / CWSI
+              +-- RGB traits
+              +-- EC / Na / Cl
+```
+
+This enables a particularly important experimental question:
+
+> Which physiological or imaging variables change before the destructive tissue
+> diagnosis indicates a compositional nutritional imbalance?
+
+# Recommended reporting
+
+A scientific report should state:
+
+1. crop/cultivar;
+2. tissue and leaf position;
+3. phenological stage;
+4. analytical method and units;
+5. reference-population definition;
+6. nutrient parts included;
+7. residual definition;
+8. zero treatment;
+9. CND basis/transform used for multivariate analyses;
+10. DRIS formula and ratio orientation;
+11. uncertainty analysis;
+12. independent validation, when claiming diagnostic accuracy.
+
+# Exercises
+
+1. Change the CND reference quantile from .75 to .80.
+2. Compare DRIS Jones with CND indices.
+3. Rebuild DRIS with variance-oriented ratios.
+4. Compare CND-r2 and D2 in the same samples.
+5. Quantify reference-bootstrap stability of the most-negative nutrient.
+6. Explain why method agreement is not a substitute for fertilizer trials.

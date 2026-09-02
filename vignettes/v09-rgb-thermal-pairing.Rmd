@@ -1,0 +1,136 @@
+---
+title: "RGB phenotyping and paired RGB-thermal scenes"
+output: rmarkdown::html_vignette
+bibliography: references.bib
+vignette: >
+  %\VignetteIndexEntry{RGB phenotyping and paired RGB-thermal scenes}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse=TRUE,comment="#>");library(agriPlantStress)
+```
+
+# RGB is inexpensive but protocol sensitive
+
+RGB imaging can quantify visible morphology, color and symptom patterns at high
+spatial resolution. Recent reviews emphasize its utility in plant phenotyping,
+while also noting strong dependence on illumination, geometry, camera settings,
+background and segmentation.
+
+Version 0.5.0 therefore uses transparent indices and threshold rules as
+**features**, not as automatic nutrient diagnoses.
+
+# Read a paired synthetic scene
+
+```{r eval=FALSE}
+idx <- aps_demo_data("thermal_rgb_index")
+root <- aps_demo_path("thermal_rgb")
+rgb <- aps_read_rgb(file.path(root,idx$rgb_file[1]))
+```
+
+The PNG reader uses optional package `png`; alternatively construct an
+`AgriRGB` from an already loaded array.
+
+# Vegetation/color indices
+
+For normalized RGB channels:
+
+\[
+ExG=2G-R-B
+\]
+
+\[
+GLI=\frac{2G-R-B}{2G+R+B}
+\]
+
+\[
+VARI=\frac{G-R}{G+R-B}
+\]
+
+\[
+NGRDI=\frac{G-R}{G+R}.
+\]
+
+```{r eval=FALSE}
+z <- aps_rgb_indices(rgb)
+```
+
+These formulas are completely inspectable. They should not be interpreted as
+spectral vegetation indices equivalent to NIR-based NDVI.
+
+# Segmentation
+
+```{r eval=FALSE}
+mask <- aps_rgb_segment(rgb,method="ExG",threshold=.05)
+rgb@mask <- mask
+aps_rgb_traits(rgb)
+```
+
+The simple `red_yellow_fraction` is intentionally pedagogical. A reddish or
+yellowish fraction can reflect senescence, nutrient deficiency, salt stress,
+disease, exposure or imaging conditions. Classification comes later, after
+physiological/nutritional evidence is available.
+
+# RGB QC
+
+```{r eval=FALSE}
+aps_rgb_qc(rgb)
+```
+
+Version 0.5.0 checks non-finite values and strong clipping. Future releases can
+add color-target calibration and learned segmentation, but their calibration
+targets and model cards will remain explicit.
+
+# Pairing with thermal imagery
+
+When two rasters are already geometrically aligned and have equal dimensions:
+
+```{r eval=FALSE}
+T <- as.matrix(read.csv(gzfile(file.path(root,idx$thermal_file[1])),
+                        check.names=FALSE))
+M <- as.matrix(read.csv(gzfile(file.path(root,idx$mask_file[1])),
+                        check.names=FALSE)) > 0
+th <- aps_thermal(T,mask=M,
+                  emissivity=idx$emissivity[1],
+                  reflected_temp_C=idx$reflected_temp_C[1],
+                  atmospheric_temp_C=idx$atmospheric_temp_C[1],
+                  relative_humidity_pct=idx$relative_humidity_pct[1],
+                  distance_m=idx$distance_m[1])
+
+pair <- aps_coregister(th,rgb,method="identity")
+```
+
+For external manual registration, a 3 x 3 transform can be stored:
+
+```{r eval=FALSE}
+H <- diag(3)
+pair2 <- aps_coregister(th,rgb,method="manual",transform=H,
+                        note="Transform estimated externally from control points")
+```
+
+The transform is not silently applied or declared accurate. Version 0.5.0
+deliberately avoids pretending that automatic geometric co-registration is a
+solved one-line operation.
+
+# Why combine RGB and thermal?
+
+RGB can describe visible chlorosis, necrosis and canopy/leaf geometry, whereas
+thermal data reflect energy balance and transpiration more directly. Their
+combination can help distinguish:
+
+```text
+visible symptom only
+thermal response only
+visible + thermal response
+```
+
+but final diagnosis still requires the physiological/nutritional layers.
+
+# Exercises
+
+1. Compare ExG and VARI within the synthetic leaf masks.
+2. Change the ExG threshold and quantify vegetation fraction sensitivity.
+3. Explain why RGB yellowing cannot uniquely identify N deficiency.
+4. Pair RGB/thermal data with Falker ICF and PAM on the same plant IDs.
+5. Propose a color calibration protocol for field images collected over weeks.

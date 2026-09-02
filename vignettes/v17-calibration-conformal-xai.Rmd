@@ -1,0 +1,171 @@
+---
+title: "Calibration, conformal uncertainty, explainability and model cards"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Calibration, conformal uncertainty, explainability and model cards}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse=TRUE,comment="#>");library(agriPlantStress)
+```
+
+# Accuracy is not enough
+
+A crop-stress classifier can be discriminative but poorly calibrated, and a
+severity model can have a useful mean RMSE while individual predictions remain
+uncertain.
+
+Version 0.9.0 therefore adds calibration, conformal prediction, explanation and
+model cards.
+
+```{r}
+d <- aps_demo_data("ml_fusion")
+sp <- aps_split(d,method="group",id_cols="field_id",seed=123)
+train <- aps_split_data(sp,"train")
+cal   <- aps_split_data(sp,"calibration")
+test  <- aps_split_data(sp,"test")
+
+num <- names(d)[vapply(d,is.numeric,logical(1))]
+pred <- setdiff(num,c("severity_target","x_m","y_m","date_index"))[1:4]
+```
+
+# Probability calibration
+
+```{r}
+clf <- aps_train(train,"stress_binary",pred,"classification","glm")
+platt <- aps_calibrate_probability(clf,cal,method="platt")
+
+p_raw <- aps_predict(clf,test,"prob")[[clf@levels[2]]]
+p_cal <- aps_apply_calibration(platt,p_raw)
+head(cbind(p_raw,p_cal))
+```
+
+The calibration set must not be the same rows used to fit the model.
+
+# Split conformal regression
+
+```{r}
+reg <- aps_train(train,"severity_target",pred,"regression","lm")
+cf <- aps_conformal(reg,cal,alpha=.10)
+head(aps_conformal_predict(reg,cf,test))
+```
+
+For absolute-residual split conformal prediction the score is
+
+\[
+s_i = |y_i-\hat y_i|.
+\]
+
+A finite-sample empirical quantile is computed from the calibration scores. The
+prediction interval for a new observation is
+
+\[
+[\hat y-q,\hat y+q].
+\]
+
+Coverage is a property to be checked on exchangeable future data. Group/site
+shift can invalidate that assumption.
+
+# Classification sets
+
+For classification, the nonconformity score is
+
+\[
+s_i = 1-\hat p_{y_i}.
+\]
+
+```{r}
+cc <- aps_conformal(clf,cal,alpha=.10)
+head(aps_conformal_predict(clf,cc,test))
+```
+
+A set may contain one class, multiple classes, or occasionally none depending
+on the model/calibration regime.
+
+# Permutation importance
+
+```{r}
+ex <- aps_explain(reg,test,repeats=3)
+ex@importance
+```
+
+Permutation importance asks how much predictive performance degrades after a
+feature is scrambled.
+
+It does **not** establish causal physiology.
+
+For example, a strong `CWSI` importance score does not prove that canopy
+temperature is the biological cause of salinity damage.
+
+# Partial dependence
+
+```{r}
+head(ex@partial_dependence)
+```
+
+Partial-dependence curves are descriptive summaries of model predictions while
+one feature is varied. Correlated sensor features can make such curves
+biologically unrealistic.
+
+# Model cards
+
+```{r}
+ev <- aps_evaluate(reg,test)
+card <- aps_model_card(
+ reg,
+ split=sp,
+ evaluation=ev,
+ intended_use="research on synthetic crop-stress demonstration data",
+ limitations=c(
+   "synthetic training data",
+   "no external field validation",
+   "four-predictor teaching model"
+ )
+)
+card@table
+```
+
+A model card records task, engine, predictors, split strategy, intended use and
+limitations.
+
+```{r eval=FALSE}
+aps_write_model_card(card,"MODEL_CARD.md")
+```
+
+# What 0.9.0 does not claim
+
+It does not claim that:
+
+- high cross-validation accuracy is biological validation;
+- feature importance identifies causal mechanisms;
+- conformal coverage survives arbitrary domain shift;
+- one greenhouse trial is transferable to field agriculture;
+- synthetic HSI fingerprints are real nutrient-deficiency signatures.
+
+# Recommended hierarchy of evidence
+
+```text
+training fit
+   <
+grouped internal CV
+   <
+spatial/time holdout
+   <
+new experimental run
+   <
+new site/year/cultivar
+   <
+prospective agronomic validation
+```
+
+The strength of the scientific claim should follow the strength of the
+validation design.
+
+# Exercises
+
+1. Compare raw and Platt-calibrated probabilities.
+2. Change conformal alpha from .10 to .20.
+3. Compare permutation importance on train and test.
+4. Write a model card for a ranger classifier.
+5. Identify features unavailable at the intended early-warning prediction time.

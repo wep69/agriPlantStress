@@ -1,0 +1,347 @@
+url: https://wep69.github.io/agriPlantStress/
+
+template:
+  params:
+    bootswatch: cosmo
+    ganalytics: ~
+
+development:
+  mode: release
+
+home:
+  strip_header: false
+
+authors:
+  Walter Esfrain Pereira:
+    href: "https://orcid.org/0000-0003-1085-0191"
+    html: '<img src="https://orcid.org/sites/default/files/images/orcid_16x16.png" width="16" height="16" alt="ORCID" />'
+  Magali Haidee Pereira Martinez:
+    href: "https://orcid.org/0009-0009-5419-959X"
+    html: '<img src="https://orcid.org/sites/default/files/images/orcid_16x16.png" width="16" height="16" alt="ORCID" />'
+
+reference:
+- title: "Design, data and provenance"
+  desc: >
+    Experimental-design objects, measurement data containers, validation,
+    analysis plans and design-to-measurement linkage.
+  contents:
+  - aps_design
+  - aps_data
+  - aps_validate
+  - aps_plan
+  - aps_link
+
+- title: "Instruments, protocols, calibration and QC"
+  desc: >
+    Instrument registry, measurement protocols, calibration records,
+    import helpers, quality control and capability diagnostics.
+  contents:
+  - aps_instrument
+  - aps_instrument_profiles
+  - aps_protocol
+  - aps_calibration
+  - aps_measurement
+  - aps_import
+  - aps_qc
+  - aps_capabilities
+  - aps_doctor
+
+- title: "Demo data and example assets"
+  desc: Reproducible simulated demo datasets shipped with the package.
+  contents:
+  - aps_demo_data
+  - aps_demo_path
+
+- title: "Chlorophyll meters"
+  desc: SPAD, CCI and Falker clorofiLOG readings, curves and calibration.
+  contents:
+  - aps_chlorophyll
+  - aps_spad
+  - aps_clorofilog
+  - aps_read_clorofilog
+  - aps_chl_summary
+  - aps_chl_relative
+  - aps_chl_calibrate
+  - aps_chl_predict
+  - aps_chl_curve
+
+- title: "PAM chlorophyll fluorescence"
+  desc: >
+    Fv/Fm, Y(II), NPQ, qP, qL, ETR and rapid light curves, with QC.
+  contents:
+  - aps_pam
+  - aps_fvfm
+  - aps_yii
+  - aps_npq
+  - aps_qp
+  - aps_ql
+  - aps_etr
+  - aps_rlc
+  - aps_pam_qc
+
+- title: "OJIP transients and JIP-test"
+  desc: >
+    O/K/J/I/P steps, normalization, JIP-test parameters, PIABS and
+    differential comparison with `fluorojip`.
+  contents:
+  - aps_ojip
+  - aps_ojip_steps
+  - aps_jip
+  - aps_pi_abs
+  - aps_ojip_normalize
+  - aps_ojip_qc
+  - aps_ojip_wave_ready
+  - aps_compare_fluorojip
+  - aps_jip_summary
+
+- title: "Gas exchange and water relations"
+  desc: >
+    IRGA spot and curve measurements, WUE/iWUE/CiCa, A-Ci and light
+    responses, porometry, pressure chamber and RWC.
+  contents:
+  - aps_irga
+  - aps_gas_exchange
+  - aps_wue
+  - aps_read_licor
+  - aps_irga_qc
+  - aps_aci
+  - aps_light_response
+  - aps_porometer
+  - aps_pressure_chamber
+  - aps_rwc
+  - aps_water_status
+  - aps_water_qc
+
+- title: "Thermal and RGB phenotyping"
+  desc: >
+    Radiometric thermal imaging, CWSI, RGB indices, segmentation and
+    thermal-RGB co-registration.
+  contents:
+  - aps_thermal
+  - aps_read_flir
+  - aps_leaf_temperature
+  - aps_delta_t
+  - aps_cwsi
+  - aps_thermal_summary
+  - aps_thermal_qc
+  - aps_read_rgb
+  - aps_rgb
+  - aps_rgb_indices
+  - aps_rgb_segment
+  - aps_rgb_traits
+  - aps_rgb_qc
+  - aps_coregister
+
+- title: "Nutrition, sufficiency and salinity"
+  desc: >
+    Tissue nutrient concentrations, unit conversion, sufficiency ranges
+    and salinity indices including Na/K.
+  contents:
+  - aps_nutrition
+  - aps_nutrition_convert
+  - aps_nutrition_qc
+  - aps_sufficiency
+  - aps_salinity
+  - aps_na_k
+  - aps_salinity_classify
+  - aps_salinity_qc
+  - aps_salinity_summary
+
+- title: "DRIS"
+  desc: >
+    DRIS norms, functions (Jones, Beaufils, Elwali-Gascho), indices,
+    NBI, ranking, status and bootstrap uncertainty.
+  contents:
+  - aps_dris_norms
+  - aps_dris_functions
+  - aps_dris
+  - aps_dris_nbi
+  - aps_dris_rank
+  - aps_dris_status
+  - aps_dris_bootstrap
+
+- title: "CND and compositional data analysis"
+  desc: >
+    Compositional closure, zero replacement, clr/alr/ilr, CND norms,
+    indices, Mahalanobis distance, PCA and cross-method comparison.
+  contents:
+  - aps_cnd_composition
+  - aps_coda_zero_replace
+  - aps_cnd_clr
+  - aps_cnd_alr
+  - aps_cnd_basis
+  - aps_cnd_ilr
+  - aps_cnd_inverse_ilr
+  - aps_cnd_norms
+  - aps_cnd_indices
+  - aps_cnd_distance
+  - aps_cnd_status
+  - aps_cnd_validate
+  - aps_cnd_pca
+  - aps_cnd_bootstrap
+  - aps_compare_compositions
+  - aps_compare_diagnosis
+
+- title: "Spectroscopy and hyperspectral imaging"
+  desc: >
+    Spectra containers, preprocessing (SNV/MSC), resampling, spectral
+    indices, ENVI import and HSI cubes.
+  contents:
+  - aps_spectrum
+  - aps_spectral_preprocess
+  - aps_spectral_resample
+  - aps_spectral_qc
+  - aps_indices
+  - aps_read_envi
+  - aps_hsi
+  - aps_hsi_spectrum
+  - aps_as_hyperSpec
+
+- title: "Wavelets, fusion and multistress"
+  desc: >
+    Wavelet features for OJIP, images, time series and spectra,
+    multi-sensor fusion, multistress fingerprints and early warning.
+  contents:
+  - aps_wave_ojip
+  - aps_wave_image
+  - aps_wave_time
+  - aps_wave_spectrum
+  - aps_wave_features
+  - aps_wave_compare
+  - aps_compare_waveslim
+  - aps_sensor_fusion
+  - aps_multiblock
+  - aps_multistress
+  - aps_stress_fingerprint
+  - aps_stress_fingerprint_distance
+  - aps_stress_severity
+  - aps_early_warning
+  - aps_detection_time
+
+- title: "Validation and resampling"
+  desc: >
+    Grouped, spatial, temporal and external splits, fold construction
+    and leakage checks.
+  contents:
+  - aps_split
+  - aps_split_data
+  - aps_folds
+  - aps_leakage_check
+
+- title: "Predictive modelling"
+  desc: >
+    Training, tuning, nested tuning, multitask models, prediction and
+    evaluation with optional backends.
+  contents:
+  - aps_train
+  - aps_tune
+  - aps_nested_tune
+  - aps_multitask
+  - aps_predict
+  - aps_evaluate
+
+- title: "Calibration, conformal uncertainty and XAI"
+  desc: >
+    Probability calibration, split-conformal prediction intervals,
+    explainability and model cards.
+  contents:
+  - aps_calibrate_probability
+  - aps_apply_calibration
+  - aps_conformal
+  - aps_conformal_predict
+  - aps_explain
+  - aps_model_card
+  - aps_write_model_card
+
+- title: "S7 classes"
+  desc: >
+    Stable S7 class constructors exposed by agriPlantStress 1.0.0.
+    All 47 classes are part of the frozen 1.0.0 API.
+  contents:
+  - AgriPlantDesign
+  - AgriInstrument
+  - AgriProtocol
+  - AgriCalibration
+  - AgriCalibrationModel
+  - AgriMeasurement
+  - AgriPlantData
+  - AgriPlantPlan
+  - AgriChlorophyll
+  - AgriPAM
+  - AgriLightCurve
+  - AgriOJIP
+  - AgriJIP
+  - AgriGasExchange
+  - AgriACi
+  - AgriLightResponse
+  - AgriPorometry
+  - AgriWaterPotential
+  - AgriWaterStatus
+  - AgriThermal
+  - AgriRGB
+  - AgriThermalRGB
+  - AgriNutrition
+  - AgriSufficiency
+  - AgriSalinity
+  - AgriDRISNorms
+  - AgriDRIS
+  - AgriDRISBootstrap
+  - AgriComposition
+  - AgriCNDNorms
+  - AgriCND
+  - AgriCNDBootstrap
+  - AgriDiagnosisComparison
+  - AgriSpectrum
+  - AgriHSI
+  - AgriWaveletFeatures
+  - AgriSensorFusion
+  - AgriStressFingerprint
+  - AgriEarlyWarning
+  - AgriSplit
+  - AgriModel
+  - AgriTuning
+  - AgriMultiTask
+  - AgriProbabilityCalibration
+  - AgriConformal
+  - AgriExplanation
+  - AgriModelCard
+
+articles:
+- title: "Workflow and foundations"
+  navbar: ~
+  contents:
+  - v00-consolidated-scientific-workflow
+  - v01-design-provenance
+  - v01a-integrated-foundations-legacy
+  - v02-instruments-qc
+
+- title: "Physiology"
+  navbar: ~
+  contents:
+  - v03-chlorophyll-falker
+  - v04-pam-fluorescence
+  - v05-ojip-jip-test
+  - v06-irga-gas-exchange
+  - v07-water-relations
+
+- title: "Imaging"
+  navbar: ~
+  contents:
+  - v08-thermal-flir-cwsi
+  - v09-rgb-thermal-pairing
+  - v14-spectroscopy-hsi
+
+- title: "Nutrition and diagnosis"
+  navbar: ~
+  contents:
+  - v10-nutrition-salinity
+  - v11-dris-diagnosis
+  - v12-cnd-coda
+  - v13-dris-cnd-comparison
+
+- title: "Fusion and modelling"
+  navbar: ~
+  contents:
+  - v15-wavelet-fusion-multistress
+  - v16-ml-validation
+  - v17-calibration-conformal-xai

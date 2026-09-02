@@ -1,0 +1,88 @@
+---
+title: "Plant water relations: porometry, pressure chamber and relative water content"
+output: rmarkdown::html_vignette
+bibliography: references.bib
+vignette: >
+  %\VignetteIndexEntry{Plant water relations: porometry, pressure chamber and relative water content}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse=TRUE,comment="#>");library(agriPlantStress)
+```
+
+# Water status is not one variable
+
+Water potential, stomatal conductance, RWC, transpiration, VPD and temperature
+measure different aspects of plant water relations. Version 0.4.0 therefore
+keeps them separate rather than constructing an arbitrary universal score.
+
+# Porometry
+
+```{r}
+d <- aps_demo_data("porometer")
+pi <- aps_instrument("porometer",model="leaf porometer")
+pp <- aps_protocol(pi,"MIDDAY-01",
+  settings=list(record_VPD=TRUE,record_leaf_temperature=TRUE))
+por <- aps_porometer(d,instrument=pi,protocol=pp,VPD="VPD",Tleaf="Tleaf")
+```
+
+Stomatal conductance is sensitive to leaf identity, light, VPD, temperature and
+kinetics. Replication must be biological, not merely a count of instrument
+readings.
+
+# Pressure chamber and sign convention
+
+Pressure chambers often report positive balancing pressure, whereas plant water
+potential is conventionally negative. Conversion is explicit:
+
+```{r}
+w <- aps_demo_data("pressure_rwc")
+ch <- aps_instrument("pressure_chamber",model="Scholander-type")
+pc <- aps_pressure_chamber(w,"balancing_pressure_MPa",
+                           input="positive_balancing_pressure",
+                           tissue="leaf",
+                           excision_delay_s=w$excision_delay_s,
+                           instrument=ch)
+head(pc@data[c("balancing_pressure_MPa","psi_MPa")])
+```
+
+Best-practice work shows that bagging/equilibration, storage, surface water,
+pressurization, species and operator protocol can matter
+[@RodriguezDominguez2022]. These are metadata, not universal constants.
+
+# Relative water content
+
+\[
+RWC=\frac{FW-DW}{TW-DW}\times100.
+\]
+
+```{r}
+rwc <- aps_rwc(w$fresh_g,w$turgid_g,w$dry_g)
+max(abs(rwc-w$RWC_truth))
+```
+
+# Integrated evidence
+
+```{r}
+ws <- aps_water_status(psi=pc@data$psi_MPa,rwc=rwc,
+                       gs=d$gs,VPD=d$VPD,Tleaf=d$Tleaf)
+aps_water_qc(ws)
+```
+
+The components remain visible.
+
+# Salinity versus drought
+
+Both salinity and soil-water deficit can reduce water potential and conductance.
+Later versions will add EC, Na, Cl, K, tissue analysis, DRIS/CND and FLIR.
+Diagnosis should be based on the joint physiological and nutritional pattern,
+not a single threshold.
+
+# Exercises
+
+1. Convert positive balancing pressure manually.
+2. Produce invalid FW/TW/DW combinations and inspect warnings.
+3. Compare synthetic porometer and IRGA gs.
+4. Design a destructive/nondestructive schedule linking PAM, IRGA, FLIR,
+   pressure chamber, RWC and tissue nutrients.
