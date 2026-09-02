@@ -184,12 +184,11 @@ number of independent plants or plots. The biological unit must
 therefore precede modelling.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">design</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/aps_design.html">aps_design</a></span><span class="op">(</span></span>
-<span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
-<span>   plant_id<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="st">"P%03d"</span>,<span class="fl">1</span><span class="op">:</span><span class="fl">48</span><span class="op">)</span>,</span>
-<span>   block<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">4</span>,each<span class="op">=</span><span class="fl">12</span><span class="op">)</span>,</span>
-<span>   treatment<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"control"</span>,<span class="st">"salinity"</span>,<span class="st">"K_def"</span>,<span class="st">"salinity_x_K_def"</span><span class="op">)</span>,<span class="fl">12</span><span class="op">)</span></span>
-<span> <span class="op">)</span>,</span>
-<span> unit_id<span class="op">=</span><span class="st">"plant_id"</span></span>
+<span>  type <span class="op">=</span> <span class="st">"RCBD"</span>,</span>
+<span>  treatments <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"control"</span>, <span class="st">"salinity"</span>, <span class="st">"K_def"</span>, <span class="st">"salinity_x_K_def"</span><span class="op">)</span>,</span>
+<span>  blocks <span class="op">=</span> <span class="st">"block"</span>,</span>
+<span>  subjects <span class="op">=</span> <span class="st">"plant_id"</span>,</span>
+<span>  experimental_unit <span class="op">=</span> <span class="st">"plant_id"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <p>Record block/plot/field, repeated dates, destructive sampling and
 technical replicates. This is the first defense against
@@ -255,7 +254,8 @@ partition values are not silently inserted.</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">oj</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/aps_ojip.html">aps_ojip</a></span><span class="op">(</span></span>
 <span> <span class="fu"><a href="../reference/aps_demo_data.html">aps_demo_data</a></span><span class="op">(</span><span class="st">"ojip"</span><span class="op">)</span>,</span>
-<span> time<span class="op">=</span><span class="st">"time_us"</span>,fluorescence<span class="op">=</span><span class="st">"fluorescence"</span>,id<span class="op">=</span><span class="st">"sample_id"</span></span>
+<span> time<span class="op">=</span><span class="st">"time_us"</span>,fluorescence<span class="op">=</span><span class="st">"fluorescence_a.u."</span>,id<span class="op">=</span><span class="st">"sample_id"</span>,</span>
+<span> treatment<span class="op">=</span><span class="st">"treatment"</span>,time_unit<span class="op">=</span><span class="st">"us"</span></span>
 <span><span class="op">)</span></span>
 <span><span class="va">steps</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/aps_ojip_steps.html">aps_ojip_steps</a></span><span class="op">(</span><span class="va">oj</span><span class="op">)</span></span>
 <span><span class="va">jip</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/aps_jip.html">aps_jip</a></span><span class="op">(</span><span class="va">oj</span><span class="op">)</span></span></code></pre></div>
