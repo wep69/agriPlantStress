@@ -112,11 +112,36 @@
 
 <div id="validation-status--agriplantstress-100" class="section level1">
 
-<p>Release type: <strong>Consolidated Scientific Release</strong></p>
+<p>Release type: <strong>Consolidated Scientific Release — Windows Validated 2026-09-02</strong></p>
 <p>Static, structural, metadata and release-contract checks passed: <strong>436/436</strong>.</p>
 <p>Corrections/consolidations include CFF 1.2.0, CodeMeta 3.1, a single canonical <code><a href="reference/aps_train.html">aps_predict()</a></code> implementation, stable API inventory/fingerprint, migration, scientific metamorphic tests, Windows validation, benchmark/reverse-dependency protocols and accessible text alternatives.</p>
-<p>The artifact environment contains no R/Rscript. Therefore <code>R CMD build</code>, <code>R CMD check --as-cran</code>, live testthat, vignette rendering, optional-backend differential execution and reverse-dependency execution are not claimed as completed. They are mandatory before public release.</p>
-<p>The supplied <code>.tar.gz</code> is a frozen source-layout snapshot, not a canonical <code>R CMD build</code> tarball.</p>
+<div class="section level2">
+<h2 id="windows-validation-2026-09-02-r-460-windows-11">Windows validation 2026-09-02 (R 4.6.0, Windows 11)<a class="anchor" aria-label="anchor" href="#windows-validation-2026-09-02-r-460-windows-11"></a></h2>
+<ul><li>
+<code>R CMD build</code> → PASS (canonical tarball, vignettes OK after fixes)</li>
+<li>
+<code>R CMD check --as-cran --no-manual</code> → PASS 0 ERROR 0 WARNING 3 NOTEs
+<ul><li>NOTE 1: CRAN incoming New submission (expected)</li>
+<li>NOTE 2: Rd Dropping empty section (aps_capabilities, aps_instrument_profiles)</li>
+<li>NOTE 3: Rd line widths &gt;90 truncated in PDF manual (14 files, non-blocking)</li>
+</ul></li>
+<li>
+<code>testthat</code> → 84 files PASS, 0 FAIL, 0 SKIP (6 expected warnings), 189 exports OK</li>
+<li>
+<code>install</code> (clean lib) → PASS, <code><a href="reference/aps_capabilities.html">aps_capabilities()</a></code>/<code><a href="reference/aps_doctor.html">aps_doctor()</a></code> OK</li>
+<li>Vignettes: 18/18 rebuilt OK (fixed ave() coercion in v01a, title alignment v00/v05/v07/v13, missing citations)</li>
+<li>API freeze: 189 exports, fingerprint <code>997b315dcef15b157dc2c7bcd41d97b97bd6833e4045673005f30f0d0b93e5ef</code> verified</li>
+<li>Canonical tarball: <code>02_build/agriPlantStress_1.0.0.tar.gz</code> (4.78 MB) SHA256 <code>A28B7E491071AF4AE2D928593AE371D93342FAA9A1B6600B42D0E63459F52BEA</code>
+</li>
+<li>Location (origem): <code>D:\Walter\R\Pacotes_criados\agriPlantStress\01_source\agriPlantStress</code> → <code>02_build/</code> + <code>08_release/</code>
+</li>
+<li>Git: <code>wep69/agriPlantStress</code> private, main <code>13b7574</code>, CI R-CMD-check 6 jobs + pkgdown</li>
+<li>Site: <code>06_site/docs</code> built locally (pkgdown), deploy via <code>gh-pages</code> branch → <a href="https://wep69.github.io/agriPlantStress/" class="uri">https://wep69.github.io/agriPlantStress/</a>
+</li>
+</ul><blockquote>
+<p><strong>Status:</strong> PASS_WITH_DOCUMENTED_NOTE — ready for win-builder/mac-builder submission and GitHub Pages publication.</p>
+</blockquote>
+</div>
 </div>
 
   </div>
