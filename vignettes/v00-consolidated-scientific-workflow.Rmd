@@ -8,7 +8,7 @@ vignette: >
   %\VignetteEncoding{UTF-8}
 ---
 ```{r setup, include=FALSE}
-knitr::opts_chunk$set(collapse=TRUE,comment="#>",eval=FALSE)
+knitr::opts_chunk$set(collapse=TRUE,comment="#>",eval=FALSE,purl=FALSE)
 library(agriPlantStress)
 ```
 
@@ -57,12 +57,11 @@ modelling.
 
 ```{r}
 design <- aps_design(
- data.frame(
-   plant_id=sprintf("P%03d",1:48),
-   block=rep(1:4,each=12),
-   treatment=rep(c("control","salinity","K_def","salinity_x_K_def"),12)
- ),
- unit_id="plant_id"
+  type = "RCBD",
+  treatments = c("control", "salinity", "K_def", "salinity_x_K_def"),
+  blocks = "block",
+  subjects = "plant_id",
+  experimental_unit = "plant_id"
 )
 ```
 
@@ -134,7 +133,8 @@ The full transient remains the primary observation.
 ```{r}
 oj <- aps_ojip(
  aps_demo_data("ojip"),
- time="time_us",fluorescence="fluorescence",id="sample_id"
+ time="time_us",fluorescence="fluorescence_a.u.",id="sample_id",
+ treatment="treatment",time_unit="us"
 )
 steps <- aps_ojip_steps(oj)
 jip <- aps_jip(oj)
