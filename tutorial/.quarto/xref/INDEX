@@ -1,0 +1,53 @@
+{
+  "01-fundamentos.qmd": {
+    "01-fundamentos.html": "d5940715"
+  },
+  "index.qmd": {
+    "index.html": "cb25b5ea"
+  },
+  "02-clorofila.qmd": {
+    "02-clorofila.html": "9576c6d0"
+  },
+  "03-pam.qmd": {
+    "03-pam.html": "c8d7b996"
+  },
+  "04-ojip.qmd": {
+    "04-ojip.html": "93d4dafa"
+  },
+  "05-irga-agua.qmd": {
+    "05-irga-agua.html": "5d9161ae"
+  },
+  "06-termico-rgb.qmd": {
+    "06-termico-rgb.html": "969ab1b7"
+  },
+  "07-nutricao-sal.qmd": {
+    "07-nutricao-sal.html": "ea6190e2"
+  },
+  "08-dris.qmd": {
+    "08-dris.html": "b3d7cf93"
+  },
+  "09-cnd.qmd": {
+    "09-cnd.html": "0440a5c7"
+  },
+  "10-espectros.qmd": {
+    "10-espectros.html": "7ccf892a"
+  },
+  "11-wavelet-fusao.qmd": {
+    "11-wavelet-fusao.html": "0b736ca1"
+  },
+  "12-validacao-ml.qmd": {
+    "12-validacao-ml.html": "75fad97a"
+  },
+  "13-calibracao-xai.qmd": {
+    "13-calibracao-xai.html": "188ff009"
+  },
+  "14-classes-s3.qmd": {
+    "14-classes-s3.html": "566b2138"
+  },
+  "99-cobertura-auditoria.qmd": {
+    "99-cobertura-auditoria.html": "7ab11d4b"
+  },
+  "ANEXO-A-tecnica.qmd": {
+    "ANEXO-A-tecnica.html": "c3f7c6b9"
+  }
+}

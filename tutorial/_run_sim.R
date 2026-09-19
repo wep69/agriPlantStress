@@ -1,8 +1,0 @@
-source("_common.R", encoding = "UTF-8")
-source("_data/simular_discrepantes.R", encoding = "UTF-8")
-cen <- sim_discrepantes()
-cat("blocos:", length(cen), "\n")
-cat("nomes:", paste(names(cen), collapse=", "), "\n\n")
-str(cen, max.level = 2, list.len = 6)
-saveRDS(cen, "_data/cenarios.rds")
-cat("\nGRAVADO\n")

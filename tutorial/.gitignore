@@ -1,2 +1,7 @@
-/.quarto/
-**/*.quarto_ipynb
+_book/
+tutorial-completo.html
+_artefatos/_probe*
+_artefatos/_repro*
+_artefatos/_run*
+_run_sim.R
+_artefatos/cache-*.rds
