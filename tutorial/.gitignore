@@ -1,3 +1,5 @@
+/.quarto/
+**/*.quarto_ipynb
 _book/
 tutorial-completo.html
 _artefatos/_probe*
