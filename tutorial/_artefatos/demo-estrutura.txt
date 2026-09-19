@@ -1,0 +1,184 @@
+### integrated  nrow=720  ncol=29
+  cols: plant_id | block | treatment | day | SPAD | FvFm | PhiPSII | NPQ | A_umol_m2_s | gs_mol_m2_s | E_mmol_m2_s | Ci_umol_mol | leaf_temp_C | air_temp_C | psi_leaf_MPa | N_pct | P_pct | K_pct | Ca_pct | Mg_pct | S_pct | Na_pct | Cl_pct | substrate_EC_dS_m | severity_true | biomass_g | Na_K_ratio | WUE_inst | CWSI_demo
+  tipos: plant_id=character | block=integer | treatment=character | day=integer | SPAD=numeric | FvFm=numeric | PhiPSII=numeric | NPQ=numeric | A_umol_m2_s=numeric | gs_mol_m2_s=numeric | E_mmol_m2_s=numeric | Ci_umol_mol=numeric | leaf_temp_C=numeric | air_temp_C=numeric | psi_leaf_MPa=numeric | N_pct=numeric | P_pct=numeric | K_pct=numeric | Ca_pct=numeric | Mg_pct=numeric | S_pct=numeric | Na_pct=numeric | Cl_pct=numeric | substrate_EC_dS_m=numeric | severity_true=numeric | biomass_g=numeric | Na_K_ratio=numeric | WUE_inst=numeric | CWSI_demo=numeric
+
+### ojip  nrow=9000  ncol=5
+  cols: sample_id | treatment | replicate | time_us | fluorescence_a.u.
+  tipos: sample_id=character | treatment=character | replicate=integer | time_us=integer | fluorescence_a.u.=numeric
+
+### ojip_summary  nrow=60  ncol=9
+  cols: sample_id | treatment | Fo | F300 | Fj | Fi | Fm | tFm_us | Area
+  tipos: sample_id=character | treatment=character | Fo=numeric | F300=numeric | Fj=numeric | Fi=numeric | Fm=numeric | tFm_us=numeric | Area=numeric
+
+### ojip_golden  nrow=60  ncol=29
+  cols: sample_id | treatment | Fo | F300 | Fj | Fi | Fm | tFm_us | Area | Fv | Fv_Fm | Vj | Vi | Mo | psi_Eo | phi_Eo | delta_Ro | phi_Ro | ABS_RC | TRo_RC | ETo_RC | DIo_RC | REo_RC | RC_ABS | PI_abs | PI_total | Sm | N | Vk_Vj
+  tipos: sample_id=character | treatment=character | Fo=numeric | F300=numeric | Fj=numeric | Fi=numeric | Fm=numeric | tFm_us=numeric | Area=numeric | Fv=numeric | Fv_Fm=numeric | Vj=numeric | Vi=numeric | Mo=numeric | psi_Eo=numeric | phi_Eo=numeric | delta_Ro=numeric | phi_Ro=numeric | ABS_RC=numeric | TRo_RC=numeric | ETo_RC=numeric | DIo_RC=numeric | REo_RC=numeric | RC_ABS=numeric | PI_abs=numeric | PI_total=numeric | Sm=numeric | N=numeric | Vk_Vj=numeric
+
+### irga_spot  nrow=720  ncol=18
+  cols: plant_id | block | treatment | day | A | gs | E | Ci | Ca | Tleaf | VPD | PPFD | RH | Patm | provenance | WUE_truth | iWUE_truth | CiCa_truth
+  tipos: plant_id=character | block=integer | treatment=character | day=integer | A=numeric | gs=numeric | E=numeric | Ci=numeric | Ca=numeric | Tleaf=numeric | VPD=numeric | PPFD=numeric | RH=numeric | Patm=numeric | provenance=character | WUE_truth=numeric | iWUE_truth=numeric | CiCa_truth=numeric
+
+### aci  nrow=288  ncol=13
+  cols: curve_id | treatment | replicate | Ci | A | gs | E | Ca | Tleaf | PPFD | VPD | Patm | provenance
+  tipos: curve_id=character | treatment=character | replicate=integer | Ci=numeric | A=numeric | gs=numeric | E=numeric | Ca=integer | Tleaf=numeric | PPFD=numeric | VPD=numeric | Patm=numeric | provenance=character
+
+### light_curve  nrow=264  ncol=17
+  cols: curve_id | treatment | replicate | PPFD | A | gs | E | Ci | Ca | Tleaf | VPD | Patm | Amax_truth | alpha_truth | theta_truth | Rd_truth | provenance
+  tipos: curve_id=character | treatment=character | replicate=integer | PPFD=numeric | A=numeric | gs=numeric | E=numeric | Ci=numeric | Ca=integer | Tleaf=integer | VPD=numeric | Patm=numeric | Amax_truth=numeric | alpha_truth=numeric | theta_truth=numeric | Rd_truth=numeric | provenance=character
+
+### porometer  nrow=720  ncol=8
+  cols: plant_id | block | treatment | day | VPD | Tleaf | gs | provenance
+  tipos: plant_id=character | block=integer | treatment=character | day=integer | VPD=numeric | Tleaf=numeric | gs=numeric | provenance=character
+
+### pressure_rwc  nrow=720  ncol=13
+  cols: plant_id | block | treatment | day | psi_leaf_MPa | balancing_pressure_MPa | fresh_g | turgid_g | dry_g | RWC_truth | bagged | excision_delay_s | provenance
+  tipos: plant_id=character | block=integer | treatment=character | day=integer | psi_leaf_MPa=numeric | balancing_pressure_MPa=numeric | fresh_g=numeric | turgid_g=numeric | dry_g=numeric | RWC_truth=numeric | bagged=character | excision_delay_s=integer | provenance=character
+
+### licor6400_like  nrow=120  ncol=18
+  cols: plant_id | block | treatment | day | Photo | Cond | Trmmol | Ci | Ca | TleafCnd | VPD | PARi | RH | Patm | provenance | WUE_truth | iWUE_truth | CiCa_truth
+  tipos: plant_id=character | block=integer | treatment=character | day=integer | Photo=numeric | Cond=numeric | Trmmol=numeric | Ci=numeric | Ca=numeric | TleafCnd=numeric | VPD=numeric | PARi=numeric | RH=numeric | Patm=numeric | provenance=character | WUE_truth=numeric | iWUE_truth=numeric | CiCa_truth=numeric
+
+### spectra  nrow=10890  ncol=5
+  cols: sample_id | treatment | replicate | wavelength_nm | reflectance
+  tipos: sample_id=character | treatment=character | replicate=integer | wavelength_nm=integer | reflectance=numeric
+
+### clorofilog_cfl2060  nrow=720  ncol=11
+  cols: plant_id | block | treatment | day | ICF_total | ICF_a | ICF_b | latitude | longitude | device_model | provenance
+  tipos: plant_id=character | block=integer | treatment=character | day=integer | ICF_total=numeric | ICF_a=numeric | ICF_b=numeric | latitude=numeric | longitude=numeric | device_model=character | provenance=character
+
+### clorofilog_cfl1030  nrow=120  ncol=11
+  cols: plant_id | block | treatment | day | ICF_total | ICF_a | ICF_b | latitude | longitude | device_model | provenance
+  tipos: plant_id=character | block=integer | treatment=character | day=integer | ICF_total=numeric | ICF_a=numeric | ICF_b=numeric | latitude=numeric | longitude=numeric | device_model=character | provenance=character
+
+### pam  nrow=720  ncol=19
+  cols: plant_id | block | treatment | day | Fo | Fm | Fs | Fmp | Fop | PAR | absorptance | psii_fraction | FvFm_truth | PhiPSII_truth | NPQ_truth | qP_truth | qL_truth | ETR_truth | provenance
+  tipos: plant_id=character | block=integer | treatment=character | day=integer | Fo=numeric | Fm=numeric | Fs=numeric | Fmp=numeric | Fop=numeric | PAR=integer | absorptance=numeric | psii_fraction=numeric | FvFm_truth=numeric | PhiPSII_truth=numeric | NPQ_truth=numeric | qP_truth=numeric | qL_truth=numeric | ETR_truth=numeric | provenance=character
+
+### thermal_metadata  nrow=4  ncol=7
+  cols: file | emissivity | reflected_temp_C | atmospheric_temp_C | relative_humidity_pct | distance_m | provenance
+  tipos: file=character | emissivity=numeric | reflected_temp_C=integer | atmospheric_temp_C=integer | relative_humidity_pct=integer | distance_m=numeric | provenance=character
+
+### thermal_rgb_index  nrow=4  ncol=14
+  cols: scene_id | thermal_file | rgb_file | mask_file | emissivity | reflected_temp_C | atmospheric_temp_C | relative_humidity_pct | distance_m | Tleaf_truth_C | Twet_demo_C | Tdry_demo_C | CWSI_demo_truth | provenance
+  tipos: scene_id=character | thermal_file=character | rgb_file=character | mask_file=character | emissivity=numeric | reflected_temp_C=integer | atmospheric_temp_C=numeric | relative_humidity_pct=integer | distance_m=numeric | Tleaf_truth_C=numeric | Twet_demo_C=numeric | Tdry_demo_C=numeric | CWSI_demo_truth=numeric | provenance=character
+
+### rgb_golden  nrow=4  ncol=5
+  cols: scene_id | ExG_mean_truth | VARI_mean_truth | green_fraction_truth | red_yellow_fraction_truth
+  tipos: scene_id=character | ExG_mean_truth=numeric | VARI_mean_truth=numeric | green_fraction_truth=numeric | red_yellow_fraction_truth=numeric
+
+### nutrition_survey  nrow=480  ncol=18
+  cols: sample_id | site | yield_t_ha | N_pct | P_pct | K_pct | Ca_pct | Mg_pct | S_pct | Na_pct | Cl_pct | Zn_mg_kg | B_mg_kg | Fe_mg_kg | Mn_mg_kg | EC_dS_m | Na_K_truth | provenance
+  tipos: sample_id=character | site=character | yield_t_ha=numeric | N_pct=numeric | P_pct=numeric | K_pct=numeric | Ca_pct=numeric | Mg_pct=numeric | S_pct=numeric | Na_pct=numeric | Cl_pct=numeric | Zn_mg_kg=numeric | B_mg_kg=numeric | Fe_mg_kg=numeric | Mn_mg_kg=numeric | EC_dS_m=numeric | Na_K_truth=numeric | provenance=character
+
+### dris_survey  nrow=480  ncol=9
+  cols: sample_id | site | yield_t_ha | N_pct | P_pct | K_pct | Ca_pct | Mg_pct | S_pct
+  tipos: sample_id=character | site=character | yield_t_ha=numeric | N_pct=numeric | P_pct=numeric | K_pct=numeric | Ca_pct=numeric | Mg_pct=numeric | S_pct=numeric
+
+### sufficiency_ranges  nrow=6  ncol=5
+  cols: nutrient | lower | upper | unit | source
+  tipos: nutrient=character | lower=numeric | upper=numeric | unit=character | source=character
+
+### dris_norms_golden  nrow=15  ncol=8
+  cols: numerator | denominator | mean | sd | cv_pct | n | selection_method | selection_metric
+  tipos: numerator=character | denominator=character | mean=numeric | sd=numeric | cv_pct=numeric | n=integer | selection_method=character | selection_metric=logical
+
+### dris_indices_golden  nrow=72  ncol=3
+  cols: sample_id | nutrient | index_jones_truth
+  tipos: sample_id=character | nutrient=character | index_jones_truth=numeric
+
+### dris_functions_golden  nrow=180  ncol=7
+  cols: sample_id | numerator | denominator | ratio | norm_mean | norm_sd | function_jones_truth
+  tipos: sample_id=character | numerator=character | denominator=character | ratio=numeric | norm_mean=numeric | norm_sd=numeric | function_jones_truth=numeric
+
+### salinity_longitudinal  nrow=720  ncol=14
+  cols: plant_id | block | treatment | day | substrate_EC_dS_m | Na_pct | K_pct | Cl_pct | Ca_pct | Mg_pct | biomass_g | severity_true | Na_K_truth | provenance
+  tipos: plant_id=character | block=integer | treatment=character | day=integer | substrate_EC_dS_m=numeric | Na_pct=numeric | K_pct=numeric | Cl_pct=numeric | Ca_pct=numeric | Mg_pct=numeric | biomass_g=numeric | severity_true=numeric | Na_K_truth=numeric | provenance=character
+
+### cnd_macro  nrow=480  ncol=11
+  cols: sample_id | site | yield_t_ha | N | P | K | Ca | Mg | S | R | provenance
+  tipos: sample_id=character | site=character | yield_t_ha=numeric | N=numeric | P=numeric | K=numeric | Ca=numeric | Mg=numeric | S=numeric | R=numeric | provenance=character
+
+### cnd_macro_micro  nrow=480  ncol=15
+  cols: sample_id | site | yield_t_ha | N | P | K | Ca | Mg | S | Zn | B | Fe | Mn | R | provenance
+  tipos: sample_id=character | site=character | yield_t_ha=numeric | N=numeric | P=numeric | K=numeric | Ca=numeric | Mg=numeric | S=numeric | Zn=numeric | B=numeric | Fe=numeric | Mn=numeric | R=numeric | provenance=character
+
+### cnd_norms_golden  nrow=7  ncol=4
+  cols: part | clr_mean | clr_sd | n
+  tipos: part=character | clr_mean=numeric | clr_sd=numeric | n=integer
+
+### cnd_basis_golden  nrow=7  ncol=7
+  cols: part | ilr1 | ilr2 | ilr3 | ilr4 | ilr5 | ilr6
+  tipos: part=character | ilr1=numeric | ilr2=numeric | ilr3=numeric | ilr4=numeric | ilr5=numeric | ilr6=numeric
+
+### cnd_ilr_center_golden  nrow=6  ncol=2
+  cols: coordinate | center
+  tipos: coordinate=character | center=numeric
+
+### cnd_ilr_cov_golden  nrow=6  ncol=7
+  cols:  | ilr1 | ilr2 | ilr3 | ilr4 | ilr5 | ilr6
+  tipos: =character | ilr1=numeric | ilr2=numeric | ilr3=numeric | ilr4=numeric | ilr5=numeric | ilr6=numeric
+
+### cnd_indices_golden  nrow=84  ncol=5
+  cols: sample_id | part | is_residual | clr_truth | index_truth
+  tipos: sample_id=character | part=character | is_residual=character | clr_truth=numeric | index_truth=numeric
+
+### cnd_summary_golden  nrow=12  ncol=6
+  cols: sample_id | CND_r2_all_truth | CND_r2_nutrients_truth | CND_r_all_truth | mahalanobis_D2_truth | clr_sum_truth
+  tipos: sample_id=character | CND_r2_all_truth=numeric | CND_r2_nutrients_truth=numeric | CND_r_all_truth=numeric | mahalanobis_D2_truth=numeric | clr_sum_truth=numeric
+
+### cnd_zeros  nrow=24  ncol=10
+  cols: sample_id | N_pct | P_pct | K_pct | Ca_pct | Mg_pct | S_pct | Zn_mg_kg | B_mg_kg | provenance
+  tipos: sample_id=character | N_pct=numeric | P_pct=numeric | K_pct=numeric | Ca_pct=numeric | Mg_pct=numeric | S_pct=numeric | Zn_mg_kg=numeric | B_mg_kg=numeric | provenance=character
+
+### spectral_indices_golden  nrow=90  ncol=9
+  cols: sample_id | treatment | replicate | NDVI | NDRE | PRI | WBI | PSRI | CRI1
+  tipos: sample_id=character | treatment=character | replicate=integer | NDVI=numeric | NDRE=numeric | PRI=numeric | WBI=numeric | PSRI=numeric | CRI1=numeric
+
+### snv_golden  nrow=90  ncol=3
+  cols: sample_id | snv_row_mean_truth | snv_row_sd_truth
+  tipos: sample_id=character | snv_row_mean_truth=numeric | snv_row_sd_truth=numeric
+
+### wavelet_golden  nrow=8  ncol=8
+  cols: sample_id | E_D1_truth | E_D2_truth | E_D3_truth | E_D4_truth | E_A_truth | E_total_truth | signal_energy_truth
+  tipos: sample_id=character | E_D1_truth=numeric | E_D2_truth=numeric | E_D3_truth=numeric | E_D4_truth=numeric | E_A_truth=numeric | E_total_truth=numeric | signal_energy_truth=numeric
+
+### hsi_index  nrow=4  ncol=13
+  cols: scene_id | hdr_file | data_file | mask_file | lines | samples | bands | mean_reflectance_truth | NDVI_truth | NDRE_truth | PRI_truth | WBI_truth | provenance
+  tipos: scene_id=character | hdr_file=character | data_file=character | mask_file=character | lines=integer | samples=integer | bands=integer | mean_reflectance_truth=numeric | NDVI_truth=numeric | NDRE_truth=numeric | PRI_truth=numeric | WBI_truth=numeric | provenance=character
+
+### fusion_physiology  nrow=120  ncol=8
+  cols: sample_id | SPAD | FvFm | PhiPSII | A | gs | psi_leaf | Tleaf
+  tipos: sample_id=character | SPAD=numeric | FvFm=numeric | PhiPSII=numeric | A=numeric | gs=numeric | psi_leaf=numeric | Tleaf=numeric
+
+### fusion_chemistry  nrow=120  ncol=10
+  cols: sample_id | N_pct | P_pct | K_pct | Ca_pct | Mg_pct | S_pct | Na_pct | Cl_pct | substrate_EC_dS_m
+  tipos: sample_id=character | N_pct=numeric | P_pct=numeric | K_pct=numeric | Ca_pct=numeric | Mg_pct=numeric | S_pct=numeric | Na_pct=numeric | Cl_pct=numeric | substrate_EC_dS_m=numeric
+
+### fusion_spectral  nrow=120  ncol=5
+  cols: sample_id | NDVI | NDRE | PRI | WBI
+  tipos: sample_id=character | NDVI=numeric | NDRE=numeric | PRI=numeric | WBI=numeric
+
+### fusion_context  nrow=120  ncol=7
+  cols: sample_id | plant_id | block | treatment | day | severity_true | biomass_g
+  tipos: sample_id=character | plant_id=character | block=integer | treatment=character | day=integer | severity_true=numeric | biomass_g=numeric
+
+### early_warning  nrow=720  ncol=8
+  cols: plant_id | treatment | day | SPAD | FvFm | A_umol_m2_s | gs_mol_m2_s | leaf_temp_C
+  tipos: plant_id=character | treatment=character | day=integer | SPAD=numeric | FvFm=numeric | A_umol_m2_s=numeric | gs_mol_m2_s=numeric | leaf_temp_C=numeric
+
+### ml_fusion  nrow=120  ncol=37
+  cols: sample_id | SPAD | FvFm | PhiPSII | A | gs | psi_leaf | Tleaf | N_pct | P_pct | K_pct | Ca_pct | Mg_pct | S_pct | Na_pct | Cl_pct | substrate_EC_dS_m | NDVI | NDRE | PRI | WBI | plant_id | block | treatment | day | severity_true | biomass_g | stress_class | stress_binary | severity_target | site | field_id | x_m | y_m | date_index | external_site | provenance_ml
+  tipos: sample_id=character | SPAD=numeric | FvFm=numeric | PhiPSII=numeric | A=numeric | gs=numeric | psi_leaf=numeric | Tleaf=numeric | N_pct=numeric | P_pct=numeric | K_pct=numeric | Ca_pct=numeric | Mg_pct=numeric | S_pct=numeric | Na_pct=numeric | Cl_pct=numeric | substrate_EC_dS_m=numeric | NDVI=numeric | NDRE=numeric | PRI=numeric | WBI=numeric | plant_id=character | block=integer | treatment=character | day=integer | severity_true=numeric | biomass_g=numeric | stress_class=character | stress_binary=character | severity_target=numeric | site=character | field_id=character | x_m=numeric | y_m=numeric | date_index=integer | external_site=character | provenance_ml=character
+
+### lm_golden  nrow=5  ncol=2
+  cols: term | coefficient
+  tipos: term=character | coefficient=numeric
+
+### group_split_golden  nrow=120  ncol=3
+  cols: sample_id | field_id | set
+  tipos: sample_id=character | field_id=character | set=character
+
+### conformal_golden  nrow=1  ncol=4
+  cols: alpha | n | q_level | q_truth
+  tipos: alpha=numeric | n=integer | q_level=numeric | q_truth=numeric
+

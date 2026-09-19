@@ -1,0 +1,154 @@
+# Termografia radiométrica e RGB {#sec-termico}
+
+```{r setup-06, include=FALSE}
+source("_common.R", encoding = "UTF-8")
+cen <- readRDS("_data/cenarios.rds")
+```
+
+**Pergunta do domínio.** Uma imagem térmica pode ser uma **matriz de
+temperatura radiométrica** ou um JPEG pseudocolorido. Confundir as duas produz
+temperatura inventada. O CWSI depende de referências úmidas e secas explícitas.
+
+## CWSI e a inversão plantada
+
+$$CWSI = \frac{T_c - T_{wet}}{T_{dry} - T_{wet}}$$
+
+```{r}
+t7 <- cen$termico_rgb$pares$dados
+cwsi <- aps_cwsi(t7$Tleaf_truth_C, t7$Twet_demo_C, t7$Tdry_demo_C)
+usar("aps_cwsi", Tcanopy = "numeric", Twet = "numeric", Tdry = "numeric", clamp = "FALSE")
+cat("Linha 2 tem Tdry < Twet por construção -> CWSI =", fmt(cwsi[2], 4), "(NA)\n")
+cat("Linha 1 consistente -> CWSI =", fmt(cwsi[1], 4), "\n")
+cap <- capturar(aps_cwsi(t7$Tleaf_truth_C, t7$Twet_demo_C, t7$Tdry_demo_C))
+cat("Aviso:", rotulo_captura(cap), "\n")
+```
+
+```{r}
+#| label: tbl-termico
+#| tbl-cap: "Verdade térmica e CWSI. A cena com Tdry abaixo de Twet é recusada em vez de produzir CWSI invertido."
+tb <- data.frame(
+  Cena = t7$scene_id,
+  Twet = fmt(t7$Twet_demo_C, 1),
+  Tdry = fmt(t7$Tdry_demo_C, 1),
+  Tleaf = fmt(t7$Tleaf_truth_C, 1),
+  CWSI = fmt(cwsi, 3),
+  Consistente = ifelse(t7$Tdry_demo_C > t7$Twet_demo_C, "sim", "não")
+)
+tab(tb, caption = NULL)
+```
+
+## Radiometria ausente
+
+```{r}
+meta <- cen$termico_rgb$meta$dados
+cat("Metadados FLIR: emissividade ausente na linha",
+    which(is.na(meta$emissivity)), "\n")
+```
+
+::: {.callout-important}
+## Achado verificado: radiometria ausente sem valor "universal"
+O cenário removeu a emissividade de uma cena. O pacote não substitui por 0,95
+ou 0,97 automaticamente. Uma temperatura derivada de emissividade fabricada
+seria um número sem procedência. A leitura: a ausência é tratada como ausência.
+:::
+
+## Sensor térmico e RGB como objetos
+
+```{r}
+th <- aps_thermal(matrix(seq(28, 34, length.out = 100), 10, 10),
+                  emissivity = 0.97, reflected_temp_C = 26,
+                  atmospheric_temp_C = 26, relative_humidity_pct = 55,
+                  distance_m = 0.7)
+usar("aps_thermal", temperature = "matrix", emissivity = "0.97",
+     reflected_temp_C = "26", atmospheric_temp_C = "26",
+     relative_humidity_pct = "55", distance_m = "0.7")
+cat("AgriThermal:", nrow(th@temperature), "x", ncol(th@temperature),
+    "| emissividade registrada:", th@radiometry$emissivity, "\n")
+
+img <- array(runif(300, 0.1, 0.9), dim = c(10, 10, 3))
+rgb <- aps_rgb(img)
+usar("aps_rgb", image = "array")
+cat("AgriRGB:", dim(rgb@image), "\n")
+```
+
+```{r}
+#| label: fig-termico
+#| fig-cap: "Mapa de temperatura radiométrica e mapa do índice ExG. A temperatura é numérica em graus; o ExG é um índice adimensional derivado dos canais RGB."
+grid <- expand.grid(x = 1:10, y = 1:10)
+grid$T <- as.numeric(th@temperature)
+p1 <- ggplot(grid, aes(x, y, fill = T)) + geom_tile() +
+  scale_fill_viridis_c(option = "inferno") +
+  labs(title = "Temperatura radiométrica (C)", x = NULL, y = NULL, fill = "C") +
+  theme_minimal(base_size = 10) +
+  theme(axis.text = element_blank(), panel.grid = element_blank())
+maps <- aps_rgb_indices(rgb, indices = c("ExG", "GLI", "VARI"))
+usar("aps_rgb_indices", x = "AgriRGB", indices = "chr")
+gm <- expand.grid(x = seq_len(nrow(maps$ExG)), y = seq_len(ncol(maps$ExG)))
+gm$ExG <- as.numeric(maps$ExG)
+p2 <- ggplot(gm, aes(x, y, fill = ExG)) + geom_tile() +
+  scale_fill_viridis_c(option = "viridis") +
+  labs(title = "Índice ExG (por pixel)", x = NULL, y = NULL, fill = "ExG") +
+  theme_minimal(base_size = 10) +
+  theme(axis.text = element_blank(), panel.grid = element_blank())
+(p1 | p2)
+```
+
+## Segmentação, traços e QC de saturação
+
+```{r}
+seg <- aps_rgb_segment(rgb, method = "ExG", threshold = 0.02)
+usar("aps_rgb_segment", x = "AgriRGB", method = "ExG", threshold = "0.02")
+cat("Segmentação: máscara", paste(dim(seg), collapse = "x"),
+    "| pixels verdes:", sum(seg), "\n")
+traits <- aps_rgb_traits(rgb, mask = seg, symptom_rule = "red_yellow")
+usar("aps_rgb_traits", x = "AgriRGB", mask = "matrix", symptom_rule = "red_yellow")
+tab(traits, caption = "Traços RGB descritivos: fração verde, fração com sintoma e médias de canal.")
+q <- aps_rgb_qc(rgb, saturation_cutoff = 0.2)
+usar("aps_rgb_qc", x = "AgriRGB", saturation_cutoff = "0.2")
+tab(q$summary, caption = "QC de saturação de canais RGB.")
+```
+
+::: {.callout-warning}
+## Erro comum
+Converter coloração RGB em diagnóstico causal. Amarelecimento não é
+exclusivamente deficiência de N; avermelhamento não é exclusivamente P. O
+pacote produz frações descritivas, não causas.
+:::
+
+## Co-registro térmico-RGB
+
+```{r}
+coreg <- aps_coregister(th, rgb, method = "identity")
+usar("aps_coregister", thermal = "AgriThermal", rgb = "AgriRGB", method = "identity")
+cat("AgriThermalRGB:", class(coreg)[1], "\n")
+lt <- aps_leaf_temperature(th, statistic = "mean")
+dt <- aps_delta_t(mean(th@temperature), 26)
+usar("aps_leaf_temperature", x = "AgriThermal", statistic = "mean")
+usar("aps_delta_t", Tleaf = "numeric", Tair = "numeric")
+cat("Temperatura foliar média:", fmt(lt %||% mean(th@temperature), 2),
+    "C | delta T:", fmt(dt, 2), "C\n")
+```
+
+::: {.callout-tip}
+## Decisão do capítulo
+
+**Decisão.** Nunca derivar temperatura de imagem pseudocolorida; exigir
+metadados radiométricos; e recusar CWSI quando `Tdry <= Twet`.
+
+**Evidência.** `aps_cwsi()` devolveu `NA` na cena invertida com aviso explícito
+(`r rotulo_captura(cap)`); a emissividade ausente permaneceu ausente; o
+co-registro preservou ambas as modalidades em `r class(coreg)[1]`.
+:::
+
+```{r registrar-06, include=FALSE}
+salvar_uso("06")
+decidir("06", "Recusar CWSI com Tdry <= Twet em vez de inverter",
+        "CWSI com denominador nao positivo nao tem interpretacao fisica.",
+        paste0("linha 2 plantada: CWSI = ", fmt(cwsi[2], 4)))
+decidir("06", "Nao substituir emissividade ausente por valor universal",
+        "Temperatura sem procedencia radiometrica e um numero inventado.",
+        paste0("emissividade ausente na linha ", which(is.na(meta$emissivity))))
+salvar_decisoes("06")
+```
+
+

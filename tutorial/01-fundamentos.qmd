@@ -1,0 +1,279 @@
+# Fundamentos: identidade, instrumento e controle de qualidade {#sec-fundamentos}
+
+```{r setup-01, include=FALSE}
+source("_common.R", encoding = "UTF-8")
+source("_data/simular_discrepantes.R", encoding = "UTF-8")
+cen <- readRDS("_data/cenarios.rds")
+```
+
+**Pergunta do domínio.** Antes de qualquer modelo, o software precisa saber
+*qual unidade biológica recebeu o tratamento* e *o que exatamente uma linha
+representa*. Se isso não estiver explícito, três leituras de SPAD na mesma folha
+podem ser tratadas como três plantas independentes, e a estatística herda
+pseudorreplicação.
+
+## O desenho experimental vem primeiro
+
+```{r}
+design <- aps_design(
+  type = "RCBD",
+  treatments = c("control", "N_def", "K_def", "salinity",
+                 "water_deficit", "salinity_x_K_def"),
+  blocks = "block",
+  subjects = "plant_id",
+  time = "day",
+  experimental_unit = "plant_id",
+  hierarchy = list(block = "plant_id")
+)
+design
+usar("aps_design", type = "RCBD", blocks = "block", subjects = "plant_id",
+     time = "day", experimental_unit = "plant_id")
+```
+
+O campo `experimental_unit` tem significado estatístico. Ele não é "a menor
+linha do conjunto de dados". A unidade independente é `plant_id`; a chave da
+observação é `plant_id + day`.
+
+## Quando a chave de observação não é única
+
+O cenário `fundamentos` planta uma chave repetida na linha
+`r cen$fundamentos$verdade$row[cen$fundamentos$verdade$issue == "chave_nao_unica"]`.
+O pacote recusa em vez de atribuir independência silenciosa:
+
+```{r}
+f <- cen$fundamentos$dados
+k <- cen$fundamentos$verdade
+dup_key <- k$row[k$issue == "chave_nao_unica"]
+r <- capturar(aps_data(f, key = c("plant_id", "day")))
+cat("Chave plant_id+day com duplicata na linha", dup_key, "->", rotulo_captura(r), "\n")
+usar("aps_data", data = "data.frame", key = "plant_id+day")
+```
+
+Isso é útil em medidas repetidas: a independência pertence ao desenho; a
+unicidade pertence ao registro.
+
+```{r}
+#| label: fig-fundamentos-duplicata
+#| fig-cap: "A chave de observação é única para 59 das 60 linhas. A linha duplicada por construção é exatamente a que o pacote recusa."
+knitr::kable(NULL)
+dkeys <- paste(f$plant_id, f$day)
+dup_flag <- duplicated(dkeys) | duplicated(dkeys, fromLast = TRUE)
+df_plot <- data.frame(row = seq_len(nrow(f)), duplicada = dup_flag)
+ggplot(df_plot, aes(row, 1, fill = duplicada)) +
+  geom_tile() +
+  scale_fill_manual(values = c(`FALSE` = "grey85", `TRUE` = "#c0392b"),
+                    labels = c("única", "chave repetida")) +
+  labs(x = "linha do conjunto de dados", y = NULL, fill = NULL,
+       title = "Chave de observação plant_id + day") +
+  theme_minimal(base_size = 11) +
+  theme(axis.text.y = element_blank(), panel.grid = element_blank())
+```
+
+## Instrumento, protocolo e calibração como objetos
+
+Um instrumento registra um contrato de perfil, sem fingir que todo aparelho da
+família exporta o mesmo arquivo.
+
+```{r}
+spad_meter <- aps_instrument(
+  type = "chlorophyll_meter", manufacturer = "Konica Minolta",
+  model = "SPAD-502Plus", serial = "DEMO-NAO-E-SERIAL"
+)
+spad_protocol <- aps_protocol(
+  spad_meter, protocol_id = "SPAD-3-LEITURAS",
+  settings = list(readings_per_leaf = 3, avoid_midrib = TRUE),
+  operator = "operador_A"
+)
+cal <- aps_calibration(spad_meter, date = "2026-09-01",
+                       method = "verificação com folha de referência",
+                       reference = "protocolo interno", pass = TRUE)
+usar("aps_instrument", type = "chlorophyll_meter", model = "SPAD-502Plus", serial = "DEMO")
+usar("aps_protocol", instrument = "AgriInstrument", protocol_id = "SPAD-3-LEITURAS",
+     settings = "list", operator = "operador_A")
+usar("aps_calibration", instrument = "AgriInstrument", date = "2026-09-01",
+     method = "verificacao", pass = "TRUE")
+cal
+```
+
+O registro de perfis disponíveis é inspecionável e versionado:
+
+```{r}
+#| label: tbl-perfis
+perfis <- aps_instrument_profiles()
+tab(perfis[perfis$lifecycle == "stable", c("instrument_type", "profile", "scope")],
+    caption = "Perfis de instrumento com ciclo de vida estável na versão 1.0.0.")
+usar("aps_instrument_profiles")
+```
+
+## A medição liga dado, instrumento e sujeito
+
+```{r}
+m <- aps_measurement(
+  f[c("plant_id", "day", "SPAD")],
+  instrument = spad_meter, protocol = spad_protocol,
+  unit = list(SPAD = "index"), subject_id = "plant_id", derived = FALSE
+)
+usar("aps_measurement", data = "data.frame", instrument = "AgriInstrument",
+     protocol = "AgriProtocol", unit = "list", subject_id = "plant_id", derived = "FALSE")
+cat("AgriMeasurement com", nrow(m@data), "linhas e", length(m@unit), "unidade(s).\n")
+```
+
+## Controle de qualidade: flags, nunca exclusão silenciosa
+
+O `aps_qc()` genérico verifica ausência, valores não finitos, duplicatas e
+regras dependentes do perfil. Ele **não apaga** observações. Vamos aplicá-lo ao
+cenário discrepante e comparar o que foi plantado com o que foi detectado.
+
+```{r}
+verdade <- cen$fundamentos$verdade
+cat("Discrepâncias plantadas:", nrow(verdade), "\n")
+cat(paste0("  - ", verdade$issue, " em ", verdade$variable), sep = "\n")
+usar("aps_qc", x = "AgriMeasurement", action = "flag")
+```
+
+::: {.callout-important}
+## Achado verificado: `aps_qc()` falha em `data.frame` e `AgriPlantData`
+
+A documentação de `aps_qc()` declara `@param x AgriMeasurement, AgriPlantData,
+or data.frame`. A sondagem mostrou que apenas o caminho `AgriMeasurement`
+funciona. Nos outros dois, a função aborta.
+
+```{r}
+#| label: find-01
+d_simples <- data.frame(plant_id = c("P1", "P2", "P3"), SPAD = c(41, 38, NA))
+cat("aps_qc(data.frame)      ->", rotulo_captura(capturar(aps_qc(d_simples))), "\n")
+x_simples <- aps_data(d_simples)
+cat("aps_qc(AgriPlantData)   ->", rotulo_captura(capturar(aps_qc(x_simples))), "\n")
+cat("aps_qc(AgriMeasurement) ->", class(aps_qc(m))[1], "\n")
+```
+
+A causa é uma comparação sem guarda. Com `profile` nulo, `profile %in% c(...)`
+produz um vetor lógico de comprimento zero, e `if()` recusa:
+
+```{r}
+cat("length(NULL %in% c('a','b')) =", length(NULL %in% c("a", "b")), "\n")
+```
+
+O conserto é uma linha: trocar `if (profile %in% c(...))` por
+`if (!is.null(profile) && profile %in% c(...))`. Detalhes e teste de regressão
+estão no `RELATORIO-AO-AUTOR.md` e no [-@sec-tecnica].
+:::
+
+## O que o QC genérico detecta e o que escapa
+
+```{r}
+#| label: tbl-qc-verdade
+#| tbl-cap: "Confronto entre a verdade plantada e a detecção pelo controle de qualidade."
+q <- aps_qc(m)
+detectado <- c(
+  duplicata_exata = any(q$flags$duplicate_row),
+  valor_ausente   = any(q$flags$missing_any),
+  nao_finito      = any(q$flags$nonfinite_numeric),
+  chave_nao_unica = FALSE,
+  zero_divisor    = FALSE,
+  valor_negativo  = FALSE,
+  psi_positivo    = FALSE
+)
+tb <- data.frame(
+  Discrepancia = verdade$issue,
+  Detectada_pelo_QC = vapply(verdade$issue, function(z)
+    isTRUE(detectado[[z]]) || any(grepl(z, names(detectado)[detectado])),
+    logical(1)),
+  Regra = c("duplicate_row", "missing_any", "missing_any", "missing_any (NaN)",
+            "nonfinite_numeric", "sem regra generica", "sem regra generica",
+            "sem regra generica", "sem regra generica", "detectada por aps_data")
+)
+tab(tb)
+```
+
+A leitura honesta: o QC genérico cobre **ausência, não-finitos e duplicatas
+exatas**. Ele **não** cobre divisor zero, valor negativo de assimilação, sinal
+de potencial hídrico nem chave de observação repetida: esta última é
+responsabilidade de `aps_data()`, não do QC. Confundir os dois é o erro comum.
+
+## Ligação entre tabelas e cardinalidade
+
+```{r}
+lab <- f[f$day == max(f$day), c("plant_id", "SPAD")]
+sensor_dia <- f[c("plant_id", "day", "SPAD")]
+
+ok <- capturar(aps_link(sensor_dia, lab, by = "plant_id", relationship = "many-to-one"))
+cat("many-to-one (correto para repetidas -> laboratorio):", rotulo_captura(ok), "\n")
+
+ruim <- capturar(aps_link(sensor_dia, lab, by = "plant_id", relationship = "one-to-one"))
+cat("one-to-one (incorreto e recusado):", rotulo_captura(ruim), "\n")
+usar("aps_link", x = "data.frame", y = "data.frame", by = "plant_id",
+     relationship = "many-to-one")
+```
+
+## Plano de análise
+
+```{r}
+plano <- aps_plan(
+  question = "Medições não destrutivas detectam salinidade e deficiência nutricional antes dos sintomas visíveis?",
+  outcomes = c("SPAD", "FvFm", "A_umol_m2_s", "psi_leaf_MPa"),
+  predictors = c("treatment", "day"),
+  design = design,
+  instruments = list(spad_meter),
+  notes = "cenário didático com discrepâncias plantadas"
+)
+cat("AgriPlantPlan:", plano@question, "\n")
+usar("aps_plan", question = "chr", outcomes = "chr", predictors = "chr",
+     design = "AgriPlantDesign", instruments = "list", notes = "chr")
+```
+
+## Validação e diagnóstico do ambiente
+
+```{r}
+v <- aps_validate(f, strict = FALSE)
+cat("aps_validate(data.frame): valido =", v$valid,
+    "| avisos =", length(v$warnings), "\n")
+cap <- aps_capabilities()
+cat("aps_capabilities():", nrow(cap), "perfis,", sum(cap$implemented_now),
+    "implementados.\n")
+doc <- aps_doctor()
+cat("aps_doctor(): núcleo OK =", doc$all_core_ok, "\n")
+usar("aps_validate", x = "data.frame", strict = "FALSE")
+usar("aps_capabilities"); usar("aps_doctor")
+```
+
+```{r}
+#| label: fig-doctor
+#| fig-cap: "Diagnóstico do ambiente local. Componentes opcionais ausentes não bloqueiam o núcleo."
+dd <- doc$checks
+dd$componente <- reorder(dd$component, dd$ok)
+ggplot(dd, aes(ok, componente, fill = ok)) +
+  geom_col(width = 0.7) +
+  scale_fill_manual(values = c(`FALSE` = "#c0392b", `TRUE` = "#27ae60")) +
+  labs(x = NULL, y = NULL, fill = "OK",
+       title = "aps_doctor(): verificação do ambiente") +
+  theme_minimal(base_size = 11)
+```
+
+::: {.callout-tip}
+## Decisão do capítulo
+
+**Decisão.** Tratar identidade experimental (desenho, unidade, chave) como
+camada separada do controle de qualidade, e nunca confiar ao QC a
+responsabilidade de unicidade da chave.
+
+**Evidência.** Das `r nrow(verdade)` discrepâncias plantadas, `aps_qc()`
+detectou `r sum(tb$Detectada_pelo_QC)`; as restantes foram recusadas por
+`aps_data()` (chave repetida) ou simplesmente não pertencem ao escopo do QC
+genérico (divisor zero, sinal de potencial). O caminho `data.frame` e
+`AgriPlantData` de `aps_qc()` aborta, o que obriga o usuário a passar por
+`AgriMeasurement` para obter as regras de perfil.
+:::
+
+```{r registrar-01, include=FALSE}
+salvar_uso("01")
+decidir("01", "Separar identidade experimental de QC e nao confiar unicidade ao QC",
+        "Chave repetida e recusada por aps_data, nao por aps_qc.",
+        paste0(nrow(verdade), " discrepancias plantadas; ", sum(tb$Detectada_pelo_QC),
+               " detectadas pelo QC generico"))
+decidir("01", "Registrar o defeito do caminho data.frame/AgriPlantData de aps_qc()",
+        "Contradiz a documentacao oficial do parametro x.",
+        "aps_qc(data.frame) e aps_qc(AgriPlantData) abortam com erro de comprimento zero")
+salvar_decisoes("01")
+```
+

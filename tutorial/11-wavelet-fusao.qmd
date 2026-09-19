@@ -1,0 +1,219 @@
+# Wavelets, fusão de sensores e multistress {#sec-wavelet}
+
+```{r setup-11, include=FALSE}
+source("_common.R", encoding = "UTF-8")
+cen <- readRDS("_data/cenarios.rds")
+```
+
+**Pergunta do domínio.** A fusão acontece **depois** da sumarização para a
+unidade biológica. Pixels e comprimentos de onda não são réplicas. A pergunta é:
+o pacote preserva a chave biológica e detecta chaves duplicadas entre blocos?
+
+## Wavelet de Haar: energia conservada
+
+```{r}
+s12 <- cen$wavelet
+w_pot <- aps_wave_spectrum(
+  aps_spectrum(data.frame(sample_id = "S1", wl = seq_len(64), R = s12$potencia2),
+               id = "sample_id", wavelength = "wl", value = "R"))
+usar("aps_wave_spectrum", x = "AgriSpectrum", levels = "4L", pad = "zero")
+print(aps_wave_features(w_pot)[, c("E_D1", "E_D2", "E_A", "E_total", "original_length", "padded_length")])
+usar("aps_wave_features", x = "AgriWaveletFeatures")
+cat("Energia total conservada:", fmt(aps_wave_features(w_pot)$E_total, 6),
+    "| energia do sinal:", fmt(sum(s12$potencia2^2), 6), "\n")
+```
+
+::: {.callout-important}
+## Achado verificado: `aps_wave_ojip()` e `aps_wave_time()` nunca constroem o objeto
+
+As duas funções documentadas que produzem `AgriWaveletFeatures` a partir de
+séries temporais **falham para qualquer entrada**, com
+*"@features must be a data.frame"*. A causa é uma única linha: o código monta
+cada linha com `c(data.frame(...), as.data.frame(as.list(r)))`, e `c()` sobre
+dois `data.frame` devolve uma **lista**, não um quadro. O `rbind` sobre a lista
+de listas devolve uma **matriz**, e o validador S7 exige `data.frame`.
+
+```{r}
+cat("class(c(df, df)) =", class(c(data.frame(a = 1), data.frame(b = 2)))[1], "\n")
+s12 <- cen$wavelet
+r_bug <- capturar(aps_wave_time(data.frame(t = seq_along(s12$potencia2), v = s12$potencia2),
+                                value = "v", time = "t"))
+cat("aps_wave_time  ->", rotulo_captura(r_bug), "\n")
+usar("aps_wave_time", data = "data.frame", value = "v", time = "t")
+r_bug2 <- capturar(aps_wave_ojip(aps_ojip(cen$ojip$traco$dados, time = "time_us",
+  fluorescence = "fluorescence_a.u.", id = "sample_id", treatment = "treatment", time_unit = "us"),
+  signal = "fluorescence_a.u.", group = "sample_id", time = "time_us"))
+cat("aps_wave_ojip  ->", rotulo_captura(r_bug2), "\n")
+usar("aps_wave_ojip", x = "AgriOJIP", signal = "fluorescence_a.u.",
+     group = "sample_id", time = "time_us", levels = "4L", pad = "zero")
+```
+
+O conserto é trocar `c(...)` por `cbind(...)` (ou envolver em `data.frame()`),
+como já fazem `aps_wave_spectrum()` e `aps_wave_image()`, que funcionam. Por
+isso este capítulo demonstra as wavelets pelas rotas **funcionais**. Detalhes e
+teste de regressão estão no [-@sec-tecnica] e no `RELATORIO-AO-AUTOR.md`.
+:::
+
+## Caminhos funcionais: espectro e imagem
+
+```{r}
+#| label: tbl-wavelet-casos
+#| tbl-cap: "Wavelet de Haar por rota funcional. Energia conservada, preenchimento auditável e recusa de NaN."
+um_spec <- function(v, id) aps_spectrum(
+  data.frame(sample_id = id, wl = seq_along(v), R = v),
+  id = "sample_id", wavelength = "wl", value = "R")
+casos <- list(potencia2 = s12$potencia2, nao_potencia = s12$nao_potencia,
+              com_nan = s12$com_nan, constante = s12$constante)
+res <- do.call(rbind, lapply(names(casos), function(nm) {
+  v <- casos[[nm]]
+  cap <- capturar(aps_wave_spectrum(um_spec(v, nm), levels = 4L, pad = "reflect"))
+  if (cap$erro) return(data.frame(Caso = nm, n = length(v),
+                                  Resposta = paste("recusa:", sub("\n.*", "", cap$valor$msg))))
+  ft <- aps_wave_features(cap$valor)
+  data.frame(Caso = nm, n = length(v),
+             Resposta = paste0("aceita; n original = ", ft$original_length[1],
+                               ", preenchido = ", ft$padded_length[1],
+                               ", entropia = ", fmt(ft$wavelet_entropy[1], 4)))
+}))
+tab(res, caption = NULL)
+usar("aps_wave_spectrum", x = "AgriSpectrum", levels = "4L", pad = "reflect")
+usar("aps_wave_features", x = "AgriWaveletFeatures")
+```
+
+```{r}
+#| label: fig-wavelet
+#| fig-cap: "Sinal de ruído branco e suas energias por escala. As curvas wavelet de espectro e de imagem conservam a energia; a barra vermelha destaca a energia de aproximação."
+xs <- seq_along(s12$potencia2)
+ws <- aps_wave_spectrum(um_spec(s12$potencia2, "ruido"), levels = 4L, pad = "reflect")
+ws2 <- aps_wave_spectrum(um_spec(s12$constante, "constante"), levels = 4L, pad = "reflect")
+ef <- aps_wave_features(ws); ef2 <- aps_wave_features(ws2)
+ed <- unlist(ef[, grep("^E_D", names(ef)), drop = TRUE])
+g1 <- ggplot(data.frame(t = xs, v = s12$potencia2), aes(t, v)) +
+  geom_line(colour = "#5b8db8") + labs(title = "Sinal (ruído branco)", x = "t", y = "v") +
+  theme_minimal(base_size = 10)
+g2 <- ggplot(data.frame(escala = names(ed), E = as.numeric(ed)), aes(escala, E)) +
+  geom_col(fill = "#c0392b") +
+  labs(title = paste0("Energia por escala (entropia = ", fmt(ef$wavelet_entropy[1], 3), ")"),
+       x = "escala", y = "energia") +
+  theme_minimal(base_size = 10)
+(g1 | g2)
+```
+
+## Fusão multibloco
+
+```{r}
+fus_p <- cen$fusao$phys
+fus_c <- cen$fusao$chem      # contém uma amostra duplicada plantada
+fus_s <- cen$fusao$spec
+fus_x <- cen$fusao$ctx
+
+## 1. a chave duplicada é recusada
+r_dup <- capturar(aps_sensor_fusion(list(phys = fus_p, chem = fus_c, spec = fus_s),
+                                    by = "sample_id", require_complete = TRUE))
+cat("Fusão com chave duplicada ->", rotulo_captura(r_dup), "\n")
+usar("aps_sensor_fusion", blocks = "list", by = "sample_id",
+     method = "early", scaling = "zscore", require_complete = "TRUE")
+
+## 2. removida a duplicata, a fusão acontece
+fus_c_limpo <- fus_c[!duplicated(fus_c$sample_id), ]
+fus <- aps_sensor_fusion(list(phys = fus_p, chem = fus_c_limpo, spec = fus_s),
+                         by = "sample_id", require_complete = TRUE)
+cat("Após remover a duplicata:", nrow(fus@data), "linhas x", ncol(fus@data), "colunas\n")
+mb <- aps_multiblock(list(phys = fus_p, chem = fus_c_limpo), by = "sample_id")
+usar("aps_multiblock", blocks = "list", by = "sample_id", scaling = "zscore")
+cat("AgriMultiblock:", nrow(mb@data), "linhas\n")
+```
+
+## Multistress e impressão digital
+
+```{r}
+ms_df <- fus_x
+ms_df$sal_stress <- ms_df$treatment == "salinity"
+ms_df$k_stress <- ms_df$treatment == "K_def"
+ms <- aps_multistress(ms_df, stress_cols = c("sal_stress", "k_stress"))
+usar("aps_multistress", data = "data.frame", stress_cols = "chr", control = "control")
+cat("Multistress: classe", class(ms)[1], "| coluna resultante:",
+    paste(setdiff(names(ms), names(fus_x)), collapse = ", "), "\n")
+tab(utils::head(table(ms$treatment, ms$multistress), 6),
+    caption = "Combinações de estresse simultâneo detectadas (ex.: salinidade e deficiência de K).")
+fp <- aps_stress_fingerprint(fus_x, stress = "treatment",
+                             features = c("severity_true", "biomass_g"))
+usar("aps_stress_fingerprint", data = "data.frame", stress = "treatment",
+     features = "chr", control = "control", scale = "control_sd")
+fpd <- aps_stress_fingerprint_distance(fp)
+usar("aps_stress_fingerprint_distance", x = "AgriStressFingerprint")
+cat("Distância de impressão digital ao controle, por tratamento:\n")
+print(fpd)
+sev <- aps_stress_severity(fus_x, features = c("severity_true", "biomass_g"),
+                           reference = fus_x$treatment == "control", directions = c(1, -1))
+usar("aps_stress_severity", data = "data.frame", features = "chr",
+     reference = "logical", directions = "numeric")
+cat("Severidade: classe", class(sev)[1], "\n")
+```
+
+```{r}
+#| label: fig-fingerprint
+#| fig-cap: "Impressão digital de estresse: deslocamento padronizado de cada variável em relação ao controle. Cinza marca o controle (deslocamento zero)."
+fd <- fp@fingerprint
+ggplot(fd, aes(effect, reorder(paste(feature, stress, sep = " / "), effect),
+               fill = feature)) +
+  geom_col() +
+  geom_vline(xintercept = 0, linetype = 2, colour = "grey40") +
+  labs(x = "efeito padronizado (desvios do controle)", y = NULL, fill = "variável",
+       title = "Impressão digital de estresse") +
+  theme_minimal(base_size = 10)
+```
+
+## Alerta precoce e tempo de detecção
+
+```{r}
+ew_df <- aps_demo_data("early_warning")
+ew <- aps_early_warning(ew_df, feature = "SPAD", time = "day",
+                        group = "plant_id", control = "control",
+                        threshold = 2, direction = "decrease", consecutive = 2)
+usar("aps_early_warning", data = "data.frame", feature = "SPAD", time = "day",
+     group = "plant_id", control = "control", threshold = "2",
+     direction = "decrease", consecutive = "2L")
+cat("AgriEarlyWarning:", class(ew)[1], "\n")
+det <- aps_detection_time(ew)
+usar("aps_detection_time", x = "AgriEarlyWarning")
+cat("Tempo de detecção (dias) por tratamento:\n")
+print(if (is.data.frame(det)) utils::head(det, 6) else det)
+```
+
+```{r}
+#| label: fig-early
+#| fig-cap: "Trajetórias de SPAD e o limiar de alerta. O alerta exige duas leituras consecutivas abaixo do limiar, o que reduz falsos positivos."
+base <- ew_df[ew_df$treatment == "control", ]
+lim <- mean(base$SPAD) - 2 * sd(base$SPAD)
+ggplot(ew_df, aes(day, SPAD, colour = treatment)) +
+  geom_hline(yintercept = lim, linetype = 2, colour = "#c0392b") +
+  stat_summary(fun = mean, geom = "line", linewidth = 0.8) +
+  labs(x = "dia", y = "SPAD", colour = "tratamento",
+       title = "Trajetórias de SPAD e limiar de alerta precoce") +
+  theme_minimal(base_size = 11)
+```
+
+::: {.callout-tip}
+## Decisão do capítulo
+
+**Decisão.** Fundir somente após a sumarização na unidade biológica, exigir
+chaves únicas e usar critério de alerta com `consecutive > 1`.
+
+**Evidência.** `aps_sensor_fusion()` produziu `r nrow(fus@data)` linhas a partir
+de três blocos; a energia Haar foi conservada
+(`r fmt(aps_wave_features(w_pot)$E_total, 4)`); o alerta precoce respeitou
+`consecutive = 2` e devolveu tempos de detecção por unidade.
+:::
+
+```{r registrar-11, include=FALSE}
+salvar_uso("11")
+decidir("11", "Fundir apenas apos sumarizacao na unidade biologica",
+        "Pixels e comprimentos de onda nao sao replicas.",
+        paste0(nrow(fus@data), " linhas fundidas a partir de 3 blocos"))
+decidir("11", "Recusar NaN no sinal wavelet e registrar o preenchimento",
+        "NaN contamina todas as energias; preenchimento precisa ser auditavel.",
+        paste0("energia conservada = ", fmt(aps_wave_features(w_pot)$E_total, 4)))
+salvar_decisoes("11")
+```
+

@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.0">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>9&nbsp; CND e análise de dados composicionais – agriPlantStress 1.0.0</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<link href="./10-espectros.html" rel="next">
+<link href="./08-dris.html" rel="prev">
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-1f6b49074e5d0829091baadfd4d4b39d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-631496449bf32ff9b0bb69a6bfd9195d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "Nenhum resultado",
+    "search-matching-documents-text": "documentos correspondentes",
+    "search-copy-link-title": "Copiar link para a busca",
+    "search-hide-matches-text": "Esconder correspondências adicionais",
+    "search-more-match-text": "mais correspondência neste documento",
+    "search-more-matches-text": "mais correspondências neste documento",
+    "search-clear-button-title": "Limpar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Procurar"
+  }
+}</script>
+<script src="site_libs/kePrint-0.0.1/kePrint.js"></script>
+
+<link href="site_libs/lightable-0.0.1/lightable.css" rel="stylesheet">
+
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./09-cnd.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">CND e análise de dados composicionais</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">agriPlantStress 1.0.0</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/wep69/agriPlantStress" title="Código fonte" class="quarto-navigation-tool px-1" aria-label="Código fonte"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Apresentação</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-fundamentos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Fundamentos: identidade, instrumento e controle de qualidade</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-clorofila.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Clorofila: SPAD e clorofiLOG</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03-pam.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Fluorescência PAM e curvas de luz</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-ojip.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Transientes OJIP e o JIP-test</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-irga-agua.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Trocas gasosas e relações hídricas</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06-termico-rgb.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Termografia radiométrica e RGB</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./07-nutricao-sal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Nutrição, suficiência e salinidade</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./08-dris.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">DRIS multimetodo</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./09-cnd.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">CND e análise de dados composicionais</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-espectros.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Espectroscopia e imagens hiperespectrais</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./11-wavelet-fusao.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Wavelets, fusão de sensores e multistress</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./12-validacao-ml.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Validação com vazamento controlado e modelagem</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./13-calibracao-xai.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Calibração, conformal e explicabilidade</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14-classes-s3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Classes S7 e métodos S3</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Apêndices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./99-cobertura-auditoria.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Cobertura da API e decisões consolidadas</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ANEXO-A-tecnica.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Nota técnica de achados</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Índice</h2>
+   
+  <ul>
+  <li><a href="#fechamento-e-o-resíduo-r" id="toc-fechamento-e-o-resíduo-r" class="nav-link active" data-scroll-target="#fechamento-e-o-resíduo-r"><span class="header-section-number">9.1</span> Fechamento e o resíduo R</a></li>
+  <li><a href="#o-caso-do-zero-estrutural" id="toc-o-caso-do-zero-estrutural" class="nav-link" data-scroll-target="#o-caso-do-zero-estrutural"><span class="header-section-number">9.2</span> O caso do zero estrutural</a></li>
+  <li><a href="#transformações-log-ratio-e-invariantes" id="toc-transformações-log-ratio-e-invariantes" class="nav-link" data-scroll-target="#transformações-log-ratio-e-invariantes"><span class="header-section-number">9.3</span> Transformações log-ratio e invariantes</a></li>
+  <li><a href="#normas-cnd-índices-e-distância-de-mahalanobis" id="toc-normas-cnd-índices-e-distância-de-mahalanobis" class="nav-link" data-scroll-target="#normas-cnd-índices-e-distância-de-mahalanobis"><span class="header-section-number">9.4</span> Normas CND, índices e distância de Mahalanobis</a></li>
+  <li><a href="#validação-diferencial-e-comparação-dris-cnd" id="toc-validação-diferencial-e-comparação-dris-cnd" class="nav-link" data-scroll-target="#validação-diferencial-e-comparação-dris-cnd"><span class="header-section-number">9.5</span> Validação diferencial e comparação DRIS-CND</a></li>
+  <li><a href="#bootstrap-composicional" id="toc-bootstrap-composicional" class="nav-link" data-scroll-target="#bootstrap-composicional"><span class="header-section-number">9.6</span> Bootstrap composicional</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="sec-cnd" class="quarto-section-identifier"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">CND e análise de dados composicionais</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><strong>Pergunta do domínio.</strong> Composições fecham em 100%. Log-razões não existem para zero. A pergunta é: o pacote trata zeros como erro — ou os substitui silenciosamente, alterando a composição sem avisar?</p>
+<section id="fechamento-e-o-resíduo-r" class="level2" data-number="9.1">
+<h2 data-number="9.1" class="anchored" data-anchor-id="fechamento-e-o-resíduo-r"><span class="header-section-number">9.1</span> Fechamento e o resíduo R</h2>
+<p>Para percentual de massa seca, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mn>100</mn><mo>−</mo><msub><mo>∑</mo><mi>j</mi></msub><msub><mi>X</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">R = 100 - \sum_j X_j</annotation></semantics></math>. O resíduo fecha a composição no todo; <strong>não</strong> é um nutriente medido.</p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>U <span class="ot">&lt;-</span> <span class="fu">setNames</span>(<span class="fu">rep</span>(<span class="st">"%"</span>, <span class="dv">6</span>), <span class="fu">c</span>(<span class="st">"N"</span>, <span class="st">"P"</span>, <span class="st">"K"</span>, <span class="st">"Ca"</span>, <span class="st">"Mg"</span>, <span class="st">"S"</span>))</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>kk <span class="ot">&lt;-</span> cen<span class="sc">$</span>cnd<span class="sc">$</span>limpo<span class="sc">$</span>dados</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>comp <span class="ot">&lt;-</span> <span class="fu">aps_cnd_composition</span>(kk, <span class="at">nutrients =</span> <span class="fu">c</span>(<span class="st">"N"</span>, <span class="st">"P"</span>, <span class="st">"K"</span>, <span class="st">"Ca"</span>, <span class="st">"Mg"</span>, <span class="st">"S"</span>), <span class="at">units =</span> U)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">usar</span>(<span class="st">"aps_cnd_composition"</span>, <span class="at">x =</span> <span class="st">"data.frame"</span>, <span class="at">nutrients =</span> <span class="st">"chr"</span>, <span class="at">units =</span> <span class="st">"list"</span>,</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>     <span class="at">residual_name =</span> <span class="st">"R"</span>, <span class="at">zero_method =</span> <span class="st">"error"</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Composição fechada, soma por linha:"</span>,</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">paste</span>(<span class="fu">fmt</span>(<span class="fu">range</span>(<span class="fu">rowSums</span>(comp<span class="sc">@</span>composition)), <span class="dv">3</span>), <span class="at">collapse =</span> <span class="st">" a "</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Composição fechada, soma por linha: 100,000 a 100,000 </code></pre>
+</div>
+</div>
+</section>
+<section id="o-caso-do-zero-estrutural" class="level2" data-number="9.2">
+<h2 data-number="9.2" class="anchored" data-anchor-id="o-caso-do-zero-estrutural"><span class="header-section-number">9.2</span> O caso do zero estrutural</h2>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>cz0 <span class="ot">&lt;-</span> cen<span class="sc">$</span>cnd<span class="sc">$</span>zeros<span class="sc">$</span>dados</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>cz0 <span class="ot">&lt;-</span> cz0[cz0<span class="sc">$</span>Ca <span class="sc">&gt;</span> <span class="dv">0</span>, ]   <span class="co"># isola o zero, remove a parte negativa plantada</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>cap <span class="ot">&lt;-</span> <span class="fu">capturar</span>(<span class="fu">aps_cnd_composition</span>(cz0, <span class="at">nutrients =</span> <span class="fu">c</span>(<span class="st">"N"</span>,<span class="st">"P"</span>,<span class="st">"K"</span>,<span class="st">"Ca"</span>,<span class="st">"Mg"</span>,<span class="st">"S"</span>), <span class="at">units =</span> U))</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Zero estrutural, default -&gt;"</span>, <span class="fu">rotulo_captura</span>(cap), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Zero estrutural, default -&gt; ERRO: Zero compositional parts detected. Choose an explicit zero-replacement method. </code></pre>
+</div>
+<details open="" class="code-fold">
+<summary>código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>z <span class="ot">&lt;-</span> <span class="fu">aps_cnd_composition</span>(cz0, <span class="at">nutrients =</span> <span class="fu">c</span>(<span class="st">"N"</span>,<span class="st">"P"</span>,<span class="st">"K"</span>,<span class="st">"Ca"</span>,<span class="st">"Mg"</span>,<span class="st">"S"</span>), <span class="at">units =</span> U,</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>                         <span class="at">zero_method =</span> <span class="st">"pseudocount"</span>, <span class="at">pseudocount =</span> <span class="fl">0.001</span>)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">usar</span>(<span class="st">"aps_cnd_composition"</span>, <span class="at">x =</span> <span class="st">"data.frame"</span>, <span class="at">nutrients =</span> <span class="st">"chr"</span>, <span class="at">units =</span> <span class="st">"list"</span>,</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>     <span class="at">zero_method =</span> <span class="st">"pseudocount"</span>, <span class="at">pseudocount =</span> <span class="st">"0.001"</span>)</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Com pseudocount explícito, mínimo da composição:"</span>, <span class="fu">fmt</span>(<span class="fu">min</span>(z<span class="sc">@</span>composition), <span class="dv">6</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Com pseudocount explícito, mínimo da composição: 0,001000 </code></pre>
+</div>
+</div>
+<div class="callout callout-style-simple callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Importante</span>Achado verificado: zero é erro explícito, não substituição silenciosa
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>O default <code>zero_method = "error"</code> aborta com <em>“Zero compositional parts detected. Choose an explicit zero-replacement method.”</em>. Só com escolha declarada (<code>pseudocount</code>, <code>multiplicative</code>, <code>zCompositions</code>) a substituição ocorre. Isso força o método a entrar na seção de Métodos do artigo.</p>
+</div>
+</div>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>tb <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">Situacao =</span> <span class="fu">c</span>(<span class="st">"zero, metodo default"</span>, <span class="st">"zero, pseudocount"</span>, <span class="st">"parte negativa"</span>),</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">Resposta =</span> <span class="fu">c</span>(<span class="st">"recusa (error)"</span>, <span class="fu">paste0</span>(<span class="st">"aceita, min = "</span>, <span class="fu">fmt</span>(<span class="fu">min</span>(z<span class="sc">@</span>composition), <span class="dv">6</span>)),</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>               <span class="fu">rotulo_captura</span>(<span class="fu">capturar</span>(<span class="fu">aps_cnd_composition</span>(cz0[cz0<span class="sc">$</span>S <span class="sc">==</span> <span class="dv">0</span>, ][<span class="dv">1</span>, ],</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>                 <span class="at">nutrients =</span> <span class="fu">c</span>(<span class="st">"N"</span>,<span class="st">"P"</span>,<span class="st">"K"</span>,<span class="st">"Ca"</span>,<span class="st">"Mg"</span>,<span class="st">"S"</span>), <span class="at">units =</span> U))))</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="fu">tab</span>(tb, <span class="at">caption =</span> <span class="cn">NULL</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-cnd-zero" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-cnd-zero-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;9.1: Comportamento do pacote frente a componentes zero e negativos.
+</figcaption>
+<div aria-describedby="tbl-cnd-zero-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-condensed cell caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Situacao</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Resposta</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">zero, metodo default</td>
+<td style="text-align: left;">recusa (error)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">zero, pseudocount</td>
+<td style="text-align: left;">aceita, min = 0,001000</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">parte negativa</td>
+<td style="text-align: left;">ERRO: Zero compositional parts detected. Choose an explicit zero-replacement method.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section>
+<section id="transformações-log-ratio-e-invariantes" class="level2" data-number="9.3">
+<h2 data-number="9.3" class="anchored" data-anchor-id="transformações-log-ratio-e-invariantes"><span class="header-section-number">9.3</span> Transformações log-ratio e invariantes</h2>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mi>l</mi><msub><mi>r</mi><mi>i</mi></msub><mo>=</mo><mrow><mi mathvariant="normal">ln</mi><mo>⁡</mo></mrow><mfrac><msub><mi>x</mi><mi>i</mi></msub><mrow><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="bold-italic">𝒙</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><munder><mo>∑</mo><mi>i</mi></munder><mi>c</mi><mi>l</mi><msub><mi>r</mi><mi>i</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">clr_i = \ln\frac{x_i}{g(\mathbf{x})}, \qquad \sum_i clr_i = 0</annotation></semantics></math></p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>clr <span class="ot">&lt;-</span> <span class="fu">aps_cnd_clr</span>(comp)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>B <span class="ot">&lt;-</span> <span class="fu">aps_cnd_basis</span>(comp, <span class="st">"helmert"</span>)</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>ilr <span class="ot">&lt;-</span> <span class="fu">aps_cnd_ilr</span>(comp, B)</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>back <span class="ot">&lt;-</span> <span class="fu">aps_cnd_inverse_ilr</span>(<span class="fu">as.matrix</span>(ilr)[<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, , <span class="at">drop =</span> <span class="cn">FALSE</span>], B, <span class="at">total =</span> <span class="dv">100</span>)</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="fu">usar</span>(<span class="st">"aps_cnd_clr"</span>, <span class="at">x =</span> <span class="st">"AgriComposition"</span>)</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="fu">usar</span>(<span class="st">"aps_cnd_basis"</span>, <span class="at">parts =</span> <span class="st">"chr"</span>, <span class="at">method =</span> <span class="st">"helmert"</span>)</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="fu">usar</span>(<span class="st">"aps_cnd_ilr"</span>, <span class="at">x =</span> <span class="st">"AgriComposition"</span>, <span class="at">basis =</span> <span class="st">"matrix"</span>)</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="fu">usar</span>(<span class="st">"aps_cnd_inverse_ilr"</span>, <span class="at">x =</span> <span class="st">"matrix"</span>, <span class="at">basis =</span> <span class="st">"matrix"</span>, <span class="at">total =</span> <span class="st">"100"</span>)</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="fu">usar</span>(<span class="st">"aps_cnd_alr"</span>, <span class="at">x =</span> <span class="st">"AgriComposition"</span>, <span class="at">denominator =</span> <span class="st">"R"</span>)</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"max|rowSums(clr)| ="</span>, <span class="fu">fmt</span>(<span class="fu">max</span>(<span class="fu">abs</span>(<span class="fu">rowSums</span>(clr))), <span class="dv">12</span>),</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>    <span class="st">"| max|B'B - I| ="</span>, <span class="fu">fmt</span>(<span class="fu">max</span>(<span class="fu">abs</span>(<span class="fu">crossprod</span>(<span class="fu">as.matrix</span>(B)) <span class="sc">-</span> <span class="fu">diag</span>(<span class="fu">ncol</span>(<span class="fu">as.matrix</span>(B))))), <span class="dv">12</span>),</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>max|rowSums(clr)| = 0,000000000000 | max|B'B - I| = 0,000000000000 </code></pre>
+</div>
+<details open="" class="code-fold">
+<summary>código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Round-trip ilr -&gt; inverso: somas ="</span>,</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">paste</span>(<span class="fu">fmt</span>(<span class="fu">range</span>(<span class="fu">rowSums</span>(back)), <span class="dv">6</span>), <span class="at">collapse =</span> <span class="st">" a "</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Round-trip ilr -&gt; inverso: somas = 100,000000 a 100,000000 </code></pre>
+</div>
+</div>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>inv <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">Invariante =</span> <span class="fu">c</span>(<span class="st">"soma das partes apos fechamento"</span>, <span class="st">"rowSums(clr)"</span>, <span class="st">"base ortonormal B'B"</span>,</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"round-trip ilr"</span>),</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">Alvo =</span> <span class="fu">c</span>(<span class="st">"100"</span>, <span class="st">"0"</span>, <span class="st">"I"</span>, <span class="st">"recupera a composicao"</span>),</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">Desvio_medido =</span> <span class="fu">c</span>(<span class="fu">fmt</span>(<span class="fu">max</span>(<span class="fu">abs</span>(<span class="fu">rowSums</span>(comp<span class="sc">@</span>composition) <span class="sc">-</span> <span class="dv">100</span>)), <span class="dv">12</span>),</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>                    <span class="fu">fmt</span>(<span class="fu">max</span>(<span class="fu">abs</span>(<span class="fu">rowSums</span>(clr))), <span class="dv">12</span>),</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>                    <span class="fu">fmt</span>(<span class="fu">max</span>(<span class="fu">abs</span>(<span class="fu">crossprod</span>(<span class="fu">as.matrix</span>(B)) <span class="sc">-</span> <span class="fu">diag</span>(<span class="fu">ncol</span>(<span class="fu">as.matrix</span>(B))))), <span class="dv">12</span>),</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>                    <span class="fu">fmt</span>(<span class="fu">max</span>(<span class="fu">abs</span>(<span class="fu">rowSums</span>(back) <span class="sc">-</span> <span class="dv">100</span>)), <span class="dv">12</span>))</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a><span class="fu">tab</span>(inv, <span class="at">caption =</span> <span class="cn">NULL</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-cnd-invariantes" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-cnd-invariantes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;9.2: Invariantes geométricos verificados por execução. Tolerâncias em ordem de 1e-12 confirmam as identidades.
+</figcaption>
+<div aria-describedby="tbl-cnd-invariantes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-condensed cell caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Invariante</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Alvo</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Desvio_medido</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">soma das partes apos fechamento</td>
+<td style="text-align: left;">100</td>
+<td style="text-align: left;">0,000000000000</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">rowSums(clr)</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">0,000000000000</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">base ortonormal B'B</td>
+<td style="text-align: left;">I</td>
+<td style="text-align: left;">0,000000000000</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">round-trip ilr</td>
+<td style="text-align: left;">recupera a composicao</td>
+<td style="text-align: left;">0,000000000000</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section>
+<section id="normas-cnd-índices-e-distância-de-mahalanobis" class="level2" data-number="9.4">
+<h2 data-number="9.4" class="anchored" data-anchor-id="normas-cnd-índices-e-distância-de-mahalanobis"><span class="header-section-number">9.4</span> Normas CND, índices e distância de Mahalanobis</h2>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>nn <span class="ot">&lt;-</span> <span class="fu">aps_cnd_norms</span>(comp, <span class="at">yield =</span> <span class="st">"yield_t_ha"</span>, <span class="at">reference_quantile =</span> <span class="fl">0.75</span>,</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>                    <span class="at">basis_method =</span> <span class="st">"helmert"</span>)</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>ci <span class="ot">&lt;-</span> <span class="fu">aps_cnd_indices</span>(comp, nn, <span class="at">id =</span> <span class="st">"sample_id"</span>)</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>dist <span class="ot">&lt;-</span> <span class="fu">aps_cnd_distance</span>(ci, <span class="st">"mahalanobis"</span>)</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>status <span class="ot">&lt;-</span> <span class="fu">aps_cnd_status</span>(ci)</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="fu">usar</span>(<span class="st">"aps_cnd_norms"</span>, <span class="at">x =</span> <span class="st">"AgriComposition"</span>, <span class="at">yield =</span> <span class="st">"yield_t_ha"</span>,</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>     <span class="at">reference_quantile =</span> <span class="st">"0.75"</span>, <span class="at">basis_method =</span> <span class="st">"helmert"</span>)</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="fu">usar</span>(<span class="st">"aps_cnd_indices"</span>, <span class="at">x =</span> <span class="st">"AgriComposition"</span>, <span class="at">norms =</span> <span class="st">"AgriCNDNorms"</span>, <span class="at">id =</span> <span class="st">"sample_id"</span>)</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a><span class="fu">usar</span>(<span class="st">"aps_cnd_distance"</span>, <span class="at">x =</span> <span class="st">"AgriCND"</span>, <span class="at">type =</span> <span class="st">"mahalanobis"</span>)</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a><span class="fu">usar</span>(<span class="st">"aps_cnd_status"</span>, <span class="at">x =</span> <span class="st">"AgriCND"</span>)</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Referência:"</span>, nn<span class="sc">@</span>reference_definition<span class="sc">$</span>n_reference, <span class="st">"amostras</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Referência: 120 amostras</code></pre>
+</div>
+<details open="" class="code-fold">
+<summary>código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"D2 de Mahalanobis: mediana ="</span>, <span class="fu">fmt</span>(<span class="fu">median</span>(dist<span class="sc">$</span>distance), <span class="dv">3</span>),</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"| máximo ="</span>, <span class="fu">fmt</span>(<span class="fu">max</span>(dist<span class="sc">$</span>distance), <span class="dv">3</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>D2 de Mahalanobis: mediana = 12,075 | máximo = 247,064 </code></pre>
+</div>
+</div>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>pc <span class="ot">&lt;-</span> <span class="fu">aps_cnd_pca</span>(comp)</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="fu">usar</span>(<span class="st">"aps_cnd_pca"</span>, <span class="at">x =</span> <span class="st">"AgriComposition"</span>)</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>sc <span class="ot">&lt;-</span> pc<span class="sc">$</span>scores</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>sc<span class="sc">$</span>D2 <span class="ot">&lt;-</span> dist<span class="sc">$</span>distance[<span class="fu">match</span>(<span class="fu">rownames</span>(sc), dist<span class="sc">$</span>sample_id)]</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(sc, <span class="fu">aes</span>(PC1, PC2, <span class="at">colour =</span> D2)) <span class="sc">+</span></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">2</span>, <span class="at">alpha =</span> <span class="fl">0.85</span>) <span class="sc">+</span></span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_viridis_c</span>(<span class="at">option =</span> <span class="st">"magma"</span>, <span class="at">name =</span> <span class="fu">expression</span>(D<span class="sc">^</span><span class="dv">2</span>)) <span class="sc">+</span></span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="fu">paste0</span>(<span class="st">"ilr1 ("</span>, <span class="fu">fmt</span>(<span class="dv">100</span> <span class="sc">*</span> <span class="fu">summary</span>(pc<span class="sc">$</span>prcomp)<span class="sc">$</span>importance[<span class="dv">2</span>, <span class="dv">1</span>], <span class="dv">1</span>), <span class="st">"%)"</span>),</span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="fu">paste0</span>(<span class="st">"ilr2 ("</span>, <span class="fu">fmt</span>(<span class="dv">100</span> <span class="sc">*</span> <span class="fu">summary</span>(pc<span class="sc">$</span>prcomp)<span class="sc">$</span>importance[<span class="dv">2</span>, <span class="dv">2</span>], <span class="dv">1</span>), <span class="st">"%)"</span>),</span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>       <span class="at">title =</span> <span class="st">"PCA composicional em coordenadas ilr"</span>) <span class="sc">+</span></span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">11</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-cnd" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-cnd-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="09-cnd_files/figure-html/fig-cnd-1.png" class="img-fluid figure-img" width="768">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cnd-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;9.1: Topologia CND em espaço ilr. Os scores das duas primeiras componentes e as cargas das partes mostram quais nutrientes separam as amostras.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="validação-diferencial-e-comparação-dris-cnd" class="level2" data-number="9.5">
+<h2 data-number="9.5" class="anchored" data-anchor-id="validação-diferencial-e-comparação-dris-cnd"><span class="header-section-number">9.5</span> Validação diferencial e comparação DRIS-CND</h2>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>cul <span class="ot">&lt;-</span> <span class="fu">aps_cnd_validate</span>(comp)</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="fu">usar</span>(<span class="st">"aps_cnd_validate"</span>, <span class="at">x =</span> <span class="st">"AgriComposition"</span>)</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"aps_cnd_validate -&gt; classe"</span>, <span class="fu">class</span>(cul)[<span class="dv">1</span>], <span class="st">"| regras:"</span>,</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">paste</span>(cul<span class="sc">$</span>summary<span class="sc">$</span>rule, <span class="at">collapse =</span> <span class="st">", "</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>aps_cnd_validate -&gt; classe aps_qc | regras: nonpositive, closure_error, clr_sum_error </code></pre>
+</div>
+<details open="" class="code-fold">
+<summary>código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>ccmp <span class="ot">&lt;-</span> <span class="fu">aps_compare_compositions</span>(comp)</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="fu">usar</span>(<span class="st">"aps_compare_compositions"</span>, <span class="at">x =</span> <span class="st">"AgriComposition"</span>)</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"CLR interno vs compositions: max dif ="</span>, <span class="fu">format</span>(ccmp<span class="sc">$</span>max_abs_difference[<span class="dv">1</span>], <span class="at">scientific =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"| passou:"</span>, ccmp<span class="sc">$</span>passed[<span class="dv">1</span>], <span class="st">"| backend:"</span>, ccmp<span class="sc">$</span>backend_version[<span class="dv">1</span>], <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>CLR interno vs compositions: max dif = 1.776357e-15 | passou: TRUE | backend: 2.0.9 </code></pre>
+</div>
+<details open="" class="code-fold">
+<summary>código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>dr_cheio <span class="ot">&lt;-</span> cen<span class="sc">$</span>dris<span class="sc">$</span>cheio</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>d12 <span class="ot">&lt;-</span> dr_cheio[<span class="dv">1</span><span class="sc">:</span><span class="dv">120</span>, ]</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>dnn <span class="ot">&lt;-</span> <span class="fu">aps_dris_norms</span>(dr_cheio, <span class="fu">c</span>(<span class="st">"N_pct"</span>,<span class="st">"P_pct"</span>,<span class="st">"K_pct"</span>,<span class="st">"Ca_pct"</span>,<span class="st">"Mg_pct"</span>,<span class="st">"S_pct"</span>),</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>                      <span class="at">yield =</span> <span class="st">"yield_t_ha"</span>)</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>didx <span class="ot">&lt;-</span> <span class="fu">aps_dris</span>(d12, dnn, <span class="at">id =</span> <span class="st">"sample_id"</span>, <span class="at">method =</span> <span class="st">"jones"</span>)</span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>dcomp <span class="ot">&lt;-</span> <span class="fu">aps_cnd_composition</span>(d12, <span class="at">nutrients =</span> <span class="fu">c</span>(<span class="st">"N_pct"</span>,<span class="st">"P_pct"</span>,<span class="st">"K_pct"</span>,<span class="st">"Ca_pct"</span>,<span class="st">"Mg_pct"</span>,<span class="st">"S_pct"</span>),</span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>                             <span class="at">units =</span> <span class="fu">setNames</span>(<span class="fu">rep</span>(<span class="st">"%"</span>, <span class="dv">6</span>),</span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>                                              <span class="fu">c</span>(<span class="st">"N_pct"</span>,<span class="st">"P_pct"</span>,<span class="st">"K_pct"</span>,<span class="st">"Ca_pct"</span>,<span class="st">"Mg_pct"</span>,<span class="st">"S_pct"</span>)))</span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a>dcn <span class="ot">&lt;-</span> <span class="fu">aps_cnd_norms</span>(dcomp, <span class="at">yield =</span> <span class="st">"yield_t_ha"</span>)</span>
+<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a>cidx <span class="ot">&lt;-</span> <span class="fu">aps_cnd_indices</span>(dcomp, dcn, <span class="at">id =</span> <span class="st">"sample_id"</span>)</span>
+<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a>cmp <span class="ot">&lt;-</span> <span class="fu">aps_compare_diagnosis</span>(didx, cidx)</span>
+<span id="cb22-12"><a href="#cb22-12" aria-hidden="true" tabindex="-1"></a><span class="fu">usar</span>(<span class="st">"aps_compare_diagnosis"</span>, <span class="at">dris =</span> <span class="st">"AgriDRIS"</span>, <span class="at">cnd =</span> <span class="st">"AgriCND"</span>,</span>
+<span id="cb22-13"><a href="#cb22-13" aria-hidden="true" tabindex="-1"></a>     <span class="at">sufficiency =</span> <span class="st">"NULL"</span>, <span class="at">dris_band =</span> <span class="st">"0"</span>, <span class="at">cnd_band =</span> <span class="st">"0"</span>)</span>
+<span id="cb22-14"><a href="#cb22-14" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Comparação de diagnóstico:"</span>, <span class="fu">class</span>(cmp)[<span class="dv">1</span>], <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Comparação de diagnóstico: agriPlantStress::AgriDiagnosisComparison </code></pre>
+</div>
+<details open="" class="code-fold">
+<summary>código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tab</span>(utils<span class="sc">::</span><span class="fu">head</span>(<span class="fu">as.data.frame</span>(cmp<span class="sc">@</span>agreement), <span class="dv">6</span>),</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">"Acordo entre os diagnósticos DRIS e CND sobre as mesmas 120 amostras."</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<table class="table table-striped table-condensed caption-top table-sm small">
+<caption>Acordo entre os diagnósticos DRIS e CND sobre as mesmas 120 amostras.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">sample_id</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">n_common</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">spearman_index</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">status_agreement</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">F0001</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0,771</td>
+<td style="text-align: right;">1,000</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">F0002</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0,943</td>
+<td style="text-align: right;">1,000</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">F0003</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0,829</td>
+<td style="text-align: right;">0,833</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">F0004</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0,943</td>
+<td style="text-align: right;">1,000</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">F0005</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">1,000</td>
+<td style="text-align: right;">1,000</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">F0006</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0,943</td>
+<td style="text-align: right;">1,000</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="bootstrap-composicional" class="level2" data-number="9.6">
+<h2 data-number="9.6" class="anchored" data-anchor-id="bootstrap-composicional"><span class="header-section-number">9.6</span> Bootstrap composicional</h2>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>boot <span class="ot">&lt;-</span> <span class="fu">aps_cnd_bootstrap</span>(nn, comp, <span class="at">id =</span> <span class="st">"sample_id"</span>, <span class="at">B =</span> <span class="dv">25</span>)</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="fu">usar</span>(<span class="st">"aps_cnd_bootstrap"</span>, <span class="at">norms =</span> <span class="st">"AgriCNDNorms"</span>, <span class="at">newdata =</span> <span class="st">"AgriComposition"</span>,</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>     <span class="at">id =</span> <span class="st">"sample_id"</span>, <span class="at">B =</span> <span class="st">"25"</span>, <span class="at">conf =</span> <span class="st">"0.95"</span>)</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Bootstrap CND com B ="</span>, boot<span class="sc">@</span>B, <span class="st">"| intervalos:"</span>, <span class="fu">class</span>(boot<span class="sc">@</span>intervals)[<span class="dv">1</span>], <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Bootstrap CND com B = 25 | intervalos: data.frame </code></pre>
+</div>
+</div>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Dica</span>Decisão do capítulo
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Decisão.</strong> Tratar zero como erro explícito, declarar o método de substituição e reportar CND em geometria ilr com resíduo, não em porcentagens cruas.</p>
+<p><strong>Evidência.</strong> O default recusou o zero (ERRO: Zero compositional parts detected. Choose an explicit zero-replacement method.); o pseudocount explícito devolveu mínimo 0,001000; os invariantes <code>rowSums(clr)</code>, <code>B'B = I</code> e o round-trip ilr ficaram dentro de 0,0000000000; a comparação com <code>compositions</code> teve desvio de 1.776357e-15.</p>
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiada");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiada");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./08-dris.html" class="pagination-link" aria-label="DRIS multimetodo">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">DRIS multimetodo</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./10-espectros.html" class="pagination-link" aria-label="Espectroscopia e imagens hiperespectrais">
+        <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Espectroscopia e imagens hiperespectrais</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

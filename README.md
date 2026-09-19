@@ -47,6 +47,16 @@ pak::pak("wep69/agriPlantStress")
 ## Start here
 `vignettes/v00-consolidated-scientific-workflow.Rmd`
 
+### Tutorial completo (PT-BR)
+
+Material de entrada para usuário novo, com **dados sintéticos discrepantes** e
+verdade plantada, cobrindo a API inteira (189 exports, 47 classes S7):
+
+- livro navegável: <https://wep69.github.io/agriPlantStress/tutorials/index.html>
+- documento único autocontido: `tutorials/tutorial-completo.html`
+- PDF (99 páginas): `tutorials/agriPlantStress-tutorial-1.0.0.pdf`
+- achados de auditoria: `tutorials/RELATORIO-AO-AUTOR.md`
+
 ## Documentation site
 <https://wep69.github.io/agriPlantStress/>
 

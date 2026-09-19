@@ -1,0 +1,153 @@
+# Trocas gasosas e relações hídricas {#sec-irga}
+
+```{r setup-05, include=FALSE}
+source("_common.R", encoding = "UTF-8")
+cen <- readRDS("_data/cenarios.rds")
+```
+
+**Pergunta do domínio.** As razões derivadas das trocas gasosas
+($WUE=A/E$, $iWUE=A/g_s$, $C_i/C_a$) herdam os defeitos dos insumos. O que o
+pacote faz quando a assimilação é negativa, $g_s$ é zero ou $C_i>C_a$?
+
+## Equações e derivadas transparentes
+
+```{r}
+i <- aps_irga(cen$irga$spot$dados)
+usar("aps_irga", x = "data.frame")
+w <- aps_wue(i, type = "both")
+usar("aps_wue", x = "AgriGasExchange", type = "both")
+cat("Colunas derivadas:", paste(setdiff(names(w), names(cen$irga$spot$dados)), collapse = ", "), "\n")
+```
+
+## O caso divisor-zero
+
+```{r}
+gs0 <- which(cen$irga$spot$dados$gs == 0)
+a0 <- which(cen$irga$spot$dados$A < 0)
+cat("Linha com gs = 0 plantada:", gs0, "| iWUE =", fmt(w$iWUE[gs0], 4),
+    "(NA, nao Inf)\n")
+cat("Linha com A < 0 plantada:", a0, "| WUE =", fmt(w$WUE[a0], 4), "\n")
+```
+
+O pacote guarda a divisão: $g_s=0$ produz `NA`, não `Inf`. Isso é
+deliberado: um valor infinito propagaria silenciosamente por médias e modelos.
+
+```{r}
+#| label: tbl-irga-qc
+#| tbl-cap: "QC de trocas gasosas. Ci/Ca acima de 1 é detectado; a assimilação negativa e o divisor zero não têm regra de QC genérica."
+q <- aps_irga_qc(i)
+tab(q$summary, caption = NULL)
+usar("aps_irga_qc", x = "AgriGasExchange")
+```
+
+::: {.callout-important}
+## Achado verificado: lacunas no QC de trocas gasosas
+O QC de IRGA cobre `CiCa_outside_screen` (detectou a violação plantada
+$C_i>C_a$), `gs_negative`, `E_negative` e `nonfinite_core`. Ele **não** tem
+regra para assimilação negativa nem para divisor zero em $g_s$. A leitura
+honesta: a ausência de flag **não** é atestado de validade. Valores negativos de
+$A$ podem ser respiração legítima ou erro de sinal; a decisão é científica e
+não pode ser terceirizada ao QC.
+:::
+
+```{r}
+#| label: fig-irga
+#| fig-cap: "Relação entre Ci e Ca. Os pontos acima da linha de identidade (Ci = Ca) são fisiologicamente impossíveis e são os que o QC marca."
+d <- cen$irga$spot$dados
+d$viola <- d$Ci > d$Ca
+ggplot(d, aes(Ca, Ci, colour = viola)) +
+  geom_abline(slope = 1, intercept = 0, linetype = 2, colour = "grey40") +
+  geom_point(size = 2, alpha = 0.8) +
+  scale_colour_manual(values = c(`FALSE` = "#5b8db8", `TRUE` = "#c0392b"),
+                      labels = c("consistente", "Ci > Ca plantado")) +
+  labs(x = expression(C[a]~"(micromol mol"^-1*")"),
+       y = expression(C[i]~"(micromol mol"^-1*")"), colour = NULL,
+       title = "Consistência entre Ci e Ca") +
+  theme_minimal(base_size = 11)
+```
+
+## Curvas A-Ci e de luz
+
+```{r}
+aci <- aps_aci(cen$irga$aci$dados)
+usar("aps_aci", x = "data.frame", backend = "descriptive")
+lr <- aps_light_response(aps_irga(cen$irga$luz$dados))
+usar("aps_light_response", x = "AgriGasExchange", backend = "internal")
+cat("A-Ci: classe", class(aci)[1], "| pontos:", nrow(cen$irga$aci$dados), "\n")
+cat("Curva de luz: classe", class(lr)[1], "\n")
+```
+
+## Colunas no formato LI-COR
+
+```{r}
+r <- capturar(aps_irga(cen$irga$licor$dados))
+cat("aps_irga em colunas Photo/Cond ->", rotulo_captura(r), "\n")
+cat("A leitura: o parser específico LI-COR passa por aps_read_licor() ou por mapeamento explícito, não por adivinhação de nomes.\n")
+usar("aps_read_licor", path = "arquivo", model = "auto", backend = "internal")
+```
+
+## Relações hídricas: RWC e potencial
+
+$$RWC = \frac{FW - DW}{TW - DW}\times 100$$
+
+```{r}
+wd <- cen$agua$rwc$dados
+rwc <- aps_rwc(wd$fresh_g, wd$turgid_g, wd$dry_g)
+usar("aps_rwc", fresh = "numeric", turgid = "numeric", dry = "numeric", percent = "TRUE")
+cat("RWC da linha 6 (fresh > turgid plantado):", fmt(rwc[6], 2), "\n")
+cat("RWC acima de 100 ocorre em", sum(rwc > 100, na.rm = TRUE), "linha(s)\n")
+cap <- capturar(aps_rwc(wd$fresh_g, wd$turgid_g, wd$dry_g))
+cat("Aviso emitido:", rotulo_captura(cap), "\n")
+```
+
+```{r}
+#| label: tbl-agua-qc
+#| tbl-cap: "Potencial hídrico e convenção de sinal. Valores positivos sob a convenção de potencial negativo geram aviso."
+pc <- capturar(aps_pressure_chamber(wd, psi = "psi_leaf_MPa",
+                                    input = "negative_water_potential"))
+usar("aps_pressure_chamber", x = "data.frame", psi = "psi_leaf_MPa",
+     input = "negative_water_potential", tissue = "leaf")
+cat("aps_pressure_chamber (convenção negativa) ->", rotulo_captura(pc), "\n")
+```
+
+::: {.callout-warning}
+## Erro comum
+Aceitar pressão positiva de balanceamento como se fosse potencial hídrico. O
+pacote só converte para potencial negativo quando o usuário declara
+`input = "positive_balancing_pressure"`.
+:::
+
+```{r}
+#| label: fig-agua
+#| fig-cap: "RWC por tratamento. A linha acima de 100% é a discrepância plantada (massa fresca maior que a massa túrgida), impossível por construção."
+da <- data.frame(treatment = wd$treatment, rwc = rwc)
+ggplot(da, aes(treatment, rwc)) +
+  geom_hline(yintercept = 100, linetype = 2, colour = "#c0392b") +
+  geom_boxplot(fill = "#5b8db8", alpha = 0.7) +
+  labs(x = NULL, y = "RWC (%)", title = "Conteúdo relativo de água") +
+  theme_minimal(base_size = 11) +
+  theme(axis.text.x = element_text(angle = 20, hjust = 1))
+```
+
+::: {.callout-tip}
+## Decisão do capítulo
+
+**Decisão.** Tratar as derivadas de trocas gasosas como funções com guarda de
+divisão, e a convenção de sinal do potencial hídrico como entrada obrigatória.
+
+**Evidência.** $g_s=0$ devolveu `NA` (não `Inf`); $C_i>C_a$ foi marcado pelo QC;
+RWC de `r fmt(rwc[6], 1)`% na linha plantada acionou aviso; e
+`aps_pressure_chamber()` avisou sobre sinal positivo na convenção negativa
+(`r rotulo_captura(pc)`).
+:::
+
+```{r registrar-05, include=FALSE}
+salvar_uso("05")
+decidir("05", "Guardar divisao em WUE/iWUE quando gs=0",
+        "Inf propagaria por medias e modelos em silencio.",
+        paste0("iWUE com gs=0 = ", fmt(w$iWUE[gs0], 4)))
+decidir("05", "Exigir convencao de sinal explicita no potencial hidrico",
+        "Pressao positiva de balanceamento nao e potencial negativo por natureza.",
+        rotulo_captura(pc))
+salvar_decisoes("05")
+```

@@ -1,0 +1,123 @@
+# DRIS multimetodo {#sec-dris}
+
+```{r setup-08, include=FALSE}
+source("_common.R", encoding = "UTF-8")
+cen <- readRDS("_data/cenarios.rds")
+```
+
+**Pergunta do domínio.** Três famílias de fórmulas DRIS (Jones, Beaufils,
+Elwali-Gascho) coexistem. A pergunta é: o pacote as separa ou as colapsa em uma
+única fórmula? E o que acontece quando a população de referência é pequena
+demais?
+
+## Normas a partir da população de referência
+
+```{r}
+dr <- cen$dris$cheio
+nn <- aps_dris_norms(dr, c("N_pct", "P_pct", "K_pct", "Ca_pct", "Mg_pct", "S_pct"),
+                     yield = "yield_t_ha", reference_quantile = 0.75,
+                     ratio_selection = "canonical")
+usar("aps_dris_norms", x = "data.frame", nutrients = "chr", yield = "yield_t_ha",
+     reference_quantile = "0.75", ratio_selection = "canonical")
+cat("Normas construídas:", nrow(nn@norms), "razões |",
+    nn@reference_definition$n_reference, "amostras de referência\n")
+```
+
+```{r}
+#| label: tbl-dris-normas
+#| tbl-cap: "Normas DRIS para as razões canônicas. Média, desvio e coeficiente de variação por razão."
+tab(utils::head(nn@norms, 8), caption = NULL)
+```
+
+## As três fórmulas não são a mesma
+
+```{r}
+#| label: tbl-dris-metodos
+#| tbl-cap: "Índice de balanço nutricional (NBI) pelos três métodos. Faixas distintas confirmam que as fórmulas não são colapsadas."
+metodos <- c("jones", "beaufils", "elwali_gascho")
+res <- do.call(rbind, lapply(metodos, function(m) {
+  d <- aps_dris(dr[1:12, ], nn, id = "sample_id", method = m)
+  nb <- aps_dris_nbi(d)
+  data.frame(Metodo = m, NBI_min = fmt(min(nb$NBI), 3), NBI_max = fmt(max(nb$NBI), 3),
+             NBI_mediana = fmt(median(nb$NBI), 3))
+}))
+tab(res, caption = NULL)
+usar("aps_dris", x = "data.frame", norms = "AgriDRISNorms", id = "sample_id", method = "jones")
+usar("aps_dris_nbi", x = "AgriDRIS")
+```
+
+```{r}
+#| label: fig-dris-metodos
+#| fig-cap: "Distribuição do NBI pelos três métodos DRIS. As distribuições diferem: Jones, Beaufils e Elwali-Gascho produzem índices com escalas e assimetrias próprias."
+dd <- do.call(rbind, lapply(metodos, function(m) {
+  d <- aps_dris(dr[1:12, ], nn, id = "sample_id", method = m)
+  data.frame(metodo = m, NBI = aps_dris_nbi(d)$NBI)
+}))
+ggplot(dd, aes(metodo, NBI, fill = metodo)) +
+  geom_boxplot(alpha = 0.75, show.legend = FALSE) +
+  labs(x = NULL, y = "NBI (índice de balanço nutricional)",
+       title = "NBI por método DRIS") +
+  theme_minimal(base_size = 11)
+```
+
+## Ranking, status e incerteza por bootstrap
+
+```{r}
+d1 <- aps_dris(dr[1:12, ], nn, id = "sample_id", method = "jones")
+rk <- aps_dris_rank(d1)
+st <- aps_dris_status(d1)
+usar("aps_dris_rank", x = "AgriDRIS"); usar("aps_dris_status", x = "AgriDRIS")
+cat("Ranking (mais negativo = maior desequilíbrio). Amostra 1:\n")
+print(utils::head(rk[rk$sample_id == rk$sample_id[1], c("nutrient", "index", "rank")], 6))
+```
+
+```{r}
+#| label: tbl-dris-boot
+#| tbl-cap: "Intervalos bootstrap dos índices DRIS. A largura do intervalo comunica a incerteza da norma sob reamostragem da população de referência."
+boot <- aps_dris_bootstrap(nn, dr, id = "sample_id", B = 25)
+usar("aps_dris_bootstrap", norms = "AgriDRISNorms", newdata = "data.frame",
+     id = "sample_id", method = "jones", B = "25", conf = "0.95")
+ints <- boot@intervals
+if (is.data.frame(ints)) tab(utils::head(ints, 6), caption = NULL) else cat("Intervals:", class(ints)[1], "\n")
+cat("Bootstrap com B =", boot@B, "reamostragens.\n")
+```
+
+## População de referência pequena
+
+```{r}
+cap <- capturar(aps_dris_norms(cen$dris$pequeno,
+                               c("N_pct","P_pct","K_pct","Ca_pct","Mg_pct","S_pct"),
+                               yield = "yield_t_ha"))
+cat("População n = 11 ->", rotulo_captura(cap), "\n")
+```
+
+::: {.callout-important}
+## Achado verificado: referência pequena é recusada explicitamente
+Com apenas 11 amostras, `aps_dris_norms()` aborta com
+*"Reference population is smaller than `min_reference`"*. Isso evita que uma
+norma instável seja apresentada como referência. A leitura: a função prefere
+recusar a produzir um número frágil.
+:::
+
+::: {.callout-tip}
+## Decisão do capítulo
+
+**Decisão.** Manter os três métodos separados, reportar o índice com bootstrap
+e recusar norma construída sobre população de referência insuficiente.
+
+**Evidência.** As faixas de NBI diferem entre Jones (`r res$NBI_min[1]` a
+`r res$NBI_max[1]`) e Beaufils (`r res$NBI_min[2]` a `r res$NBI_max[2]`);
+a população n = 11 foi recusada (`r rotulo_captura(cap)`).
+:::
+
+```{r registrar-08, include=FALSE}
+salvar_uso("08")
+decidir("08", "Nao colapsar Jones, Beaufils e Elwali-Gascho",
+        "As tres familias produzem indices com escalas distintas.",
+        paste0("NBI jones [", res$NBI_min[1], ",", res$NBI_max[1],
+               "] vs beaufils [", res$NBI_min[2], ",", res$NBI_max[2], "]"))
+decidir("08", "Recusar norma com populacao de referencia insuficiente",
+        "Norma instavel nao pode ser reportada como referencia.",
+        rotulo_captura(cap))
+salvar_decisoes("08")
+```

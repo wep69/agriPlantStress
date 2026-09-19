@@ -1,0 +1,178 @@
+# Espectroscopia e imagens hiperespectrais {#sec-espectros}
+
+```{r setup-10, include=FALSE}
+source("_common.R", encoding = "UTF-8")
+cen <- readRDS("_data/cenarios.rds")
+```
+
+**Pergunta do domínio.** Um espectro é uma assinatura contínua no eixo de
+comprimento de onda. Reflectância negativa, acima de 1, buracos ou espaçamento
+irregular no eixo invalidam índices espectrais. A pergunta é: o pacote avisa ou
+calcula índices sobre dados corrompidos silenciosamente?
+
+## Construção do objeto espectral
+
+```{r}
+sf <- aps_demo_data("spectra")
+sx <- aps_spectrum(sf, id = "sample_id", wavelength = "wavelength_nm", value = "reflectance")
+usar("aps_spectrum", x = "data.frame", id = "sample_id",
+     wavelength = "wavelength_nm", value = "reflectance",
+     value_type = "reflectance", wavelength_unit = "nm")
+cat("AgriSpectrum:", nrow(sx@spectra), "espectros x", ncol(sx@spectra), "comprimentos de onda\n")
+cat("Faixa de lambda:", fmt(min(sx@wavelengths), 0), "a", fmt(max(sx@wavelengths), 0), "nm\n")
+```
+
+## Índices espectrais contra a verdade congelada
+
+$$NDVI = \frac{R_{800}-R_{670}}{R_{800}+R_{670}}, \qquad
+NDRE = \frac{R_{750}-R_{705}}{R_{750}+R_{705}}$$
+
+```{r}
+idx <- aps_indices(sx, indices = c("NDVI", "NDRE", "PRI", "WBI", "PSRI", "CRI1"))
+usar("aps_indices", x = "AgriSpectrum", indices = "chr", tolerance_nm = "12")
+gold <- aps_demo_data("spectral_indices_golden")
+m <- merge(idx, gold, by = "sample_id")   # sufixos .x (calculado) e .y (verdade)
+aco <- do.call(rbind, lapply(c("NDVI", "NDRE", "PRI", "WBI", "PSRI", "CRI1"), function(v) {
+  calc <- m[[paste0(v, ".x")]]; verd <- m[[paste0(v, ".y")]]
+  ok <- is.finite(calc) & is.finite(verd)
+  data.frame(Indice = v, Erro_abs_max = fmt(max(abs(calc[ok] - verd[ok])), 12),
+             Correlacao = fmt(cor(calc[ok], verd[ok]), 6))
+}))
+tab(aco, caption = "Índices espectrais calculados versus a verdade congelada. O erro absoluto máximo é o da máquina, confirmando as fórmulas.")
+```
+
+```{r}
+#| label: fig-espectros
+#| fig-cap: "Espectros de reflectância por tratamento. A faixa sombreada marca a região do vermelho (670 nm) e do infravermelho próximo (800 nm) usada pelo NDVI."
+agg <- aggregate(reflectance ~ wavelength_nm + treatment, sf, mean)
+ggplot(agg, aes(wavelength_nm, reflectance, colour = treatment)) +
+  annotate("rect", xmin = 660, xmax = 680, ymin = -Inf, ymax = Inf, alpha = 0.12, fill = "red") +
+  annotate("rect", xmin = 790, xmax = 810, ymin = -Inf, ymax = Inf, alpha = 0.12, fill = "darkred") +
+  geom_line(linewidth = 0.7) +
+  labs(x = "comprimento de onda (nm)", y = "reflectância média",
+       title = "Assinaturas espectrais médias", colour = "tratamento") +
+  theme_minimal(base_size = 11)
+```
+
+## O espectro corrompido
+
+O cenário plantou reflectância negativa, acima de 1, um buraco no eixo e
+espaçamento irregular.
+
+```{r}
+sp <- cen$espectro$longo$dados
+cap <- capturar(aps_spectrum(sp, id = "sample_id", wavelength = "wavelength_nm",
+                             value = "reflectance"))
+cat("Construção do espectro corrompido ->", rotulo_captura(cap), "\n")
+```
+
+::: {.callout-important}
+## Achado verificado: o construtor não recusa reflectância fora de faixa
+`aps_spectrum()` aceitou o espectro com reflectância em -0.08 e 1.9 e com
+espaçamento irregular. A validação de faixa e de espaçamento pertence a
+`aps_spectral_qc()`. Isso é consistente com o desenho do pacote (construtor
+permissivo, QC explícito), mas significa que um usuário que pule o QC trabalha
+com dados corrompidos sem aviso.
+:::
+
+```{r}
+#| label: tbl-espectro-qc
+#| tbl-cap: "QC espectral sobre o cenário corrompido. Reflectância fora de faixa e espaçamento irregular são detectados."
+sx_bad <- aps_spectrum(sp, id = "sample_id", wavelength = "wavelength_nm", value = "reflectance")
+q <- aps_spectral_qc(sx_bad)
+usar("aps_spectral_qc", x = "AgriSpectrum", reflectance_range = "c(0,1.5)",
+     spacing_cv_max = "0.05", action = "flag")
+tab(q$summary, caption = NULL)
+```
+
+## Pré-processamento: SNV e MSC
+
+$$SNV_{i} = \frac{x_i - \bar{x}}{s_x}$$
+
+```{r}
+snv <- aps_spectral_preprocess(sx, method = "snv")
+msc <- aps_spectral_preprocess(sx, method = "msc")
+usar("aps_spectral_preprocess", x = "AgriSpectrum", method = "snv")
+usar("aps_spectral_preprocess", x = "AgriSpectrum", method = "msc")
+gold_snv <- aps_demo_data("snv_golden")
+cat("SNV: max|média por linha| =", fmt(max(abs(rowMeans(snv@spectra))), 12),
+    "| max|sd - 1| =", fmt(max(abs(apply(snv@spectra, 1, sd) - 1)), 12), "\n")
+```
+
+```{r}
+#| label: fig-snv
+#| fig-cap: "Efeito do SNV. À esquerda, reflectância crua com deslocamento de linha de base; à direita, após SNV, cada espectro tem média 0 e desvio 1."
+raw1 <- data.frame(wl = sx@wavelengths, R = sx@spectra[1, ], metodo = "cru")
+raw2 <- data.frame(wl = sx@wavelengths, R = snv@spectra[1, ], metodo = "SNV")
+gg <- rbind(raw1, raw2)
+ggplot(gg, aes(wl, R)) + geom_line(colour = "#5b8db8", linewidth = 0.7) +
+  facet_wrap(~metodo, scales = "free_y") +
+  labs(x = "comprimento de onda (nm)", y = "reflectância (SNV)",
+       title = "Efeito do pré-processamento SNV") +
+  theme_minimal(base_size = 11)
+```
+
+## Reamostragem e cubos ENVI
+
+```{r}
+rs <- aps_spectral_resample(sx, wavelengths = seq(400, 900, by = 5))
+usar("aps_spectral_resample", x = "AgriSpectrum", wavelengths = "numeric")
+cat("Reamostrado:", ncol(rs@spectra), "bandas (de", ncol(sx@spectra), ")\n")
+
+hdr <- aps_demo_path("hsi")
+hdr_file <- list.files(hdr, pattern = "\\.hdr$", full.names = TRUE)[1]
+cube <- aps_read_envi(hdr_file)
+usar("aps_read_envi", hdr = "arquivo", data_file = "NULL", mask = "NULL")
+cat("AgriHSI:", paste(dim(cube@cube), collapse = " x "), "(linhas x amostras x bandas)\n")
+sp_roi <- aps_hsi_spectrum(cube, statistic = "mean")
+usar("aps_hsi_spectrum", x = "AgriHSI", statistic = "mean")
+cat("Espectro médio do ROI:", length(sp_roi@wavelengths), "bandas\n")
+```
+
+```{r}
+#| label: fig-hsi
+#| fig-cap: "Cubo hiperespectral sintético: banda única e espectro médio da região de interesse. A imagem é sintética e identificada como tal."
+band <- cube@cube[, , 20]
+gb <- expand.grid(x = seq_len(nrow(band)), y = seq_len(ncol(band)))
+gb$R <- as.numeric(band)
+p1 <- ggplot(gb, aes(x, y, fill = R)) + geom_raster() +
+  scale_fill_viridis_c(option = "viridis", name = "R") +
+  labs(title = "Banda 20 do cubo HSI", x = NULL, y = NULL) +
+  theme_minimal(base_size = 10) + theme(axis.text = element_blank())
+p2 <- ggplot(data.frame(wl = sp_roi@wavelengths, R = as.numeric(sp_roi@spectra[1, ])),
+             aes(wl, R)) + geom_line(colour = "#c0392b") +
+  labs(title = "Espectro médio do ROI", x = "nm", y = "R") +
+  theme_minimal(base_size = 10)
+(p1 | p2)
+```
+
+::: {.callout-warning}
+## Erro comum
+Tratar um cubo hiperespectral sintético como assinatura real de deficiência.
+Os ativos entregues pelo pacote são identificados como sintéticos; a validação
+agronômica exige campo.
+:::
+
+::: {.callout-tip}
+## Decisão do capítulo
+
+**Decisão.** Rodar `aps_spectral_qc()` antes de qualquer índice e documentar o
+pré-processamento aplicado.
+
+**Evidência.** O QC espectral detectou reflectância fora de faixa e espaçamento
+irregular (`r sum(q$summary$n_flagged)` marcações); o SNV zerou a média por
+linha a `r fmt(max(abs(rowMeans(snv@spectra))), 10)` e a variância a
+`r fmt(max(abs(apply(snv@spectra, 1, sd) - 1)), 10)`.
+:::
+
+```{r registrar-10, include=FALSE}
+salvar_uso("10")
+decidir("10", "Exigir aps_spectral_qc antes de indices espectrais",
+        "Construtor nao valida faixa nem espacamento; QC e a triagem.",
+        paste0(sum(q$summary$n_flagged), " marcacoes no cenario corrompido"))
+decidir("10", "Registrar o pre-processamento aplicado no objeto",
+        "Indices sobre espectros pre-processados e crus nao sao comparaveis.",
+        paste0("SNV: max|media| = ", fmt(max(abs(rowMeans(snv@spectra))), 10)))
+salvar_decisoes("10")
+```
+

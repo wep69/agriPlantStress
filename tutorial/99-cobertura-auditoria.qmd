@@ -1,0 +1,165 @@
+# Cobertura da API e decisões consolidadas {#sec-cobertura}
+
+```{r setup-99, include=FALSE}
+source("_common.R", encoding = "UTF-8")
+```
+
+Este apêndice **calcula** a cobertura confrontando o registro de uso de todos os
+capítulos com a assinatura real `formals()` de cada função exportada. Ele não
+declara cobertura: ele a mede, e nomeia cada argumento que ficou de fora.
+
+## Confronto registro × assinatura
+
+```{r}
+arquivos <- list.files(ART, "^uso-", full.names = TRUE)
+regs <- unlist(lapply(arquivos, readRDS), recursive = FALSE)
+cat("Capítulos com registro:", length(arquivos),
+    "| chamadas registradas:", length(regs), "\n")
+
+ns <- asNamespace("agriPlantStress")
+exportadas <- sort(getNamespaceExports("agriPlantStress"))
+metodos <- sort(grep("^(print|summary|plot|predict|as\\.data\\.frame|format|fitted|residuals)\\.",
+                     ls(ns), value = TRUE))
+alvo <- c(exportadas, metodos)
+
+formais <- function(f) {
+  fn <- tryCatch(get(f, envir = ns), error = function(e) NULL)
+  if (is.null(fn) || !is.function(fn)) return(character())
+  setdiff(names(formals(fn)), "...")
+}
+exercitados <- function(f) {
+  hits <- Filter(function(r) identical(r$fn, f), regs)
+  unique(unlist(lapply(hits, function(r) names(r$args))))
+}
+
+cob <- do.call(rbind, lapply(alvo, function(f) {
+  fo <- formais(f)
+  if (!length(fo)) return(NULL)
+  ex <- intersect(exercitados(f), fo)
+  falta <- setdiff(fo, ex)
+  data.frame(funcao = f, n_chamadas = sum(vapply(regs, function(r) identical(r$fn, f), logical(1))),
+             argumentos = length(fo), exercitados = length(ex),
+             cobertura = length(ex) / length(fo),
+             nao_exercitados = if (length(falta)) paste(falta, collapse = ", ") else "-",
+             stringsAsFactors = FALSE)
+}))
+rownames(cob) <- NULL
+```
+
+```{r}
+#| label: tbl-cobertura-resumo
+#| tbl-cap: "Cobertura agregada de argumentos por função exportada e por método S3."
+resumo <- data.frame(
+  Metric = c("alvos com argumentos", "alvos chamados ao menos uma vez",
+             "argumentos totais", "argumentos exercitados",
+             "cobertura agregada de argumentos"),
+  N = c(nrow(cob), sum(cob$n_chamadas > 0), sum(cob$argumentos),
+        sum(cob$exercitados), NA)
+)
+resumo$N[5] <- round(sum(cob$exercitados) / sum(cob$argumentos), 4)
+tab(resumo, caption = NULL)
+```
+
+## Onde a cobertura é menor
+
+```{r}
+#| label: tbl-cobertura-baixa
+#| tbl-cap: "Funções com menor cobertura de argumentos. A lista de argumentos não exercitados é nominal e acionável."
+baixa <- cob[order(cob$cobertura), c("funcao", "argumentos", "exercitados",
+                                     "cobertura", "nao_exercitados")]
+tab(utils::head(baixa, 18), caption = NULL)
+```
+
+```{r}
+#| label: fig-cobertura
+#| fig-cap: "Distribuição da cobertura de argumentos por função. A maioria das funções está integralmente coberta; a cauda inferior concentra os argumentos de caminhos opcionais raros."
+ggplot(cob, aes(cobertura)) +
+  geom_histogram(bins = 20, fill = "#5b8db8", colour = "white") +
+  geom_vline(xintercept = mean(cob$cobertura), linetype = 2, colour = "#c0392b") +
+  labs(x = "cobertura de argumentos", y = "número de funções",
+       title = "Cobertura de argumentos por função") +
+  theme_minimal(base_size = 11)
+```
+
+## Argumentos nunca exercitados
+
+```{r}
+nunca <- sort(unique(unlist(strsplit(cob$nao_exercitados[cob$nao_exercitados != "-"], ", "))))
+cat("Argumentos distintos nunca exercitados:", length(nunca), "\n")
+print(utils::head(nunca, 40))
+```
+
+::: {.callout-important}
+## O que a cobertura mede e o que não mede
+A cobertura mede se cada argumento recebeu **um valor não padrão** em algum
+ponto do tutorial. Ela **não** mede se todos os valores possíveis foram
+testados, nem se o comportamento está correto. Argumentos cuja documentação não
+enumera as chaves aceitas, exercitados apenas com um valor, têm cobertura
+**nominal**. E argumento exercitado não é argumento que funciona: os achados da
+[-@sec-tecnica] são, em parte, exatamente de argumentos aceitos e ignorados.
+:::
+
+## Funções de diagnóstico e capacidades
+
+```{r}
+cap <- aps_capabilities()
+print(table(cap$lifecycle))
+doc <- aps_doctor()
+print(doc$checks[doc$checks$component %in% c("R >= 4.3.0", "S7 >= 0.2.2", "instrument registry",
+                                             "demo assets"), c("component", "ok", "detail")])
+cat("Núcleo OK:", doc$all_core_ok, "\n")
+```
+
+## Decisões consolidadas
+
+```{r}
+arquivos_dec <- list.files(ART, "^dec-", full.names = TRUE)
+dec <- do.call(rbind, lapply(arquivos_dec, readRDS))
+rownames(dec) <- NULL
+cat("Decisões registradas:", nrow(dec), "em", length(arquivos_dec), "capítulos.\n")
+```
+
+```{r}
+#| label: tbl-decisoes
+#| tbl-cap: "Todas as decisões registradas pelos capítulos, cada uma com a evidência numérica que a sustenta."
+tab(dec[, c("capitulo", "decisao", "evidencia")], caption = NULL)
+```
+
+## Recomendação final e limitações
+
+```{r}
+#| label: tbl-recomendacao
+#| tbl-cap: "Síntese de recomendação por camada funcional."
+rec <- data.frame(
+  Camada = c("Fundamentos", "Fisiologia", "Gas e agua", "Imagem",
+             "Nutricao e diagnostico", "Espectro e fusao", "Modelagem"),
+  Regra = c("Separar identidade experimental de QC",
+            "Triagem fisica no QC, nao no construtor",
+            "Guardar divisao por zero e exigir convencao de sinal",
+            "Nao derivar temperatura de pseudocor; recusar CWSI invertido",
+            "Unidade obrigatoria; tres metodos DRIS separados; zero CoDA explicito",
+            "QC espectral antes de indices; fundir na unidade biologica",
+            "Verificar vazamento; teste intocado; cobertura observada reportada")
+)
+tab(rec, caption = NULL)
+```
+
+**Limitações declaradas.** Este tutorial exercita a API sobre dados
+**sintéticos**. Ele não estabelece limiar diagnóstico de deficiência, tolerância
+a salinidade, relação SPAD-N para nenhuma cultura, ponto de corte de Fv/Fm,
+acurácia de imagem nem recomendação de adubação. A distância entre uma
+demonstração de software e evidência biológica é um invariante do pacote
+1.0.0, e este documento o respeita.
+
+```{r}
+#| include: false
+salvar_uso("99")
+decidir("99", "Publicar a cobertura calculada com a lista nominal de lacunas",
+        "Metrica verificavel e desconfortavel: um capitulo reescrito acusa na hora.",
+        paste0(round(100 * sum(cob$exercitados) / sum(cob$argumentos), 1),
+               "% dos argumentos exercitados; ", length(nunca), " distintos nao exercitados"))
+decidir("99", "Declarar as limitacoes sinteticas do material",
+        "Demonstracao de software nao e evidencia biologica.",
+        "0 limiares de campo afirmados")
+salvar_decisoes("99")
+```

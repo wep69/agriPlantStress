@@ -1,0 +1,235 @@
+# Nota técnica de achados {#sec-tecnica}
+
+```{r setup-a, include=FALSE}
+source("_common.R", encoding = "UTF-8")
+```
+
+Esta nota reúne os comportamentos que **divergiram do prometido** pela
+documentação ou pelo nome do argumento, descobertos por execução durante a
+construção deste tutorial. Cada achado é reprodutível em bloco autocontido,
+dependendo apenas de `library(agriPlantStress)`. Os itens que se mostraram
+comportamento **correto e documentado** aparecem na seção de verificações sem
+achado.
+
+## Achado 1. `aps_qc()` falha em `data.frame` e `AgriPlantData`
+
+**Severidade.** Alta. O caminho documentado mais simples aborta.
+
+**Prometido.** `man/aps_qc.Rd` declara
+`@param x AgriMeasurement, AgriPlantData, or data.frame`.
+
+**Observado.** Reprodução mínima:
+
+```{r}
+d <- data.frame(plant_id = c("P1", "P2", "P3"), SPAD = c(41, 38, NA))
+cat("data.frame      ->", rotulo_captura(capturar(aps_qc(d))), "\n")
+cat("AgriPlantData   ->", rotulo_captura(capturar(aps_qc(aps_data(d)))), "\n")
+cat("AgriMeasurement ->", class(aps_qc(aps_measurement(d,
+      aps_instrument("chlorophyll_meter"),
+      aps_protocol(aps_instrument("chlorophyll_meter"), "P1"))))[1], "\n")
+```
+
+**Causa provável.** Em `R/instruments.R`, a checagem de perfil não é guardada:
+
+```r
+if (profile %in% c("falker_clorofilog_cfl1030","falker_clorofilog_cfl2060")) {
+```
+
+Quando `x` é `data.frame` ou `AgriPlantData`, `profile` permanece `NULL`.
+`NULL %in% c(...)` devolve `logical(0)`, e `if (logical(0))` aborta com
+*"argumento tem comprimento zero"*.
+
+**Correção sugerida.** Uma guarda de uma linha:
+
+```r
+if (!is.null(profile) &&
+    profile %in% c("falker_clorofilog_cfl1030","falker_clorofilog_cfl2060")) {
+```
+
+com o mesmo tratamento para a checagem adjacente de `generic_spad` (que hoje
+funciona por acaso, porque `identical(NULL, "generic_spad")` é `FALSE`, mas
+ficaria mais robusta com `!is.null(profile)`).
+
+**Teste de regressão sugerido.**
+
+```r
+test_that("aps_qc aceita os tres tipos documentados", {
+  d <- data.frame(plant_id = c("P1","P2"), SPAD = c(41, 38))
+  expect_s3_class(aps_qc(d), "aps_qc")
+  expect_s3_class(aps_qc(aps_data(d)), "aps_qc")
+})
+```
+
+## Achado 2. `aps_wave_ojip()` e `aps_wave_time()` nunca constroem o objeto
+
+**Severidade.** Crítica. Duas funções exportadas e estáveis na 1.0.0 não
+funcionam para **nenhuma** entrada.
+
+**Prometido.** Constroem `AgriWaveletFeatures` a partir de transientes OJIP e de
+séries temporais genéricas.
+
+**Observado.**
+
+```{r}
+s12 <- cen <- readRDS("_data/cenarios.rds")$wavelet
+r1 <- capturar(aps_wave_time(data.frame(t = seq_along(s12$potencia2), v = s12$potencia2),
+                             value = "v", time = "t"))
+cat("aps_wave_time ->", rotulo_captura(r1), "\n")
+cat("class(c(df, df)) =", class(c(data.frame(a = 1), data.frame(b = 2)))[1],
+    "| is.data.frame =", is.data.frame(c(data.frame(a = 1), data.frame(b = 2))), "\n")
+```
+
+**Causa provável.** Em `R/wavelet-features.R`, cada linha é montada por
+
+```r
+out[[k]] <- c(data.frame(group = nm, stringsAsFactors = FALSE),
+              as.data.frame(as.list(r)))
+```
+
+`c()` sobre dois `data.frame` devolve uma **lista**. Depois,
+`do.call(rbind, out)` sobre a lista de listas devolve uma **matriz**, e o
+validador de `AgriWaveletFeatures` exige `@features` como `data.frame` — o
+objeto nunca é criado.
+
+**Contraste.** `aps_wave_spectrum()` e `aps_wave_image()` funcionam porque usam
+`cbind()` e `as.data.frame(as.list(vals))` em vez de `c()`.
+
+**Correção sugerida.**
+
+```r
+out[[k]] <- cbind(data.frame(group = nm, stringsAsFactors = FALSE),
+                  as.data.frame(as.list(r)))
+```
+
+ou, mais direto, `data.frame(group = nm, as.list(r))`.
+
+**Teste de regressão sugerido.**
+
+```r
+test_that("aps_wave_time e aps_wave_ojip constroem AgriWaveletFeatures", {
+  d <- data.frame(t = 1:64, v = rnorm(64))
+  expect_s7_class(aps_wave_time(d, value = "v", time = "t"), AgriWaveletFeatures)
+  o <- aps_demo_data("ojip")
+  oj <- aps_ojip(o, time = "time_us", fluorescence = "fluorescence_a.u.",
+                 id = "sample_id", treatment = "treatment", time_unit = "us")
+  expect_s7_class(aps_wave_ojip(oj, signal = "fluorescence_a.u.",
+                                group = "sample_id", time = "time_us"),
+                  AgriWaveletFeatures)
+})
+```
+
+**Impacto.** Qualquer usuário que siga a vinheta de wavelet para séries
+temporais encontra um erro de validação S7 sem causa aparente. Como a mensagem
+não aponta para `c()` versus `cbind()`, o diagnóstico é difícil sem ler o
+código-fonte.
+
+## Achado 3. Largura de escala do QC de clorofila
+
+**Severidade.** Baixa (escopo, não defeito).
+
+**Observado.** `aps_clorofilog(model = "CFL2060")` **aceita** índice acima de
+100. A regra `cfl1030_icf_outside_documented_scale` só existe para o CFL1030. O
+CFL2060 não tem regra de teto de escala equivalente.
+
+```{r}
+c2 <- readRDS("_data/cenarios.rds")$clorofila$cfl2060$dados
+c2$ICF_total[1] <- 137
+mm <- aps_measurement(c2, aps_instrument("chlorophyll_meter", profile = "falker_clorofilog_cfl2060"),
+                      aps_protocol(aps_instrument("chlorophyll_meter", profile = "falker_clorofilog_cfl2060"), "P1"))
+q <- aps_qc(mm)
+cat("ICF_total = 137 no CFL2060: regras disparadas ->",
+    paste(q$summary$rule[q$summary$n_flagged > 0], collapse = ", "), "\n")
+```
+
+**Leitura.** É uma escolha de escopo documentável. Se o CFL2060 tem teto
+físico, a regra simétrica ao CFL1030 reduziria a chance de índice impossível
+passar.
+
+## Achado 4. `aps_pam()` aceita objeto que `aps_qp()`/`aps_ql()` não podem usar
+
+**Severidade.** Baixa (contrato de dados).
+
+**Observado.** `aps_pam()` constrói o objeto sem exigir a coluna `Fop`, mas
+`aps_qp()` e `aps_ql()` abortam com *"PAM column Fop is required"* quando ela
+falta.
+
+```{r}
+p <- readRDS("_data/cenarios.rds")$pam$dados
+p_sem_fop <- p[setdiff(names(p), "Fop")]
+pm <- aps_pam(p_sem_fop)
+cat("aps_pam sem Fop ->", class(pm)[1], "\n")
+cat("aps_qp  sem Fop ->", rotulo_captura(capturar(aps_qp(pm))), "\n")
+```
+
+**Leitura.** Não é incorreto: qP exige Fo'. Mas o construtor poderia avisar na
+construção, ou o erro poderia indicar que a coluna pode ser adicionada depois.
+Documentar a dependência explícita resolveria.
+
+## Achado 5. `aps_wue()` protege divisor zero; QC de IRGA não tem regra para isso
+
+**Severidade.** Baixa (assimetria entre camadas).
+
+**Observado.** $g_s=0$ devolve `NA` em `iWUE` (correto), mas o QC de IRGA não
+possui regra de divisor zero nem de assimilação negativa, de modo que o dado
+problemático passa pela triagem.
+
+```{r}
+i <- aps_irga(readRDS("_data/cenarios.rds")$irga$spot$dados)
+w <- aps_wue(i, type = "both")
+gs0 <- which(i@data$gs == 0)
+cat("iWUE com gs=0 ->", fmt(w$iWUE[gs0], 4), "(guarda de divisao OK)\n")
+cat("QC IRGA tem regra gs_zero?",
+    any(grepl("zero", aps_irga_qc(i)$summary$rule)), "\n")
+```
+
+## Verificações que NÃO produziram achado
+
+Registrar a conferência que passou tem o mesmo valor de auditoria que registrar
+a que falhou.
+
+```{r}
+#| label: tbl-sem-achado
+#| tbl-cap: "Comportamentos conferidos que se mostraram corretos e documentados."
+sem <- data.frame(
+  Comportamento = c(
+    "aps_etr recusa sem absorptance e psii_fraction",
+    "aps_pressure_chamber avisa sobre sinal positivo",
+    "aps_rwc avisa fresh>turgid e fresh<dry",
+    "aps_cwsi devolve NA com Tdry<=Twet",
+    "cnd_composition recusa parte negativa",
+    "cnd_composition recusa zero no default",
+    "compare_compositions concorda com compositions a 1e-15",
+    "dris_norms recusa populacao de referencia pequena",
+    "leakage_check calcula sobreposicao de grupo",
+    "conformal_predict lida com conjunto vazio",
+    "wavelet recusa NaN no sinal"
+  ),
+  Resultado = c("ERRO explicativo", "AVISO explicativo", "AVISO explicativo",
+                "NA + AVISO", "ERRO explicativo", "ERRO explicativo",
+                "max dif = 1.8e-15", "ERRO explicativo", "overlap = 0",
+                "tabela com size 0", "ERRO explicativo")
+)
+tab(sem, caption = NULL)
+```
+
+## Escopo da auditoria
+
+Foram verificados por execução: os caminhos de construtor, os caminhos de QC, os
+invariantes geométricos (closure, clr, base ortonormal, round-trip ilr), as
+identidades físicas (RWC, CWSI, Fv/Fm, WUE) e os contratos de partição e
+conformal. Não foram auditados: o comportamento sob arquivos de instrumento
+reais (apenas dados sintéticos foram usados), a exatidão numérica dos backends
+opcionais além de `compositions` e `waveslim`, e a validade agronômica de
+qualquer limiar.
+
+```{r}
+#| include: false
+salvar_uso("A")
+decidir("A", "Registrar os achados com severidade, causa e teste de regressao",
+        "Diagnostico sem devolutiva a quem mantem o pacote nao corrige nada.",
+        "5 achados reportados; 11 verificacoes sem achado")
+salvar_decisoes("A")
+```
+
+
+

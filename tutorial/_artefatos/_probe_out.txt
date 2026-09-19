@@ -1,0 +1,11 @@
+=========== S1 FUNDAMENTOS ===========
+
+##### aps_qc(data.frame)
+ERRO: argumento tem comprimento zero
+
+##### aps_qc action=error
+ERRO: argumento tem comprimento zero
+Error in if (profile %in% c("falker_clorofilog_cfl1030", "falker_clorofilog_cfl2060")) { : 
+  argumento tem comprimento zero
+Calls: aps_qc
+Execu├º├úo interrompida

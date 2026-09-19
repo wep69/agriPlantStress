@@ -1,0 +1,193 @@
+# CND e análise de dados composicionais {#sec-cnd}
+
+```{r setup-09, include=FALSE}
+source("_common.R", encoding = "UTF-8")
+cen <- readRDS("_data/cenarios.rds")
+```
+
+**Pergunta do domínio.** Composições fecham em 100%. Log-razões não existem
+para zero. A pergunta é: o pacote trata zeros como erro — ou os substitui
+silenciosamente, alterando a composição sem avisar?
+
+## Fechamento e o resíduo R
+
+Para percentual de massa seca, $R = 100 - \sum_j X_j$. O resíduo fecha a
+composição no todo; **não** é um nutriente medido.
+
+```{r}
+U <- setNames(rep("%", 6), c("N", "P", "K", "Ca", "Mg", "S"))
+kk <- cen$cnd$limpo$dados
+comp <- aps_cnd_composition(kk, nutrients = c("N", "P", "K", "Ca", "Mg", "S"), units = U)
+usar("aps_cnd_composition", x = "data.frame", nutrients = "chr", units = "list",
+     residual_name = "R", zero_method = "error")
+cat("Composição fechada, soma por linha:",
+    paste(fmt(range(rowSums(comp@composition)), 3), collapse = " a "), "\n")
+```
+
+## O caso do zero estrutural
+
+```{r}
+cz0 <- cen$cnd$zeros$dados
+cz0 <- cz0[cz0$Ca > 0, ]   # isola o zero, remove a parte negativa plantada
+cap <- capturar(aps_cnd_composition(cz0, nutrients = c("N","P","K","Ca","Mg","S"), units = U))
+cat("Zero estrutural, default ->", rotulo_captura(cap), "\n")
+z <- aps_cnd_composition(cz0, nutrients = c("N","P","K","Ca","Mg","S"), units = U,
+                         zero_method = "pseudocount", pseudocount = 0.001)
+usar("aps_cnd_composition", x = "data.frame", nutrients = "chr", units = "list",
+     zero_method = "pseudocount", pseudocount = "0.001")
+cat("Com pseudocount explícito, mínimo da composição:", fmt(min(z@composition), 6), "\n")
+```
+
+::: {.callout-important}
+## Achado verificado: zero é erro explícito, não substituição silenciosa
+O default `zero_method = "error"` aborta com *"Zero compositional parts
+detected. Choose an explicit zero-replacement method."*. Só com escolha
+declarada (`pseudocount`, `multiplicative`, `zCompositions`) a substituição
+ocorre. Isso força o método a entrar na seção de Métodos do artigo.
+:::
+
+```{r}
+#| label: tbl-cnd-zero
+#| tbl-cap: "Comportamento do pacote frente a componentes zero e negativos."
+tb <- data.frame(
+  Situacao = c("zero, metodo default", "zero, pseudocount", "parte negativa"),
+  Resposta = c("recusa (error)", paste0("aceita, min = ", fmt(min(z@composition), 6)),
+               rotulo_captura(capturar(aps_cnd_composition(cz0[cz0$S == 0, ][1, ],
+                 nutrients = c("N","P","K","Ca","Mg","S"), units = U))))
+)
+tab(tb, caption = NULL)
+```
+
+## Transformações log-ratio e invariantes
+
+$$clr_i = \ln\frac{x_i}{g(\mathbf{x})}, \qquad \sum_i clr_i = 0$$
+
+```{r}
+clr <- aps_cnd_clr(comp)
+B <- aps_cnd_basis(comp, "helmert")
+ilr <- aps_cnd_ilr(comp, B)
+back <- aps_cnd_inverse_ilr(as.matrix(ilr)[1:3, , drop = FALSE], B, total = 100)
+usar("aps_cnd_clr", x = "AgriComposition")
+usar("aps_cnd_basis", parts = "chr", method = "helmert")
+usar("aps_cnd_ilr", x = "AgriComposition", basis = "matrix")
+usar("aps_cnd_inverse_ilr", x = "matrix", basis = "matrix", total = "100")
+usar("aps_cnd_alr", x = "AgriComposition", denominator = "R")
+cat("max|rowSums(clr)| =", fmt(max(abs(rowSums(clr))), 12),
+    "| max|B'B - I| =", fmt(max(abs(crossprod(as.matrix(B)) - diag(ncol(as.matrix(B))))), 12),
+    "\n")
+cat("Round-trip ilr -> inverso: somas =",
+    paste(fmt(range(rowSums(back)), 6), collapse = " a "), "\n")
+```
+
+```{r}
+#| label: tbl-cnd-invariantes
+#| tbl-cap: "Invariantes geométricos verificados por execução. Tolerâncias em ordem de 1e-12 confirmam as identidades."
+inv <- data.frame(
+  Invariante = c("soma das partes apos fechamento", "rowSums(clr)", "base ortonormal B'B",
+                 "round-trip ilr"),
+  Alvo = c("100", "0", "I", "recupera a composicao"),
+  Desvio_medido = c(fmt(max(abs(rowSums(comp@composition) - 100)), 12),
+                    fmt(max(abs(rowSums(clr))), 12),
+                    fmt(max(abs(crossprod(as.matrix(B)) - diag(ncol(as.matrix(B))))), 12),
+                    fmt(max(abs(rowSums(back) - 100)), 12))
+)
+tab(inv, caption = NULL)
+```
+
+## Normas CND, índices e distância de Mahalanobis
+
+```{r}
+nn <- aps_cnd_norms(comp, yield = "yield_t_ha", reference_quantile = 0.75,
+                    basis_method = "helmert")
+ci <- aps_cnd_indices(comp, nn, id = "sample_id")
+dist <- aps_cnd_distance(ci, "mahalanobis")
+status <- aps_cnd_status(ci)
+usar("aps_cnd_norms", x = "AgriComposition", yield = "yield_t_ha",
+     reference_quantile = "0.75", basis_method = "helmert")
+usar("aps_cnd_indices", x = "AgriComposition", norms = "AgriCNDNorms", id = "sample_id")
+usar("aps_cnd_distance", x = "AgriCND", type = "mahalanobis")
+usar("aps_cnd_status", x = "AgriCND")
+cat("Referência:", nn@reference_definition$n_reference, "amostras\n")
+cat("D2 de Mahalanobis: mediana =", fmt(median(dist$distance), 3),
+    "| máximo =", fmt(max(dist$distance), 3), "\n")
+```
+
+```{r}
+#| label: fig-cnd
+#| fig-cap: "Topologia CND em espaço ilr. Os scores das duas primeiras componentes e as cargas das partes mostram quais nutrientes separam as amostras."
+pc <- aps_cnd_pca(comp)
+usar("aps_cnd_pca", x = "AgriComposition")
+sc <- pc$scores
+sc$D2 <- dist$distance[match(rownames(sc), dist$sample_id)]
+ggplot(sc, aes(PC1, PC2, colour = D2)) +
+  geom_point(size = 2, alpha = 0.85) +
+  scale_colour_viridis_c(option = "magma", name = expression(D^2)) +
+  labs(x = paste0("ilr1 (", fmt(100 * summary(pc$prcomp)$importance[2, 1], 1), "%)"),
+       y = paste0("ilr2 (", fmt(100 * summary(pc$prcomp)$importance[2, 2], 1), "%)"),
+       title = "PCA composicional em coordenadas ilr") +
+  theme_minimal(base_size = 11)
+```
+
+## Validação diferencial e comparação DRIS-CND
+
+```{r}
+cul <- aps_cnd_validate(comp)
+usar("aps_cnd_validate", x = "AgriComposition")
+cat("aps_cnd_validate -> classe", class(cul)[1], "| regras:",
+    paste(cul$summary$rule, collapse = ", "), "\n")
+ccmp <- aps_compare_compositions(comp)
+usar("aps_compare_compositions", x = "AgriComposition")
+cat("CLR interno vs compositions: max dif =", format(ccmp$max_abs_difference[1], scientific = TRUE),
+    "| passou:", ccmp$passed[1], "| backend:", ccmp$backend_version[1], "\n")
+
+dr_cheio <- cen$dris$cheio
+d12 <- dr_cheio[1:120, ]
+dnn <- aps_dris_norms(dr_cheio, c("N_pct","P_pct","K_pct","Ca_pct","Mg_pct","S_pct"),
+                      yield = "yield_t_ha")
+didx <- aps_dris(d12, dnn, id = "sample_id", method = "jones")
+dcomp <- aps_cnd_composition(d12, nutrients = c("N_pct","P_pct","K_pct","Ca_pct","Mg_pct","S_pct"),
+                             units = setNames(rep("%", 6),
+                                              c("N_pct","P_pct","K_pct","Ca_pct","Mg_pct","S_pct")))
+dcn <- aps_cnd_norms(dcomp, yield = "yield_t_ha")
+cidx <- aps_cnd_indices(dcomp, dcn, id = "sample_id")
+cmp <- aps_compare_diagnosis(didx, cidx)
+usar("aps_compare_diagnosis", dris = "AgriDRIS", cnd = "AgriCND",
+     sufficiency = "NULL", dris_band = "0", cnd_band = "0")
+cat("Comparação de diagnóstico:", class(cmp)[1], "\n")
+tab(utils::head(as.data.frame(cmp@agreement), 6),
+    caption = "Acordo entre os diagnósticos DRIS e CND sobre as mesmas 120 amostras.")
+```
+
+## Bootstrap composicional
+
+```{r}
+boot <- aps_cnd_bootstrap(nn, comp, id = "sample_id", B = 25)
+usar("aps_cnd_bootstrap", norms = "AgriCNDNorms", newdata = "AgriComposition",
+     id = "sample_id", B = "25", conf = "0.95")
+cat("Bootstrap CND com B =", boot@B, "| intervalos:", class(boot@intervals)[1], "\n")
+```
+
+::: {.callout-tip}
+## Decisão do capítulo
+
+**Decisão.** Tratar zero como erro explícito, declarar o método de substituição
+e reportar CND em geometria ilr com resíduo, não em porcentagens cruas.
+
+**Evidência.** O default recusou o zero (`r rotulo_captura(cap)`); o pseudocount
+explícito devolveu mínimo `r fmt(min(z@composition), 6)`; os invariantes
+`rowSums(clr)`, `B'B = I` e o round-trip ilr ficaram dentro de
+`r fmt(max(abs(rowSums(clr))), 10)`; a comparação com `compositions` teve
+desvio de `r format(ccmp$max_abs_difference[1], scientific = TRUE)`.
+:::
+
+```{r registrar-09, include=FALSE}
+salvar_uso("09")
+decidir("09", "Exigir metodo de substituicao de zero explicito",
+        "Substituir zero em silencio altera a composicao sem registro.",
+        rotulo_captura(cap))
+decidir("09", "Calcular D2 em geometria ilr (nao em clr singular)",
+        "A covariancia clr e singular; ilr tem D-1 coordenadas nao redundantes.",
+        paste0("max|rowSums(clr)| = ", fmt(max(abs(rowSums(clr))), 10)))
+salvar_decisoes("09")
+```
+
