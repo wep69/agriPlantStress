@@ -1,7 +1,0 @@
-field,DESCRIPTION,CITATION.cff,codemeta.json,inst/CITATION,status
-package_name,agriPlantStress,agriPlantStress,agriPlantStress,agriPlantStress,PASS
-version,1.0.0,1.0.0,1.0.0,1.0.0,PASS
-release_date,2026-09-02,2026-09-02,2026-09-02,2026,PASS
-license,MIT + file LICENSE,MIT,MIT SPDX URL,Manual citation,PASS
-creator,Walter Esfrain Pereira,Walter Esfrain Pereira,Walter Esfrain Pereira,Walter Esfrain Pereira,PASS
-ORCID,0000-0003-1085-0191,0000-0003-1085-0191,0000-0003-1085-0191,not represented,PASS
