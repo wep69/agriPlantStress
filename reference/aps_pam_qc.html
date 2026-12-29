@@ -17,7 +17,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">agriPlantStress</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.0.0</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.1.0</span>
       </span>
     </div>
 
@@ -143,6 +143,26 @@
     <p>An <code>aps_qc</code>.</p>
     </div>
 
+    <div id="ref-examples">
+    <h2>Examples</h2>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="aps_demo_data.html">aps_demo_data</a></span><span class="op">(</span><span class="st">"pam"</span><span class="op">)</span>, <span class="fl">5</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="aps_pam.html">aps_pam</a></span><span class="op">(</span><span class="va">d</span>, PAR <span class="op">=</span> <span class="st">"PAR"</span>, absorptance <span class="op">=</span> <span class="fl">0.84</span>, psii_fraction <span class="op">=</span> <span class="fl">0.5</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">aps_pam_qc</span><span class="op">(</span><span class="va">x</span>, dark_adapt_min <span class="op">=</span> <span class="fl">30</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;aps_qc&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   rows: 5</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   flagged rows: 0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                        rule n_flagged</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>              Fo_nonpositive         0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>             Fm_not_above_Fo         0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>            Fmp_not_above_Fs         0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       light_order_violation         0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     FvFm_outside_math_range         0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  PhiPSII_outside_math_range         0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                NPQ_negative         0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       qP_outside_math_range         0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       qL_outside_math_range         0</span>
+</code></pre></div>
+    </div>
   </div>
   <div class="col-md-3 hidden-xs hidden-sm" id="pkgdown-sidebar">
     <nav id="toc" data-toggle="toc" class="sticky-top"><h2 data-toc-skip>Contents</h2>

@@ -17,7 +17,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">agriPlantStress</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.0.0</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.1.0</span>
       </span>
     </div>
 
@@ -190,6 +190,50 @@
     <p>AgriSalinity, numeric/factor, aps_qc or data frame.</p>
     </div>
 
+    <div id="ref-examples">
+    <h2>Examples</h2>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>EC <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">4</span>, <span class="fl">8</span><span class="op">)</span>, Na <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.1</span>, <span class="fl">0.5</span>, <span class="fl">1.0</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>                K <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">1.8</span>, <span class="fl">1.5</span><span class="op">)</span>, Cl <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.2</span>, <span class="fl">0.8</span>, <span class="fl">1.6</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>                biomass <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">8</span>, <span class="fl">5</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>                treatment <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"control"</span>, <span class="st">"salinity"</span>, <span class="st">"salinity"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu">aps_salinity</span><span class="op">(</span><span class="va">d</span>, EC <span class="op">=</span> <span class="st">"EC"</span>, Na <span class="op">=</span> <span class="st">"Na"</span>, K <span class="op">=</span> <span class="st">"K"</span>, Cl <span class="op">=</span> <span class="st">"Cl"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">aps_na_k</span><span class="op">(</span>Na <span class="op">=</span> <span class="va">d</span><span class="op">$</span><span class="va">Na</span>, K <span class="op">=</span> <span class="va">d</span><span class="op">$</span><span class="va">K</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.0500000 0.2777778 0.6666667</span>
+<span class="r-in"><span><span class="fu">aps_salinity_classify</span><span class="op">(</span><span class="va">x</span>, breaks <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">2</span>, <span class="fl">6</span>, <span class="cn">Inf</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>                      labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"low"</span>, <span class="st">"moderate"</span>, <span class="st">"high"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] low      moderate high    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Levels: low &lt; moderate &lt; high</span>
+<span class="r-in"><span><span class="fu">aps_salinity_qc</span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;aps_qc&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   rows: 3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   flagged rows: 0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>          rule n_flagged</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   EC_negative         0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  EC_nonfinite         0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Na_negative         0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  Na_nonfinite         0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    K_negative         0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   K_nonfinite         0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Cl_negative         0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  Cl_nonfinite         0</span>
+<span class="r-in"><span><span class="fu">aps_salinity_summary</span><span class="op">(</span><span class="va">x</span>, response <span class="op">=</span> <span class="st">"biomass"</span>, group <span class="op">=</span> <span class="st">"treatment"</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    treatment variable n       mean        sd     median</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1    control       EC 1  1.0000000        NA  1.0000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2    control       Na 1  0.1000000        NA  0.1000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3    control        K 1  2.0000000        NA  2.0000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4    control       Cl 1  0.2000000        NA  0.2000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5    control     Na_K 1  0.0500000        NA  0.0500000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6    control     K_Na 1 20.0000000        NA 20.0000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7    control  biomass 1 10.0000000        NA 10.0000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8   salinity       EC 2  6.0000000 2.8284271  6.0000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9   salinity       Na 2  0.7500000 0.3535534  0.7500000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10  salinity        K 2  1.6500000 0.2121320  1.6500000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11  salinity       Cl 2  1.2000000 0.5656854  1.2000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12  salinity     Na_K 2  0.4722222 0.2749860  0.4722222</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13  salinity     K_Na 2  2.5500000 1.4849242  2.5500000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14  salinity  biomass 2  6.5000000 2.1213203  6.5000000</span>
+</code></pre></div>
+    </div>
   </div>
   <div class="col-md-3 hidden-xs hidden-sm" id="pkgdown-sidebar">
     <nav id="toc" data-toggle="toc" class="sticky-top"><h2 data-toc-skip>Contents</h2>

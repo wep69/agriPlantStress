@@ -17,7 +17,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">agriPlantStress</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.0.0</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.1.0</span>
       </span>
     </div>
 
@@ -195,6 +195,33 @@
     <p>Savitzky-Golay requires optional prospectr; hyperSpec conversion requires optional hyperSpec.</p>
     </div>
 
+    <div id="ref-examples">
+    <h2>Examples</h2>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="aps_demo_data.html">aps_demo_data</a></span><span class="op">(</span><span class="st">"spectra"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="va">d</span><span class="op">[</span><span class="va">d</span><span class="op">$</span><span class="va">sample_id</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">d</span><span class="op">$</span><span class="va">sample_id</span><span class="op">)</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">]</span>, <span class="op">]</span></span></span>
+<span class="r-in"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu">aps_spectrum</span><span class="op">(</span><span class="va">d</span>, id <span class="op">=</span> <span class="st">"sample_id"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/dim.html" class="external-link">dim</a></span><span class="op">(</span><span class="va">x</span><span class="op">@</span><span class="va">spectra</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1]   2 121</span>
+<span class="r-in"><span><span class="fu">aps_spectral_qc</span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;aps_qc&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   rows: 2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   flagged rows: 0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                          rule n_flagged</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                     nonfinite         0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>           outside_reflectance         0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  irregular_wavelength_spacing         0</span>
+<span class="r-in"><span><span class="va">snv</span> <span class="op">&lt;-</span> <span class="fu">aps_spectral_preprocess</span><span class="op">(</span><span class="va">x</span>, method <span class="op">=</span> <span class="st">"snv"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/dim.html" class="external-link">dim</a></span><span class="op">(</span><span class="va">snv</span><span class="op">@</span><span class="va">spectra</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1]   2 121</span>
+<span class="r-in"><span><span class="va">rs</span> <span class="op">&lt;-</span> <span class="fu">aps_spectral_resample</span><span class="op">(</span><span class="va">x</span>, wavelengths <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fl">450</span>, <span class="fl">900</span>, by <span class="op">=</span> <span class="fl">50</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">rs</span><span class="op">@</span><span class="va">wavelengths</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [1] 450 500 550 600 650 700 750 800 850 900</span>
+<span class="r-in"><span><span class="co">## Optional hyperSpec backend (Suggests):</span></span></span>
+<span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"hyperSpec"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span></span>
+<span class="r-in"><span>  <span class="fu">aps_as_hyperSpec</span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="op">}</span></span></span>
+</code></pre></div>
+    </div>
   </div>
   <div class="col-md-3 hidden-xs hidden-sm" id="pkgdown-sidebar">
     <nav id="toc" data-toggle="toc" class="sticky-top"><h2 data-toc-skip>Contents</h2>

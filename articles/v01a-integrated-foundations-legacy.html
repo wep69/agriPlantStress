@@ -32,7 +32,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">agriPlantStress</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.0.0</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.1.0</span>
       </span>
     </div>
 
@@ -137,7 +137,7 @@ experiments</h1>
 Pereira and Magali Haidee Pereira Martinez</h4>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/wep69/agriPlantStress/blob/main/vignettes/v01a-integrated-foundations-legacy.Rmd" class="external-link"><code>vignettes/v01a-integrated-foundations-legacy.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/wep69/agriPlantStress/blob/HEAD/vignettes/v01a-integrated-foundations-legacy.Rmd" class="external-link"><code>vignettes/v01a-integrated-foundations-legacy.Rmd</code></a></small>
       <div class="hidden name"><code>v01a-integrated-foundations-legacy.Rmd</code></div>
 
     </div>
@@ -199,11 +199,11 @@ tagged plants are measured repeatedly.</p>
 <span><span class="co">#&gt;  @ blocks           : chr "block"</span></span>
 <span><span class="co">#&gt;  @ subjects         : chr "plant_id"</span></span>
 <span><span class="co">#&gt;  @ time             : chr "day"</span></span>
-<span><span class="co">#&gt;  @ hierarchy        :List of 1</span></span>
+<span><span class="co">#&gt;  @ hierarchy        : List of 1</span></span>
 <span><span class="co">#&gt;  .. $ block: chr "plant_id"</span></span>
 <span><span class="co">#&gt;  @ experimental_unit: chr "plant_id"</span></span>
-<span><span class="co">#&gt;  @ metadata         :List of 1</span></span>
-<span><span class="co">#&gt;  .. $ created_at: chr "2026-09-19T14:11:17+0000"</span></span></code></pre></div>
+<span><span class="co">#&gt;  @ metadata         : List of 1</span></span>
+<span><span class="co">#&gt;  .. $ created_at: chr "2026-12-29T16:17:24+0000"</span></span></code></pre></div>
 <p>The <code>experimental_unit</code> field has a statistical meaning.
 It does not mean “the smallest row in the data set”. If three SPAD
 readings are taken on one leaf, the three readings are technical or
@@ -455,7 +455,7 @@ or a reference procedure. Calibration has its own object.</p>
 <span><span class="co">#&gt;  .. @ serial          : chr "DEMO-NOT-A-REAL-SERIAL"</span></span>
 <span><span class="co">#&gt;  .. @ firmware        : chr ""</span></span>
 <span><span class="co">#&gt;  .. @ calibration_date: NULL</span></span>
-<span><span class="co">#&gt;  .. @ metadata        :List of 2</span></span>
+<span><span class="co">#&gt;  .. @ metadata        : List of 2</span></span>
 <span><span class="co">#&gt;  .. .. $ location : chr "greenhouse"</span></span>
 <span><span class="co">#&gt;  .. .. $ lifecycle: chr "stable"</span></span>
 <span><span class="co">#&gt;  @ date        : Date[1:1], format: "2026-09-01"</span></span>
@@ -463,8 +463,8 @@ or a reference procedure. Calibration has its own object.</p>
 <span><span class="co">#&gt;  @ reference   : chr "project internal reference protocol"</span></span>
 <span><span class="co">#&gt;  @ coefficients: NULL</span></span>
 <span><span class="co">#&gt;  @ pass        : logi TRUE</span></span>
-<span><span class="co">#&gt;  @ metadata    :List of 1</span></span>
-<span><span class="co">#&gt;  .. $ recorded_at: chr "2026-09-19T14:11:18+0000"</span></span></code></pre></div>
+<span><span class="co">#&gt;  @ metadata    : List of 1</span></span>
+<span><span class="co">#&gt;  .. $ recorded_at: chr "2026-12-29T16:17:24+0000"</span></span></code></pre></div>
 <p>Later releases will expand this concept for reflectance white/dark
 references, thermal radiometry, spectral transfer, and
 instrument-specific calibration models.</p>
@@ -486,7 +486,7 @@ subject identity, and direct-versus-derived status.</p>
 <span><span class="op">)</span></span>
 <span><span class="va">m</span></span>
 <span><span class="co">#&gt; &lt;agriPlantStress::AgriMeasurement&gt;</span></span>
-<span><span class="co">#&gt;  @ data      :'data.frame':  720 obs. of  3 variables:</span></span>
+<span><span class="co">#&gt;  @ data      : 'data.frame': 720 obs. of  3 variables:</span></span>
 <span><span class="co">#&gt;  .. $ plant_id: chr  "P001" "P001" "P001" "P001" ...</span></span>
 <span><span class="co">#&gt;  .. $ day     : int  0 4 8 12 16 20 0 4 8 12 ...</span></span>
 <span><span class="co">#&gt;  .. $ SPAD    : num  46.7 47 46.9 46.3 48.5 ...</span></span>
@@ -498,7 +498,7 @@ subject identity, and direct-versus-derived status.</p>
 <span><span class="co">#&gt;  .. @ serial          : chr "DEMO-NOT-A-REAL-SERIAL"</span></span>
 <span><span class="co">#&gt;  .. @ firmware        : chr ""</span></span>
 <span><span class="co">#&gt;  .. @ calibration_date: NULL</span></span>
-<span><span class="co">#&gt;  .. @ metadata        :List of 2</span></span>
+<span><span class="co">#&gt;  .. @ metadata        : List of 2</span></span>
 <span><span class="co">#&gt;  .. .. $ location : chr "greenhouse"</span></span>
 <span><span class="co">#&gt;  .. .. $ lifecycle: chr "stable"</span></span>
 <span><span class="co">#&gt;  @ protocol  : &lt;agriPlantStress::AgriProtocol&gt;</span></span>
@@ -510,28 +510,28 @@ subject identity, and direct-versus-derived status.</p>
 <span><span class="co">#&gt;  .. .. @ serial          : chr "DEMO-NOT-A-REAL-SERIAL"</span></span>
 <span><span class="co">#&gt;  .. .. @ firmware        : chr ""</span></span>
 <span><span class="co">#&gt;  .. .. @ calibration_date: NULL</span></span>
-<span><span class="co">#&gt;  .. .. @ metadata        :List of 2</span></span>
+<span><span class="co">#&gt;  .. .. @ metadata        : List of 2</span></span>
 <span><span class="co">#&gt;  .. .. .. $ location : chr "greenhouse"</span></span>
 <span><span class="co">#&gt;  .. .. .. $ lifecycle: chr "stable"</span></span>
 <span><span class="co">#&gt;  .. @ protocol_id: chr "SPAD-3READINGS-MIDDLE-LEAF"</span></span>
-<span><span class="co">#&gt;  .. @ settings   :List of 3</span></span>
+<span><span class="co">#&gt;  .. @ settings   : List of 3</span></span>
 <span><span class="co">#&gt;  .. .. $ readings_per_leaf : num 3</span></span>
 <span><span class="co">#&gt;  .. .. $ avoid_midrib      : logi TRUE</span></span>
 <span><span class="co">#&gt;  .. .. $ same_leaf_position: logi TRUE</span></span>
 <span><span class="co">#&gt;  .. @ adaptation : NULL</span></span>
 <span><span class="co">#&gt;  .. @ operator   : chr "operator_A"</span></span>
-<span><span class="co">#&gt;  .. @ metadata   :List of 1</span></span>
-<span><span class="co">#&gt;  .. .. $ created_at: chr "2026-09-19T14:11:17+0000"</span></span>
-<span><span class="co">#&gt;  @ unit      :List of 1</span></span>
+<span><span class="co">#&gt;  .. @ metadata   : List of 1</span></span>
+<span><span class="co">#&gt;  .. .. $ created_at: chr "2026-12-29T16:17:24+0000"</span></span>
+<span><span class="co">#&gt;  @ unit      : List of 1</span></span>
 <span><span class="co">#&gt;  .. $ SPAD: chr "index"</span></span>
 <span><span class="co">#&gt;  @ timestamp : NULL</span></span>
 <span><span class="co">#&gt;  @ subject_id: chr [1:720] "P001" "P001" "P001" "P001" "P001" "P001" "P002" "P002" ...</span></span>
 <span><span class="co">#&gt;  @ derived   : logi FALSE</span></span>
-<span><span class="co">#&gt;  @ provenance:List of 5</span></span>
+<span><span class="co">#&gt;  @ provenance: List of 5</span></span>
 <span><span class="co">#&gt;  .. $ source         : chr "measurement"</span></span>
-<span><span class="co">#&gt;  .. $ created_at     : chr "2026-09-19T14:11:18+0000"</span></span>
-<span><span class="co">#&gt;  .. $ package_version: chr "1.0.0"</span></span>
-<span><span class="co">#&gt;  .. $ r_version      : chr "4.6.1"</span></span>
+<span><span class="co">#&gt;  .. $ created_at     : chr "2026-12-29T16:17:25+0000"</span></span>
+<span><span class="co">#&gt;  .. $ package_version: chr "1.1.0"</span></span>
+<span><span class="co">#&gt;  .. $ r_version      : chr "4.6.2"</span></span>
 <span><span class="co">#&gt;  .. $ details        : list()</span></span></code></pre></div>
 <p>The <code>derived</code> flag is conceptually important. A direct
 detector reading, a calculated ratio, a fitted parameter, and a
@@ -610,6 +610,10 @@ studied.</p>
 <p>The generic importer is intentionally conservative. It handles common
 tabular formats, applies explicit column mappings, records an MD5 hash,
 and returns an instrument-linked measurement.</p>
+<blockquote>
+<p>Not executed: this chunk reads a file exported by the instrument;
+replace the path with your own export to run it.</p>
+</blockquote>
 <div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">imported</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/aps_import.html">aps_import</a></span><span class="op">(</span></span>
 <span>  <span class="st">"spad_export.csv"</span>,</span>
@@ -692,12 +696,12 @@ pseudoreplication.</p>
 <span><span class="co">#&gt;  .. @ blocks           : chr "block"</span></span>
 <span><span class="co">#&gt;  .. @ subjects         : chr "plant_id"</span></span>
 <span><span class="co">#&gt;  .. @ time             : chr "day"</span></span>
-<span><span class="co">#&gt;  .. @ hierarchy        :List of 1</span></span>
+<span><span class="co">#&gt;  .. @ hierarchy        : List of 1</span></span>
 <span><span class="co">#&gt;  .. .. $ block: chr "plant_id"</span></span>
 <span><span class="co">#&gt;  .. @ experimental_unit: chr "plant_id"</span></span>
-<span><span class="co">#&gt;  .. @ metadata         :List of 1</span></span>
-<span><span class="co">#&gt;  .. .. $ created_at: chr "2026-09-19T14:11:17+0000"</span></span>
-<span><span class="co">#&gt;  @ instruments:List of 5</span></span>
+<span><span class="co">#&gt;  .. @ metadata         : List of 1</span></span>
+<span><span class="co">#&gt;  .. .. $ created_at: chr "2026-12-29T16:17:24+0000"</span></span>
+<span><span class="co">#&gt;  @ instruments: List of 5</span></span>
 <span><span class="co">#&gt;  .. $ : &lt;agriPlantStress::AgriInstrument&gt;</span></span>
 <span><span class="co">#&gt;  ..  ..@ type            : chr "chlorophyll_meter"</span></span>
 <span><span class="co">#&gt;  ..  ..@ profile         : chr "generic_spad"</span></span>
@@ -706,7 +710,7 @@ pseudoreplication.</p>
 <span><span class="co">#&gt;  ..  ..@ serial          : chr "DEMO-NOT-A-REAL-SERIAL"</span></span>
 <span><span class="co">#&gt;  ..  ..@ firmware        : chr ""</span></span>
 <span><span class="co">#&gt;  ..  ..@ calibration_date: NULL</span></span>
-<span><span class="co">#&gt;  ..  ..@ metadata        :List of 2</span></span>
+<span><span class="co">#&gt;  ..  ..@ metadata        : List of 2</span></span>
 <span><span class="co">#&gt;  .. .. .. $ location : chr "greenhouse"</span></span>
 <span><span class="co">#&gt;  .. .. .. $ lifecycle: chr "stable"</span></span>
 <span><span class="co">#&gt;  .. $ : &lt;agriPlantStress::AgriInstrument&gt;</span></span>
@@ -717,7 +721,7 @@ pseudoreplication.</p>
 <span><span class="co">#&gt;  ..  ..@ serial          : chr ""</span></span>
 <span><span class="co">#&gt;  ..  ..@ firmware        : chr ""</span></span>
 <span><span class="co">#&gt;  ..  ..@ calibration_date: NULL</span></span>
-<span><span class="co">#&gt;  ..  ..@ metadata        :List of 1</span></span>
+<span><span class="co">#&gt;  ..  ..@ metadata        : List of 1</span></span>
 <span><span class="co">#&gt;  .. .. .. $ lifecycle: chr "stable"</span></span>
 <span><span class="co">#&gt;  .. $ : &lt;agriPlantStress::AgriInstrument&gt;</span></span>
 <span><span class="co">#&gt;  ..  ..@ type            : chr "irga"</span></span>
@@ -727,7 +731,7 @@ pseudoreplication.</p>
 <span><span class="co">#&gt;  ..  ..@ serial          : chr ""</span></span>
 <span><span class="co">#&gt;  ..  ..@ firmware        : chr ""</span></span>
 <span><span class="co">#&gt;  ..  ..@ calibration_date: NULL</span></span>
-<span><span class="co">#&gt;  ..  ..@ metadata        :List of 1</span></span>
+<span><span class="co">#&gt;  ..  ..@ metadata        : List of 1</span></span>
 <span><span class="co">#&gt;  .. .. .. $ lifecycle: chr "stable"</span></span>
 <span><span class="co">#&gt;  .. $ : &lt;agriPlantStress::AgriInstrument&gt;</span></span>
 <span><span class="co">#&gt;  ..  ..@ type            : chr "thermal_camera"</span></span>
@@ -737,7 +741,7 @@ pseudoreplication.</p>
 <span><span class="co">#&gt;  ..  ..@ serial          : chr ""</span></span>
 <span><span class="co">#&gt;  ..  ..@ firmware        : chr ""</span></span>
 <span><span class="co">#&gt;  ..  ..@ calibration_date: NULL</span></span>
-<span><span class="co">#&gt;  ..  ..@ metadata        :List of 1</span></span>
+<span><span class="co">#&gt;  ..  ..@ metadata        : List of 1</span></span>
 <span><span class="co">#&gt;  .. .. .. $ lifecycle: chr "stable"</span></span>
 <span><span class="co">#&gt;  .. $ : &lt;agriPlantStress::AgriInstrument&gt;</span></span>
 <span><span class="co">#&gt;  ..  ..@ type            : chr "pressure_chamber"</span></span>
@@ -747,9 +751,9 @@ pseudoreplication.</p>
 <span><span class="co">#&gt;  ..  ..@ serial          : chr ""</span></span>
 <span><span class="co">#&gt;  ..  ..@ firmware        : chr ""</span></span>
 <span><span class="co">#&gt;  ..  ..@ calibration_date: NULL</span></span>
-<span><span class="co">#&gt;  ..  ..@ metadata        :List of 1</span></span>
+<span><span class="co">#&gt;  ..  ..@ metadata        : List of 1</span></span>
 <span><span class="co">#&gt;  .. .. .. $ lifecycle: chr "stable"</span></span>
-<span><span class="co">#&gt;  @ analysis   :List of 2</span></span>
+<span><span class="co">#&gt;  @ analysis   : List of 2</span></span>
 <span><span class="co">#&gt;  .. $ repeated_measures: logi TRUE</span></span>
 <span><span class="co">#&gt;  .. $ future_modules   : chr [1:3] "early warning" "sensor fusion" "DRIS/CND"</span></span>
 <span><span class="co">#&gt;  @ notes      : chr(0)</span></span></code></pre></div>
@@ -878,7 +882,7 @@ New Applications.”</span> <em>Journal of Experimental Botany</em> 64
 (13): 3983–98. <a href="https://doi.org/10.1093/jxb/ert208" class="external-link">https://doi.org/10.1093/jxb/ert208</a>.
 </div>
 <div id="ref-ParentDafir1992" class="csl-entry">
-Parent, L ’eon- ’Etienne, and M. Dafir. 1992. <span>“A Theoretical
+Parent, L. ’eon-. ’Etienne, and M. Dafir. 1992. <span>“A Theoretical
 Concept of Compositional Nutrient Diagnosis.”</span> <em>Journal of the
 American Society for Horticultural Science</em> 117 (2): 239–42. <a href="https://doi.org/10.21273/JASHS.117.2.239" class="external-link">https://doi.org/10.21273/JASHS.117.2.239</a>.
 </div>

@@ -17,7 +17,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">agriPlantStress</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.0.0</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.1.0</span>
       </span>
     </div>
 
@@ -123,7 +123,7 @@
 <span>  seed <span class="op">=</span> <span class="fl">123</span><span class="op">)</span></span>
 <span><span class="fu">aps_split_data</span><span class="op">(</span><span class="va">x</span>, set <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"train"</span>,<span class="st">"calibration"</span>,<span class="st">"test"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu">aps_leakage_check</span><span class="op">(</span><span class="va">x</span>, id_cols <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span>
-<span><span class="fu">aps_folds</span><span class="op">(</span><span class="va">data</span>, v <span class="op">=</span> <span class="fl">5</span>, id_cols <span class="op">=</span> <span class="cn">NULL</span>, time_col <span class="op">=</span> <span class="cn">NULL</span>, seed <span class="op">=</span> <span class="fl">123</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu">aps_folds</span><span class="op">(</span><span class="va">data</span>, v <span class="op">=</span> <span class="fl">5</span>, id_cols <span class="op">=</span> <span class="cn">NULL</span>, time_col <span class="op">=</span> <span class="cn">NULL</span>, seed <span class="op">=</span> <span class="fl">123</span>, embargo <span class="op">=</span> <span class="fl">0L</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div id="arguments">
@@ -172,6 +172,9 @@
 <dt id="arg-v">v<a class="anchor" aria-label="anchor" href="#arg-v"></a></dt>
 <dd><p>Number of folds.</p></dd>
 
+<dt id="arg-embargo">embargo<a class="anchor" aria-label="anchor" href="#arg-embargo"></a></dt>
+<dd><p>Unique-time periods after each temporal validation block marked fold 0 (excluded).</p></dd>
+
 </dl></div>
     <div id="value">
     <h2>Value</h2>
@@ -179,9 +182,35 @@
     </div>
     <div id="details">
     <h2>Details</h2>
-    <p>Biological grouping IDs should be used whenever rows are repeated measures, spectra, pixels or technical replicates.</p>
+    <p>Temporal folds are contiguous blocks over unique times. External labels are case-insensitive; unknown labels and empty sets error. Biological grouping IDs should be used whenever rows are repeated measures, spectra, pixels or technical replicates.</p>
     </div>
 
+    <div id="ref-examples">
+    <h2>Examples</h2>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>id <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">20</span>, each <span class="op">=</span> <span class="fl">2</span><span class="op">)</span>, y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">40</span><span class="op">)</span>, x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">40</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">s</span> <span class="op">&lt;-</span> <span class="fu">aps_split</span><span class="op">(</span><span class="va">d</span>, method <span class="op">=</span> <span class="st">"group"</span>, id_cols <span class="op">=</span> <span class="st">"id"</span>, seed <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu">aps_split_data</span><span class="op">(</span><span class="va">s</span>, <span class="st">"train"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   id          y          x</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1  1 -0.6264538 -0.1645236</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2  1  0.1836433 -0.2533617</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3  2 -0.8356286  0.6969634</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4  2  1.5952808  0.5566632</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5  3  0.3295078 -0.6887557</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6  3 -0.8204684 -0.7074952</span>
+<span class="r-in"><span><span class="fu">aps_leakage_check</span><span class="op">(</span><span class="va">s</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>           check overlap passed</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 group_overlap       0   TRUE</span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu">aps_folds</span><span class="op">(</span><span class="va">d</span>, v <span class="op">=</span> <span class="fl">4</span>, id_cols <span class="op">=</span> <span class="st">"id"</span>, seed <span class="op">=</span> <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   row fold</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1   1    3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2   2    3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3   3    4</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4   4    4</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5   5    2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6   6    2</span>
+</code></pre></div>
+    </div>
   </div>
   <div class="col-md-3 hidden-xs hidden-sm" id="pkgdown-sidebar">
     <nav id="toc" data-toggle="toc" class="sticky-top"><h2 data-toc-skip>Contents</h2>

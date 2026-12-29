@@ -32,7 +32,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">agriPlantStress</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.0.0</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.1.0</span>
       </span>
     </div>
 
@@ -135,7 +135,7 @@
 crop-stress diagnosis</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/wep69/agriPlantStress/blob/main/vignettes/v16-ml-validation.Rmd" class="external-link"><code>vignettes/v16-ml-validation.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/wep69/agriPlantStress/blob/HEAD/vignettes/v16-ml-validation.Rmd" class="external-link"><code>vignettes/v16-ml-validation.Rmd</code></a></small>
       <div class="hidden name"><code>v16-ml-validation.Rmd</code></div>
 
     </div>
@@ -256,6 +256,10 @@ model.</p>
 <h2 id="hyperparameter-tuning">Hyperparameter tuning<a class="anchor" aria-label="anchor" href="#hyperparameter-tuning"></a>
 </h2>
 <p>Tree/boosting engines can be tuned while keeping groups together:</p>
+<blockquote>
+<p>Executed only when the optional <code>ranger</code> engine is
+installed.</p>
+</blockquote>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">grid</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/expand.grid.html" class="external-link">expand.grid</a></span><span class="op">(</span></span>
 <span> num.trees<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">300</span>,<span class="fl">600</span><span class="op">)</span>,</span>

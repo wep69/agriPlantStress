@@ -32,7 +32,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">agriPlantStress</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.0.0</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.1.0</span>
       </span>
     </div>
 
@@ -135,7 +135,7 @@
 import, and quality control</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/wep69/agriPlantStress/blob/main/vignettes/v02-instruments-qc.Rmd" class="external-link"><code>vignettes/v02-instruments-qc.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/wep69/agriPlantStress/blob/HEAD/vignettes/v02-instruments-qc.Rmd" class="external-link"><code>vignettes/v02-instruments-qc.Rmd</code></a></small>
       <div class="hidden name"><code>v02-instruments-qc.Rmd</code></div>
 
     </div>
@@ -362,6 +362,10 @@ universal FLIR calibration procedure.</p>
 </h2>
 <p>A stable importer must not guess column meaning aggressively. The
 user supplies a profile and can supply an explicit mapping.</p>
+<blockquote>
+<p>Not executed: this chunk reads a file exported by the instrument;
+replace the path with your own export to run it.</p>
+</blockquote>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">m</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/aps_import.html">aps_import</a></span><span class="op">(</span></span>
 <span>  <span class="st">"export.csv"</span>,</span>
@@ -434,25 +438,25 @@ deliberately returns measurement values unchanged.</p>
 <div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/aps_doctor.html">aps_doctor</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="co">#&gt; &lt;aps_doctor&gt;</span></span>
-<span><span class="co">#&gt;            component   ok</span></span>
-<span><span class="co">#&gt;           R &gt;= 4.3.0 TRUE</span></span>
-<span><span class="co">#&gt;          S7 &gt;= 0.2.2 TRUE</span></span>
-<span><span class="co">#&gt;          demo assets TRUE</span></span>
-<span><span class="co">#&gt;  instrument registry TRUE</span></span>
-<span><span class="co">#&gt;      optional:readxl TRUE</span></span>
-<span><span class="co">#&gt;       optional:units TRUE</span></span>
-<span><span class="co">#&gt;      optional:tibble TRUE</span></span>
-<span><span class="co">#&gt;       optional:knitr TRUE</span></span>
-<span><span class="co">#&gt;   optional:rmarkdown TRUE</span></span>
-<span><span class="co">#&gt;    optional:testthat TRUE</span></span>
-<span><span class="co">#&gt;  specialist backends TRUE</span></span>
+<span><span class="co">#&gt;            component    ok</span></span>
+<span><span class="co">#&gt;           R &gt;= 4.3.0  TRUE</span></span>
+<span><span class="co">#&gt;          S7 &gt;= 0.2.2  TRUE</span></span>
+<span><span class="co">#&gt;          demo assets  TRUE</span></span>
+<span><span class="co">#&gt;  instrument registry  TRUE</span></span>
+<span><span class="co">#&gt;      optional:readxl  TRUE</span></span>
+<span><span class="co">#&gt;       optional:units FALSE</span></span>
+<span><span class="co">#&gt;      optional:tibble  TRUE</span></span>
+<span><span class="co">#&gt;       optional:knitr  TRUE</span></span>
+<span><span class="co">#&gt;   optional:rmarkdown  TRUE</span></span>
+<span><span class="co">#&gt;    optional:testthat  TRUE</span></span>
+<span><span class="co">#&gt;  specialist backends  TRUE</span></span>
 <span><span class="co">#&gt;                                                                  detail</span></span>
-<span><span class="co">#&gt;                                                                   4.6.1</span></span>
-<span><span class="co">#&gt;                                                                   0.2.2</span></span>
-<span><span class="co">#&gt;            /home/runner/work/_temp/Library/agriPlantStress/extdata/demo</span></span>
-<span><span class="co">#&gt;                                                  18 registered profiles</span></span>
-<span><span class="co">#&gt;                                                                 1.5.0.1</span></span>
+<span><span class="co">#&gt;                                                                   4.6.2</span></span>
 <span><span class="co">#&gt;                                                                   1.0.1</span></span>
+<span><span class="co">#&gt;                               /tmp/aps-lib/agriPlantStress/extdata/demo</span></span>
+<span><span class="co">#&gt;                                                  18 registered profiles</span></span>
+<span><span class="co">#&gt;                                                                   1.6.0</span></span>
+<span><span class="co">#&gt;                                                           not installed</span></span>
 <span><span class="co">#&gt;                                                                   3.3.1</span></span>
 <span><span class="co">#&gt;                                                                    1.52</span></span>
 <span><span class="co">#&gt;                                                                    2.32</span></span>

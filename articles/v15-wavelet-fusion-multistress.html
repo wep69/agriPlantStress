@@ -32,7 +32,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">agriPlantStress</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.0.0</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.1.0</span>
       </span>
     </div>
 
@@ -135,7 +135,7 @@
 multistress fingerprints</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/wep69/agriPlantStress/blob/main/vignettes/v15-wavelet-fusion-multistress.Rmd" class="external-link"><code>vignettes/v15-wavelet-fusion-multistress.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/wep69/agriPlantStress/blob/HEAD/vignettes/v15-wavelet-fusion-multistress.Rmd" class="external-link"><code>vignettes/v15-wavelet-fusion-multistress.Rmd</code></a></small>
       <div class="hidden name"><code>v15-wavelet-fusion-multistress.Rmd</code></div>
 
     </div>
@@ -183,7 +183,7 @@ regression tests.</p>
 <span><span class="co">#&gt; 6 0.005183943 0.005120076 0.06199026</span></span></code></pre></div>
 <p>For zero padding, the package tests Parseval-type energy
 equality:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><msub><mi>x</mi><mrow><mi>p</mi><mi>a</mi><mi>d</mi></mrow></msub><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo>=</mo><msub><mi>E</mi><mi>A</mi></msub><mo>+</mo><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>E</mi><msub><mi>D</mi><mi>j</mi></msub></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false" form="postfix">‖</mo><msub><mi>x</mi><mrow><mi>p</mi><mi>a</mi><mi>d</mi></mrow></msub><msup><mo stretchy="false" form="postfix">‖</mo><mn>2</mn></msup><mo>=</mo><msub><mi>E</mi><mi>A</mi></msub><mo>+</mo><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>E</mi><msub><mi>D</mi><mi>j</mi></msub></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
 \|x_{pad}\|^2 = E_A + \sum_j E_{D_j}.
 </annotation></semantics></math></p>
 <p>Relative detail energies and wavelet entropy are also returned.</p>
@@ -194,8 +194,54 @@ equality:</p>
 <p>The same feature contract applies to OJIP traces and longitudinal
 sensor data:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">wo</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/aps_wave_spectrum.html">aps_wave_ojip</a></span><span class="op">(</span><span class="va">ojip</span>,signal<span class="op">=</span><span class="st">"Ft"</span>,group<span class="op">=</span><span class="st">"trace_id"</span>,time<span class="op">=</span><span class="st">"time_s"</span><span class="op">)</span></span>
-<span><span class="va">wt</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/aps_wave_spectrum.html">aps_wave_time</a></span><span class="op">(</span><span class="va">data</span>,value<span class="op">=</span><span class="st">"SPAD"</span>,time<span class="op">=</span><span class="st">"day"</span>,group<span class="op">=</span><span class="st">"plant_id"</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="va">ojip</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/aps_demo_data.html">aps_demo_data</a></span><span class="op">(</span><span class="st">"ojip"</span><span class="op">)</span></span>
+<span><span class="va">wo</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/aps_wave_spectrum.html">aps_wave_ojip</a></span><span class="op">(</span><span class="va">ojip</span>,signal<span class="op">=</span><span class="st">"fluorescence_a.u."</span>,group<span class="op">=</span><span class="st">"sample_id"</span>,time<span class="op">=</span><span class="st">"time_us"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">wo</span><span class="op">@</span><span class="va">features</span><span class="op">)</span></span>
+<span><span class="co">#&gt;   trace_id     E_D1    E_D2    E_D3     E_D4       E_A   E_total</span></span>
+<span><span class="co">#&gt; 1     O001 13240.11 5863862 3035119 13629127 369633170 392174517</span></span>
+<span><span class="co">#&gt; 2     O002 14982.76 5727159 2971241 13311494 368041206 390066083</span></span>
+<span><span class="co">#&gt; 3     O003 16745.95 5821016 3005193 13553147 373871099 396267201</span></span>
+<span><span class="co">#&gt; 4     O004 16025.82 5752908 2953149 13382230 361835916 383940228</span></span>
+<span><span class="co">#&gt; 5     O005 18115.68 5739675 2892526 13225779 358481028 380357124</span></span>
+<span><span class="co">#&gt; 6     O006 17381.67 5845937 3036830 13597061 372437130 394934339</span></span>
+<span><span class="co">#&gt;   wavelet_entropy original_length padded_length        RE_D1      RE_D2</span></span>
+<span><span class="co">#&gt; 1       0.2733589             150           256 3.376075e-05 0.01495217</span></span>
+<span><span class="co">#&gt; 2       0.2696263             150           256 3.841081e-05 0.01468254</span></span>
+<span><span class="co">#&gt; 3       0.2697844             150           256 4.225924e-05 0.01468962</span></span>
+<span><span class="co">#&gt; 4       0.2736801             150           256 4.174040e-05 0.01498386</span></span>
+<span><span class="co">#&gt; 5       0.2734867             150           256 4.762808e-05 0.01509023</span></span>
+<span><span class="co">#&gt; 6       0.2715305             150           256 4.401155e-05 0.01480230</span></span>
+<span><span class="co">#&gt;         RE_D3      RE_D4</span></span>
+<span><span class="co">#&gt; 1 0.007739204 0.03475271</span></span>
+<span><span class="co">#&gt; 2 0.007617276 0.03412625</span></span>
+<span><span class="co">#&gt; 3 0.007583753 0.03420204</span></span>
+<span><span class="co">#&gt; 4 0.007691688 0.03485498</span></span>
+<span><span class="co">#&gt; 5 0.007604763 0.03477200</span></span>
+<span><span class="co">#&gt; 6 0.007689455 0.03442866</span></span>
+<span><span class="va">ew_demo</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/aps_demo_data.html">aps_demo_data</a></span><span class="op">(</span><span class="st">"early_warning"</span><span class="op">)</span></span>
+<span><span class="va">wt</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/aps_wave_spectrum.html">aps_wave_time</a></span><span class="op">(</span><span class="va">ew_demo</span>,value<span class="op">=</span><span class="st">"SPAD"</span>,time<span class="op">=</span><span class="st">"day"</span>,group<span class="op">=</span><span class="st">"treatment"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">wt</span><span class="op">@</span><span class="va">features</span><span class="op">)</span></span>
+<span><span class="co">#&gt;              group     E_D1     E_D2     E_D3     E_D4      E_A  E_total</span></span>
+<span><span class="co">#&gt; 1            K_def 57.97504 31.93468 26.81943 7177.634 236930.9 244225.3</span></span>
+<span><span class="co">#&gt; 2            N_def 83.29687 50.67209 59.05274 4987.798 204517.7 209698.5</span></span>
+<span><span class="co">#&gt; 3          control 84.34967 56.23518 28.93886 8787.150 256316.3 265272.9</span></span>
+<span><span class="co">#&gt; 4         salinity 88.91729 45.95271 52.97762 6591.254 229651.7 236430.8</span></span>
+<span><span class="co">#&gt; 5 salinity_x_K_def 70.51019 42.54166 37.16373 5976.600 220085.8 226212.7</span></span>
+<span><span class="co">#&gt; 6    water_deficit 94.61502 77.02078 37.01231 7846.692 239768.5 247823.8</span></span>
+<span><span class="co">#&gt;   wavelet_entropy original_length padded_length        RE_D1        RE_D2</span></span>
+<span><span class="co">#&gt; 1       0.1372284             120           128 0.0002373834 0.0001307591</span></span>
+<span><span class="co">#&gt; 2       0.1207500             120           128 0.0003972220 0.0002416425</span></span>
+<span><span class="co">#&gt; 3       0.1514090             120           128 0.0003179731 0.0002119899</span></span>
+<span><span class="co">#&gt; 4       0.1345686             120           128 0.0003760816 0.0001943600</span></span>
+<span><span class="co">#&gt; 5       0.1282769             120           128 0.0003116987 0.0001880605</span></span>
+<span><span class="co">#&gt; 6       0.1481192             120           128 0.0003817834 0.0003107884</span></span>
+<span><span class="co">#&gt;          RE_D3      RE_D4</span></span>
+<span><span class="co">#&gt; 1 0.0001098143 0.02938940</span></span>
+<span><span class="co">#&gt; 2 0.0002816078 0.02378556</span></span>
+<span><span class="co">#&gt; 3 0.0001090909 0.03312494</span></span>
+<span><span class="co">#&gt; 4 0.0002240724 0.02787815</span></span>
+<span><span class="co">#&gt; 5 0.0001642867 0.02642027</span></span>
+<span><span class="co">#&gt; 6 0.0001493493 0.03166238</span></span></code></pre></div>
 <p>This does not replace the physiologically defined OJIP/JIP parameters
 from 0.3.0. Wavelets are a complementary representation.</p>
 </div>

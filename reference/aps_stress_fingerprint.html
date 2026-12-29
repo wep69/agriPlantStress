@@ -17,7 +17,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">agriPlantStress</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.0.0</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.1.0</span>
       </span>
     </div>
 
@@ -170,6 +170,74 @@
     <p>No learned classifier or diagnostic probability is produced.</p>
     </div>
 
+    <div id="ref-examples">
+    <h2>Examples</h2>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>treatment <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"control"</span>, <span class="st">"salinity"</span><span class="op">)</span>, each <span class="op">=</span> <span class="fl">10</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>                SPAD <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">35</span>, <span class="fl">2</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">28</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>                FvFm <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">0.80</span>, <span class="fl">0.02</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">0.72</span>, <span class="fl">0.03</span><span class="op">)</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>                salinity <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="cn">FALSE</span>, <span class="cn">TRUE</span><span class="op">)</span>, each <span class="op">=</span> <span class="fl">10</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">aps_multistress</span><span class="op">(</span><span class="va">d</span>, stress_cols <span class="op">=</span> <span class="st">"salinity"</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    treatment     SPAD      FvFm salinity multistress</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1    control 33.74709 0.8183795    FALSE     control</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2    control 35.36729 0.8156427    FALSE     control</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3    control 33.32874 0.8014913    FALSE     control</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4    control 38.19056 0.7602130    FALSE     control</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5    control 35.65902 0.8123965    FALSE     control</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6    control 33.35906 0.7988774    FALSE     control</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7    control 35.97486 0.7968841    FALSE     control</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8    control 36.47665 0.7705850    FALSE     control</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9    control 36.15156 0.7904370    FALSE     control</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10   control 34.38922 0.8083588    FALSE     control</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11  salinity 31.02356 0.7607604     TRUE    salinity</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12  salinity 28.77969 0.7169164     TRUE    salinity</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13  salinity 26.75752 0.7316301     TRUE    salinity</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14  salinity 23.57060 0.7183858     TRUE    salinity</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15  salinity 30.24986 0.6786882     TRUE    salinity</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16  salinity 27.91013 0.7075502     TRUE    salinity</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17  salinity 27.96762 0.7081713     TRUE    salinity</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 18  salinity 29.88767 0.7182206     TRUE    salinity</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 19  salinity 29.64244 0.7530008     TRUE    salinity</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 20  salinity 29.18780 0.7428953     TRUE    salinity</span>
+<span class="r-in"><span><span class="va">fp</span> <span class="op">&lt;-</span> <span class="fu">aps_stress_fingerprint</span><span class="op">(</span><span class="va">d</span>, stress <span class="op">=</span> <span class="st">"treatment"</span>,</span></span>
+<span class="r-in"><span>                             features <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"SPAD"</span>, <span class="st">"FvFm"</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>                             control <span class="op">=</span> <span class="st">"control"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">fp</span><span class="op">@</span><span class="va">fingerprint</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     stress feature n_stress n_control mean_stress mean_control  difference</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 salinity    SPAD       10        10  28.4976899   35.2644056 -6.76671562</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 salinity    FvFm       10        10   0.7236219    0.7973265 -0.07370463</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      effect</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 -4.334382</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 -3.856427</span>
+<span class="r-in"><span><span class="fu">aps_stress_fingerprint_distance</span><span class="op">(</span><span class="va">fp</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>          salinity</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> salinity        0</span>
+<span class="r-in"><span><span class="fu">aps_stress_severity</span><span class="op">(</span><span class="va">d</span>, features <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"SPAD"</span>, <span class="st">"FvFm"</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>                    reference <span class="op">=</span> <span class="va">d</span><span class="op">$</span><span class="va">treatment</span> <span class="op">==</span> <span class="st">"control"</span>,</span></span>
+<span class="r-in"><span>                    directions <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>SPAD <span class="op">=</span> <span class="op">-</span><span class="fl">1</span>, FvFm <span class="op">=</span> <span class="op">-</span><span class="fl">1</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    sample_id severity_score</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1          1   -0.064822281</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2          2   -0.512126517</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3          3    0.510983098</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4          4    0.033775144</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5          5   -0.520633865</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6          6    0.569654823</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7          7   -0.215963242</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8          8    0.311348290</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9          9   -0.103892114</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10        10   -0.008323336</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11        11    2.314844666</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12        12    4.180515166</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13        13    4.443226709</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14        14    5.810397180</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15        15    4.709759565</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16        16    4.704041773</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17        17    4.669380557</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 18        18    3.791537607</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 19        19    2.960181417</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 20        20    3.370163283</span>
+</code></pre></div>
+    </div>
   </div>
   <div class="col-md-3 hidden-xs hidden-sm" id="pkgdown-sidebar">
     <nav id="toc" data-toggle="toc" class="sticky-top"><h2 data-toc-skip>Contents</h2>

@@ -17,7 +17,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">agriPlantStress</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.0.0</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.1.0</span>
       </span>
     </div>
 
@@ -143,6 +143,30 @@
     <p>An <code>aps_qc</code>.</p>
     </div>
 
+    <div id="ref-examples">
+    <h2>Examples</h2>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="aps_demo_data.html">aps_demo_data</a></span><span class="op">(</span><span class="st">"ojip"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="va">d</span><span class="op">[</span><span class="va">d</span><span class="op">$</span><span class="va">sample_id</span> <span class="op">==</span> <span class="va">d</span><span class="op">$</span><span class="va">sample_id</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>, <span class="op">]</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">d</span><span class="op">)</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">d</span><span class="op">)</span> <span class="op">==</span> <span class="st">"fluorescence_a.u."</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="st">"fluorescence"</span></span></span>
+<span class="r-in"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="aps_ojip.html">aps_ojip</a></span><span class="op">(</span><span class="va">d</span>, time <span class="op">=</span> <span class="st">"time_us"</span>, fluorescence <span class="op">=</span> <span class="st">"fluorescence"</span>,</span></span>
+<span class="r-in"><span>              id <span class="op">=</span> <span class="st">"sample_id"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">aps_ojip_qc</span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;aps_qc&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   rows: 150</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   flagged rows: 0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                          rule n_flagged</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>              nonpositive_time         0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        nonfinite_fluorescence         0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  time_not_strictly_increasing         0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                duplicate_time         0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       insufficient_O_coverage         0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       insufficient_K_coverage         0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       insufficient_J_coverage         0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       insufficient_I_coverage         0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>               Fm_not_above_Fo         0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>          step_order_violation         0</span>
+</code></pre></div>
+    </div>
   </div>
   <div class="col-md-3 hidden-xs hidden-sm" id="pkgdown-sidebar">
     <nav id="toc" data-toggle="toc" class="sticky-top"><h2 data-toc-skip>Contents</h2>

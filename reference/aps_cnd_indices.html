@@ -17,7 +17,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">agriPlantStress</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.0.0</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.1.0</span>
       </span>
     </div>
 
@@ -154,6 +154,52 @@
     <p>CND-r2-all sums squared indices including the residual. Mahalanobis D2 is computed in ilr space.</p>
     </div>
 
+    <div id="ref-examples">
+    <h2>Examples</h2>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="aps_demo_data.html">aps_demo_data</a></span><span class="op">(</span><span class="st">"cnd_macro"</span><span class="op">)</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">120</span>, <span class="op">]</span></span></span>
+<span class="r-in"><span><span class="va">comp</span> <span class="op">&lt;-</span> <span class="fu"><a href="aps_cnd_composition.html">aps_cnd_composition</a></span><span class="op">(</span><span class="va">d</span>, nutrients <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"N"</span>, <span class="st">"P"</span>, <span class="st">"K"</span>, <span class="st">"Ca"</span>, <span class="st">"Mg"</span>, <span class="st">"S"</span><span class="op">)</span>, units <span class="op">=</span> <span class="st">"%"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">norms</span> <span class="op">&lt;-</span> <span class="fu"><a href="aps_cnd_norms.html">aps_cnd_norms</a></span><span class="op">(</span><span class="va">comp</span>, yield <span class="op">=</span> <span class="st">"yield_t_ha"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">idx</span> <span class="op">&lt;-</span> <span class="fu">aps_cnd_indices</span><span class="op">(</span><span class="va">comp</span>, <span class="va">norms</span>, id <span class="op">=</span> <span class="st">"sample_id"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">idx</span><span class="op">@</span><span class="va">indices</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   sample_id part is_residual        clr reference_clr_mean reference_clr_sd</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1     F0001    N       FALSE  0.6012713          0.6101909       0.04988010</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2     F0001    P       FALSE -1.7120019         -1.7011445       0.09699126</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3     F0001    K       FALSE  0.3377819          0.4514541       0.10804090</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4     F0001   Ca       FALSE -0.1855479         -0.1484534       0.07138294</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5     F0001   Mg       FALSE -1.2377248         -1.3658213       0.10897481</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6     F0001    S       FALSE -1.6797730         -1.7965125       0.07793910</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        index</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 -0.1788201</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 -0.1119427</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3 -1.0521218</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4 -0.5196552</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5  1.1754683</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6  1.4978302</span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu">aps_cnd_distance</span><span class="op">(</span><span class="va">idx</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   sample_id  distance   type</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1     F0001  8.517254 r2_all</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2     F0002  3.758847 r2_all</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3     F0003  7.496583 r2_all</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4     F0004 34.216146 r2_all</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5     F0005 54.486873 r2_all</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6     F0006 17.979627 r2_all</span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu">aps_cnd_status</span><span class="op">(</span><span class="va">idx</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   sample_id part is_residual        clr reference_clr_mean reference_clr_sd</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1     F0001    N       FALSE  0.6012713          0.6101909       0.04988010</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2     F0001    P       FALSE -1.7120019         -1.7011445       0.09699126</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3     F0001    K       FALSE  0.3377819          0.4514541       0.10804090</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4     F0001   Ca       FALSE -0.1855479         -0.1484534       0.07138294</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5     F0001   Mg       FALSE -1.2377248         -1.3658213       0.10897481</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6     F0001    S       FALSE -1.6797730         -1.7965125       0.07793910</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        index              status</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 -0.1788201 relative_deficiency</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 -0.1119427 relative_deficiency</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3 -1.0521218 relative_deficiency</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4 -0.5196552 relative_deficiency</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5  1.1754683     relative_excess</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6  1.4978302     relative_excess</span>
+</code></pre></div>
+    </div>
   </div>
   <div class="col-md-3 hidden-xs hidden-sm" id="pkgdown-sidebar">
     <nav id="toc" data-toggle="toc" class="sticky-top"><h2 data-toc-skip>Contents</h2>

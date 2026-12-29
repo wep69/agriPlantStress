@@ -17,7 +17,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">agriPlantStress</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.0.0</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.1.0</span>
       </span>
     </div>
 
@@ -149,6 +149,20 @@
     <p>Descriptive slopes are never relabelled Vcmax/Jmax.</p>
     </div>
 
+    <div id="ref-examples">
+    <h2>Examples</h2>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="aps_demo_data.html">aps_demo_data</a></span><span class="op">(</span><span class="st">"aci"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="va">d</span><span class="op">[</span><span class="va">d</span><span class="op">$</span><span class="va">curve_id</span> <span class="op">==</span> <span class="va">d</span><span class="op">$</span><span class="va">curve_id</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>, <span class="op">]</span></span></span>
+<span class="r-in"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="aps_irga.html">aps_irga</a></span><span class="op">(</span><span class="va">d</span>, A <span class="op">=</span> <span class="st">"A"</span>, gs <span class="op">=</span> <span class="st">"gs"</span>, E <span class="op">=</span> <span class="st">"E"</span>, Ci <span class="op">=</span> <span class="st">"Ci"</span>, Ca <span class="op">=</span> <span class="st">"Ca"</span>,</span></span>
+<span class="r-in"><span>              Tleaf <span class="op">=</span> <span class="st">"Tleaf"</span>, PPFD <span class="op">=</span> <span class="st">"PPFD"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu">aps_aci</span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">fit</span><span class="op">@</span><span class="va">parameters</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   group  n Ci_min Ci_max A_max_observed low_Ci_slope high_Ci_slope Vcmax Jmax</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1   all 12     60   1500       25.92535    0.0670777    0.00252043    NA   NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   TPU converged</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1  NA        NA</span>
+</code></pre></div>
+    </div>
   </div>
   <div class="col-md-3 hidden-xs hidden-sm" id="pkgdown-sidebar">
     <nav id="toc" data-toggle="toc" class="sticky-top"><h2 data-toc-skip>Contents</h2>

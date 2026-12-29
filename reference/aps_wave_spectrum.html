@@ -17,7 +17,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">agriPlantStress</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.0.0</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.1.0</span>
       </span>
     </div>
 
@@ -173,6 +173,119 @@
     <p>Version 0.8.0 focuses on transparent Haar energy features; optional waveslim comparison is energy-based because coefficient ordering/sign conventions can differ.</p>
     </div>
 
+    <div id="ref-examples">
+    <h2>Examples</h2>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="aps_demo_data.html">aps_demo_data</a></span><span class="op">(</span><span class="st">"spectra"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">ids</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">d</span><span class="op">$</span><span class="va">sample_id</span><span class="op">[</span><span class="va">d</span><span class="op">$</span><span class="va">treatment</span> <span class="op">==</span> <span class="st">"control"</span><span class="op">]</span><span class="op">)</span>, <span class="fl">2</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>         <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">d</span><span class="op">$</span><span class="va">sample_id</span><span class="op">[</span><span class="va">d</span><span class="op">$</span><span class="va">treatment</span> <span class="op">==</span> <span class="st">"salinity"</span><span class="op">]</span><span class="op">)</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="va">d</span><span class="op">[</span><span class="va">d</span><span class="op">$</span><span class="va">sample_id</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="va">ids</span>, <span class="op">]</span></span></span>
+<span class="r-in"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="aps_spectrum.html">aps_spectrum</a></span><span class="op">(</span><span class="va">d</span>, id <span class="op">=</span> <span class="st">"sample_id"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">w</span> <span class="op">&lt;-</span> <span class="fu">aps_wave_spectrum</span><span class="op">(</span><span class="va">x</span>, levels <span class="op">=</span> <span class="fl">4</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">aps_wave_features</span><span class="op">(</span><span class="va">w</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   sample_id treatment replicate      E_D1       E_D2       E_D3      E_D4</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1      S001   control         1 0.1221827 0.07094695 0.07313409 0.8304231</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2      S002   control         2 0.1219794 0.07083951 0.07181992 0.8373697</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3      S046  salinity         1 0.1121106 0.06495163 0.06322576 0.7351175</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4      S047  salinity         2 0.1098568 0.06272947 0.06312212 0.7332605</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        E_A  E_total wavelet_entropy original_length padded_length       RE_D1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 12.27565 13.37233       0.3503134             121           128 0.009136975</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 12.27156 13.37357       0.3510700             121           128 0.009120935</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3 11.41940 12.39481       0.3400650             121           128 0.009044967</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4 11.45980 12.42877       0.3371368             121           128 0.008838916</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         RE_D2       RE_D3      RE_D4</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 0.005305502 0.005469059 0.06210009</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 0.005296980 0.005370289 0.06261380</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3 0.005240228 0.005100986 0.05930849</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4 0.005047119 0.005078712 0.05899705</span>
+<span class="r-in"><span><span class="fu">aps_wave_time</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>v <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Trig.html" class="external-link">sin</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">32</span><span class="op">)</span>, t <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">32</span><span class="op">)</span>, value <span class="op">=</span> <span class="st">"v"</span>, time <span class="op">=</span> <span class="st">"t"</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;agriPlantStress::AgriWaveletFeatures&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  @ features     : 'data.frame':	1 obs. of  14 variables:</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ group          : chr "all"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ E_D1           : num 3.68</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ E_D2           : num 8.74</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ E_D3           : num 2.97</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ E_D4           : num 0.361</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ E_A            : num 0.263</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ E_total        : num 16</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ wavelet_entropy: num 1.13</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ original_length: num 32</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ padded_length  : num 32</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ RE_D1          : num 0.23</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ RE_D2          : num 0.546</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ RE_D3          : num 0.185</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ RE_D4          : num 0.0226</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  @ transform    : chr "haar_dwt"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  @ source_family: chr "time"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  @ settings     : List of 5</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ levels: int 4</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ pad   : chr "zero"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ value : chr "v"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ time  : chr "t"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ group : NULL</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  @ metadata     : List of 1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ created_at: chr "2026-12-29T16:17:07+0000"</span>
+<span class="r-in"><span><span class="fu">aps_wave_ojip</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>fluorescence <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fl">100</span>, <span class="fl">1000</span>, length.out <span class="op">=</span> <span class="fl">64</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>                         trace_id <span class="op">=</span> <span class="st">"a"</span>, time_s <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_len</a></span><span class="op">(</span><span class="fl">64</span><span class="op">)</span> <span class="op">/</span> <span class="fl">1e6</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;agriPlantStress::AgriWaveletFeatures&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  @ features     : 'data.frame':	1 obs. of  14 variables:</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ trace_id       : chr "a"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ E_D1           : num 3265</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ E_D2           : num 13061</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ E_D3           : num 52245</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ E_D4           : num 208980</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ E_A            : num 23539592</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ E_total        : num 23817143</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ wavelet_entropy: num 0.0719</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ original_length: num 64</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ padded_length  : num 64</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ RE_D1          : num 0.000137</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ RE_D2          : num 0.000548</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ RE_D3          : num 0.00219</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ RE_D4          : num 0.00877</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  @ transform    : chr "haar_dwt"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  @ source_family: chr "OJIP"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  @ settings     : List of 4</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ levels: int 4</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ pad   : chr "zero"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ signal: chr "fluorescence"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ time  : chr "time_s"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  @ metadata     : List of 1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ created_at: chr "2026-12-29T16:17:07+0000"</span>
+<span class="r-in"><span><span class="fu">aps_wave_image</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_len</a></span><span class="op">(</span><span class="fl">64</span><span class="op">)</span>, <span class="fl">8</span>, <span class="fl">8</span><span class="op">)</span>, levels <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;agriPlantStress::AgriWaveletFeatures&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  @ features     : 'data.frame':	1 obs. of  9 variables:</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ E_LH1     : num 16</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ E_HL1     : num 1024</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ E_HH1     : num 0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ E_LH2     : num 64</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ E_HL2     : num 4096</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ E_HH2     : num 3.09e-28</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ E_LL      : num 84240</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ E_total   : num 89440</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ E_original: num 89440</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  @ transform    : chr "haar_dwt"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  @ source_family: chr "image2d"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  @ settings     : List of 2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ levels : int 2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ padding: chr "zero"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  @ metadata     : List of 3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ created_at  : chr "2026-12-29T16:17:07+0000"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ original_dim: int [1:2] 8 8</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ padded_dim  : int [1:2] 8 8</span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu">aps_wave_compare</span><span class="op">(</span><span class="va">w</span>, group <span class="op">=</span> <span class="st">"treatment"</span>, reference <span class="op">=</span> <span class="st">"control"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   feature    group        mean reference_mean   difference</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1     E_A  control 12.27360206    12.27360206  0.000000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2     E_A salinity 11.43960060    12.27360206 -0.834001453</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3    E_D1  control  0.12208105     0.12208105  0.000000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4    E_D1 salinity  0.11098373     0.12208105 -0.011097323</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5    E_D2  control  0.07089323     0.07089323  0.000000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6    E_D2 salinity  0.06384055     0.07089323 -0.007052681</span>
+<span class="r-in"><span><span class="co">## Optional waveslim backend (Suggests):</span></span></span>
+<span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"waveslim"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span></span>
+<span class="r-in"><span>  <span class="fu">aps_compare_waveslim</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Trig.html" class="external-link">sin</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">64</span><span class="op">)</span>, levels <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="op">}</span></span></span>
+</code></pre></div>
+    </div>
   </div>
   <div class="col-md-3 hidden-xs hidden-sm" id="pkgdown-sidebar">
     <nav id="toc" data-toggle="toc" class="sticky-top"><h2 data-toc-skip>Contents</h2>

@@ -32,7 +32,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">agriPlantStress</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.0.0</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.1.0</span>
       </span>
     </div>
 
@@ -135,7 +135,7 @@
 scenes</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/wep69/agriPlantStress/blob/main/vignettes/v09-rgb-thermal-pairing.Rmd" class="external-link"><code>vignettes/v09-rgb-thermal-pairing.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/wep69/agriPlantStress/blob/HEAD/vignettes/v09-rgb-thermal-pairing.Rmd" class="external-link"><code>vignettes/v09-rgb-thermal-pairing.Rmd</code></a></small>
       <div class="hidden name"><code>v09-rgb-thermal-pairing.Rmd</code></div>
 
     </div>
@@ -159,7 +159,38 @@ as <strong>features</strong>, not as automatic nutrient diagnoses.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">idx</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/aps_demo_data.html">aps_demo_data</a></span><span class="op">(</span><span class="st">"thermal_rgb_index"</span><span class="op">)</span></span>
 <span><span class="va">root</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/aps_demo_path.html">aps_demo_path</a></span><span class="op">(</span><span class="st">"thermal_rgb"</span><span class="op">)</span></span>
-<span><span class="va">rgb</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/aps_rgb.html">aps_read_rgb</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">root</span>,<span class="va">idx</span><span class="op">$</span><span class="va">rgb_file</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<span><span class="va">idx</span></span>
+<span><span class="co">#&gt;           scene_id                             thermal_file</span></span>
+<span><span class="co">#&gt; 1          control          paired_control_thermal_C.csv.gz</span></span>
+<span><span class="co">#&gt; 2    water_deficit    paired_water_deficit_thermal_C.csv.gz</span></span>
+<span><span class="co">#&gt; 3         salinity         paired_salinity_thermal_C.csv.gz</span></span>
+<span><span class="co">#&gt; 4 salinity_x_K_def paired_salinity_x_K_def_thermal_C.csv.gz</span></span>
+<span><span class="co">#&gt;                          rgb_file                           mask_file</span></span>
+<span><span class="co">#&gt; 1          paired_control_rgb.png          paired_control_mask.csv.gz</span></span>
+<span><span class="co">#&gt; 2    paired_water_deficit_rgb.png    paired_water_deficit_mask.csv.gz</span></span>
+<span><span class="co">#&gt; 3         paired_salinity_rgb.png         paired_salinity_mask.csv.gz</span></span>
+<span><span class="co">#&gt; 4 paired_salinity_x_K_def_rgb.png paired_salinity_x_K_def_mask.csv.gz</span></span>
+<span><span class="co">#&gt;   emissivity reflected_temp_C atmospheric_temp_C relative_humidity_pct</span></span>
+<span><span class="co">#&gt; 1       0.97               26                 26                    55</span></span>
+<span><span class="co">#&gt; 2       0.97               26                 26                    55</span></span>
+<span><span class="co">#&gt; 3       0.97               26                 26                    55</span></span>
+<span><span class="co">#&gt; 4       0.97               26                 26                    55</span></span>
+<span><span class="co">#&gt;   distance_m Tleaf_truth_C Twet_demo_C Tdry_demo_C CWSI_demo_truth</span></span>
+<span><span class="co">#&gt; 1        0.7      26.64302        24.5          31       0.3296957</span></span>
+<span><span class="co">#&gt; 2        0.7      28.65267        24.5          31       0.6388720</span></span>
+<span><span class="co">#&gt; 3        0.7      28.00715        24.5          31       0.5395619</span></span>
+<span><span class="co">#&gt; 4        0.7      28.79730        24.5          31       0.6611238</span></span>
+<span><span class="co">#&gt;               provenance</span></span>
+<span><span class="co">#&gt; 1 synthetic_paired_scene</span></span>
+<span><span class="co">#&gt; 2 synthetic_paired_scene</span></span>
+<span><span class="co">#&gt; 3 synthetic_paired_scene</span></span>
+<span><span class="co">#&gt; 4 synthetic_paired_scene</span></span></code></pre></div>
+<blockquote>
+<p>The next chunk is executed only when the optional <code>png</code>
+package is installed.</p>
+</blockquote>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">rgb</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/aps_rgb.html">aps_read_rgb</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">root</span>,<span class="va">idx</span><span class="op">$</span><span class="va">rgb_file</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <p>The PNG reader uses optional package <code>png</code>; alternatively
 construct an <code>AgriRGB</code> from an already loaded array.</p>
 </div>
@@ -167,19 +198,19 @@ construct an <code>AgriRGB</code> from an already loaded array.</p>
 <h2 id="vegetationcolor-indices">Vegetation/color indices<a class="anchor" aria-label="anchor" href="#vegetationcolor-indices"></a>
 </h2>
 <p>For normalized RGB channels:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mi>x</mi><mi>G</mi><mo>=</mo><mn>2</mn><mi>G</mi><mo>−</mo><mi>R</mi><mo>−</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>E</mi><mi>x</mi><mi>G</mi><mo>=</mo><mn>2</mn><mi>G</mi><mo>−</mo><mi>R</mi><mo>−</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">
 ExG=2G-R-B
 </annotation></semantics></math></p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mi>L</mi><mi>I</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>G</mi><mo>−</mo><mi>R</mi><mo>−</mo><mi>B</mi></mrow><mrow><mn>2</mn><mi>G</mi><mo>+</mo><mi>R</mi><mo>+</mo><mi>B</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>G</mi><mi>L</mi><mi>I</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>G</mi><mo>−</mo><mi>R</mi><mo>−</mo><mi>B</mi></mrow><mrow><mn>2</mn><mi>G</mi><mo>+</mo><mi>R</mi><mo>+</mo><mi>B</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">
 GLI=\frac{2G-R-B}{2G+R+B}
 </annotation></semantics></math></p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mi>A</mi><mi>R</mi><mi>I</mi><mo>=</mo><mfrac><mrow><mi>G</mi><mo>−</mo><mi>R</mi></mrow><mrow><mi>G</mi><mo>+</mo><mi>R</mi><mo>−</mo><mi>B</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>V</mi><mi>A</mi><mi>R</mi><mi>I</mi><mo>=</mo><mfrac><mrow><mi>G</mi><mo>−</mo><mi>R</mi></mrow><mrow><mi>G</mi><mo>+</mo><mi>R</mi><mo>−</mo><mi>B</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">
 VARI=\frac{G-R}{G+R-B}
 </annotation></semantics></math></p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mi>G</mi><mi>R</mi><mi>D</mi><mi>I</mi><mo>=</mo><mfrac><mrow><mi>G</mi><mo>−</mo><mi>R</mi></mrow><mrow><mi>G</mi><mo>+</mo><mi>R</mi></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>N</mi><mi>G</mi><mi>R</mi><mi>D</mi><mi>I</mi><mo>=</mo><mfrac><mrow><mi>G</mi><mo>−</mo><mi>R</mi></mrow><mrow><mi>G</mi><mo>+</mo><mi>R</mi></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
 NGRDI=\frac{G-R}{G+R}.
 </annotation></semantics></math></p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">z</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/aps_rgb_indices.html">aps_rgb_indices</a></span><span class="op">(</span><span class="va">rgb</span><span class="op">)</span></span></code></pre></div>
 <p>These formulas are completely inspectable. They should not be
 interpreted as spectral vegetation indices equivalent to NIR-based
@@ -188,7 +219,7 @@ NDVI.</p>
 <div class="section level2">
 <h2 id="segmentation">Segmentation<a class="anchor" aria-label="anchor" href="#segmentation"></a>
 </h2>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">mask</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/aps_rgb_indices.html">aps_rgb_segment</a></span><span class="op">(</span><span class="va">rgb</span>,method<span class="op">=</span><span class="st">"ExG"</span>,threshold<span class="op">=</span><span class="fl">.05</span><span class="op">)</span></span>
 <span><span class="va">rgb</span><span class="op">@</span><span class="va">mask</span> <span class="op">&lt;-</span> <span class="va">mask</span></span>
 <span><span class="fu"><a href="../reference/aps_rgb_indices.html">aps_rgb_traits</a></span><span class="op">(</span><span class="va">rgb</span><span class="op">)</span></span></code></pre></div>
@@ -201,7 +232,7 @@ evidence is available.</p>
 <div class="section level2">
 <h2 id="rgb-qc">RGB QC<a class="anchor" aria-label="anchor" href="#rgb-qc"></a>
 </h2>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/aps_rgb_qc.html">aps_rgb_qc</a></span><span class="op">(</span><span class="va">rgb</span><span class="op">)</span></span></code></pre></div>
 <p>Version 0.5.0 checks non-finite values and strong clipping. Future
 releases can add color-target calibration and learned segmentation, but
@@ -212,7 +243,7 @@ their calibration targets and model cards will remain explicit.</p>
 </h2>
 <p>When two rasters are already geometrically aligned and have equal
 dimensions:</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="cn">T</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">as.matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/connections.html" class="external-link">gzfile</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">root</span>,<span class="va">idx</span><span class="op">$</span><span class="va">thermal_file</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>                        check.names<span class="op">=</span><span class="cn">FALSE</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">M</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">as.matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/connections.html" class="external-link">gzfile</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">root</span>,<span class="va">idx</span><span class="op">$</span><span class="va">mask_file</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span><span class="op">)</span><span class="op">)</span>,</span>
@@ -224,10 +255,44 @@ dimensions:</p>
 <span>                  relative_humidity_pct<span class="op">=</span><span class="va">idx</span><span class="op">$</span><span class="va">relative_humidity_pct</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>,</span>
 <span>                  distance_m<span class="op">=</span><span class="va">idx</span><span class="op">$</span><span class="va">distance_m</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">pair</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/aps_coregister.html">aps_coregister</a></span><span class="op">(</span><span class="va">th</span>,<span class="va">rgb</span>,method<span class="op">=</span><span class="st">"identity"</span><span class="op">)</span></span></code></pre></div>
+<span><span class="va">th</span></span>
+<span><span class="co">#&gt; &lt;agriPlantStress::AgriThermal&gt;</span></span>
+<span><span class="co">#&gt;  @ temperature: num [1:256, 1:256] NA NA NA NA NA NA NA NA NA NA ...</span></span>
+<span><span class="co">#&gt;  .. - attr(*, "dimnames")=List of 2</span></span>
+<span><span class="co">#&gt;  ..  ..$ : NULL</span></span>
+<span><span class="co">#&gt;  ..  ..$ : chr [1:256] "0" "1" "2" "3" ...</span></span>
+<span><span class="co">#&gt;  @ mask       : logi [1:256, 1:256] FALSE FALSE FALSE FALSE FALSE FALSE ...</span></span>
+<span><span class="co">#&gt;  .. - attr(*, "dimnames")=List of 2</span></span>
+<span><span class="co">#&gt;  ..  ..$ : NULL</span></span>
+<span><span class="co">#&gt;  ..  ..$ : chr [1:256] "0" "1" "2" "3" ...</span></span>
+<span><span class="co">#&gt;  @ instrument : NULL</span></span>
+<span><span class="co">#&gt;  @ protocol   : NULL</span></span>
+<span><span class="co">#&gt;  @ radiometry : List of 6</span></span>
+<span><span class="co">#&gt;  .. $ emissivity           : num 0.97</span></span>
+<span><span class="co">#&gt;  .. $ reflected_temp_C     : num 26</span></span>
+<span><span class="co">#&gt;  .. $ atmospheric_temp_C   : num 26</span></span>
+<span><span class="co">#&gt;  .. $ relative_humidity_pct: num 55</span></span>
+<span><span class="co">#&gt;  .. $ distance_m           : num 0.7</span></span>
+<span><span class="co">#&gt;  .. $ note                 : chr "These are acquisition/export parameters. Version 0.5.0 does not recalculate proprietary FLIR raw counts to temperature."</span></span>
+<span><span class="co">#&gt;  @ scene      : list()</span></span>
+<span><span class="co">#&gt;  @ provenance : List of 5</span></span>
+<span><span class="co">#&gt;  .. $ source         : chr "thermal_temperature_matrix"</span></span>
+<span><span class="co">#&gt;  .. $ created_at     : chr "2026-12-29T16:18:05+0000"</span></span>
+<span><span class="co">#&gt;  .. $ package_version: chr "1.1.0"</span></span>
+<span><span class="co">#&gt;  .. $ r_version      : chr "4.6.2"</span></span>
+<span><span class="co">#&gt;  .. $ details        : list()</span></span>
+<span><span class="co">#&gt;  @ metadata   : List of 2</span></span>
+<span><span class="co">#&gt;  .. $ created_at: chr "2026-12-29T16:18:05+0000"</span></span>
+<span><span class="co">#&gt;  .. $ unit      : chr "degC"</span></span></code></pre></div>
+<blockquote>
+<p>The pairing chunk is executed only when the optional <code>png</code>
+package is installed, because it needs the RGB object read above.</p>
+</blockquote>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">pair</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/aps_coregister.html">aps_coregister</a></span><span class="op">(</span><span class="va">th</span>,<span class="va">rgb</span>,method<span class="op">=</span><span class="st">"identity"</span><span class="op">)</span></span></code></pre></div>
 <p>For external manual registration, a 3 x 3 transform can be
 stored:</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">H</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/diag.html" class="external-link">diag</a></span><span class="op">(</span><span class="fl">3</span><span class="op">)</span></span>
 <span><span class="va">pair2</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/aps_coregister.html">aps_coregister</a></span><span class="op">(</span><span class="va">th</span>,<span class="va">rgb</span>,method<span class="op">=</span><span class="st">"manual"</span>,transform<span class="op">=</span><span class="va">H</span>,</span>
 <span>                        note<span class="op">=</span><span class="st">"Transform estimated externally from control points"</span><span class="op">)</span></span></code></pre></div>

@@ -17,7 +17,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">agriPlantStress</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.0.0</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.1.0</span>
       </span>
     </div>
 
@@ -152,6 +152,18 @@
     <p>An <code>AgriPlantPlan</code>.</p>
     </div>
 
+    <div id="ref-examples">
+    <h2>Examples</h2>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">design</span> <span class="op">&lt;-</span> <span class="fu"><a href="aps_design.html">aps_design</a></span><span class="op">(</span><span class="st">"RCBD"</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"control"</span>, <span class="st">"salinity"</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>                     blocks <span class="op">=</span> <span class="st">"block"</span>, subjects <span class="op">=</span> <span class="st">"plant_id"</span>,</span></span>
+<span class="r-in"><span>                     experimental_unit <span class="op">=</span> <span class="st">"plant_id"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">plan</span> <span class="op">&lt;-</span> <span class="fu">aps_plan</span><span class="op">(</span>question <span class="op">=</span> <span class="st">"Does salinity reduce PSII efficiency?"</span>,</span></span>
+<span class="r-in"><span>                 outcomes <span class="op">=</span> <span class="st">"FvFm"</span>, predictors <span class="op">=</span> <span class="st">"treatment"</span>,</span></span>
+<span class="r-in"><span>                 design <span class="op">=</span> <span class="va">design</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">plan</span><span class="op">@</span><span class="va">question</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "Does salinity reduce PSII efficiency?"</span>
+</code></pre></div>
+    </div>
   </div>
   <div class="col-md-3 hidden-xs hidden-sm" id="pkgdown-sidebar">
     <nav id="toc" data-toggle="toc" class="sticky-top"><h2 data-toc-skip>Contents</h2>

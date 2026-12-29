@@ -17,7 +17,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">agriPlantStress</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.0.0</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.1.0</span>
       </span>
     </div>
 
@@ -119,7 +119,8 @@
     <div id="ref-usage">
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">aps_dris_bootstrap</span><span class="op">(</span><span class="va">norms</span>, <span class="va">newdata</span>, id <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  method <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"jones"</span>,<span class="st">"beaufils"</span>,<span class="st">"elwali_gascho"</span><span class="op">)</span>,</span>
-<span>  B <span class="op">=</span> <span class="fl">200L</span>, conf <span class="op">=</span> <span class="fl">.95</span>, seed <span class="op">=</span> <span class="fl">123</span><span class="op">)</span></span></code></pre></div>
+<span>  B <span class="op">=</span> <span class="fl">200L</span>, conf <span class="op">=</span> <span class="fl">.95</span>, seed <span class="op">=</span> <span class="fl">123</span>, cluster <span class="op">=</span> <span class="cn">NULL</span>, strata <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  interval_method <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"percentile"</span>, <span class="st">"basic"</span>, <span class="st">"bca"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div id="arguments">
@@ -147,6 +148,21 @@
 <dt id="arg-seed">seed<a class="anchor" aria-label="anchor" href="#arg-seed"></a></dt>
 <dd><p>Random seed.</p></dd>
 
+<dt id="arg-cluster">cluster<a class="anchor" aria-label="anchor" href="#arg-cluster"></a></dt>
+<dd><p>Optional column name in the reference data identifying
+clusters (plots/blocks/plants) resampled whole; default resamples rows
+i.i.d. (historical behaviour). Fewer than 10 clusters warns.</p></dd>
+
+<dt id="arg-strata">strata<a class="anchor" aria-label="anchor" href="#arg-strata"></a></dt>
+<dd><p>Optional column name in the reference data; resampling
+is performed within strata (clusters must be nested in strata).</p></dd>
+
+<dt id="arg-interval-method">interval_method<a class="anchor" aria-label="anchor" href="#arg-interval-method"></a></dt>
+<dd><p>Percentile (default), basic or BCa (jackknife
+over the declared resampling units, declared percentile fallback when
+not estimable). The resampling unit, cluster/strata, method, B, failed
+replicates and MCSE are recorded in the object.</p></dd>
+
 </dl></div>
     <div id="value">
     <h2>Value</h2>
@@ -157,6 +173,31 @@
     <p>This quantifies reference-sample uncertainty only; it is not a complete uncertainty model.</p>
     </div>
 
+    <div id="ref-examples">
+    <h2>Examples</h2>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>sample_id <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">40</span>, yield <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">40</span>, <span class="fl">5</span>, <span class="fl">1</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>                N <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">40</span>, <span class="fl">3</span>, <span class="fl">0.3</span><span class="op">)</span>, P <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">40</span>, <span class="fl">0.3</span>, <span class="fl">0.05</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>                K <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">40</span>, <span class="fl">2</span>, <span class="fl">0.3</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">norms</span> <span class="op">&lt;-</span> <span class="fu"><a href="aps_dris_norms.html">aps_dris_norms</a></span><span class="op">(</span><span class="va">d</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"N"</span>, <span class="st">"P"</span>, <span class="st">"K"</span><span class="op">)</span>, yield <span class="op">=</span> <span class="st">"yield"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">b</span> <span class="op">&lt;-</span> <span class="fu">aps_dris_bootstrap</span><span class="op">(</span><span class="va">norms</span>, <span class="va">d</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">3</span>, <span class="op">]</span>, id <span class="op">=</span> <span class="st">"sample_id"</span>, B <span class="op">=</span> <span class="fl">20</span>, seed <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">b</span><span class="op">@</span><span class="va">intervals</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   sample_id nutrient    estimate        mean        sd  mcse_mean      lower</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1         1        K  0.05657988  0.01929096 0.3400213 0.07603107 -0.7048975</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2         1        N -0.14405093 -0.13829093 0.2372654 0.05305417 -0.5030290</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3         1        P  0.08747106  0.11899997 0.2662575 0.05953699 -0.2782750</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4         2        K  0.90030259  0.98925309 0.2272135 0.05080649  0.5263910</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5         2        N -0.83517025 -0.92084323 0.2083604 0.04659081 -1.2514204</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6         2        P -0.06513234 -0.06840985 0.1889409 0.04224846 -0.4172062</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        upper n_boot interval_method</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1  0.3931663     20      percentile</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2  0.2902374     20      percentile</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3  0.7002185     20      percentile</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4  1.3443107     20      percentile</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5 -0.5650442     20      percentile</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6  0.2991463     20      percentile</span>
+</code></pre></div>
+    </div>
   </div>
   <div class="col-md-3 hidden-xs hidden-sm" id="pkgdown-sidebar">
     <nav id="toc" data-toggle="toc" class="sticky-top"><h2 data-toc-skip>Contents</h2>

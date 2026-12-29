@@ -17,7 +17,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">agriPlantStress</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.0.0</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.1.0</span>
       </span>
     </div>
 
@@ -142,6 +142,28 @@
     <p>aps_qc.</p>
     </div>
 
+    <div id="ref-examples">
+    <h2>Examples</h2>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="aps_demo_data.html">aps_demo_data</a></span><span class="op">(</span><span class="st">"irga_spot"</span><span class="op">)</span>, <span class="fl">5</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="aps_irga.html">aps_irga</a></span><span class="op">(</span><span class="va">d</span>, A <span class="op">=</span> <span class="st">"A"</span>, gs <span class="op">=</span> <span class="st">"gs"</span>, E <span class="op">=</span> <span class="st">"E"</span>, Ci <span class="op">=</span> <span class="st">"Ci"</span>, Ca <span class="op">=</span> <span class="st">"Ca"</span>,</span></span>
+<span class="r-in"><span>              Tleaf <span class="op">=</span> <span class="st">"Tleaf"</span>, VPD <span class="op">=</span> <span class="st">"VPD"</span>, PPFD <span class="op">=</span> <span class="st">"PPFD"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">aps_irga_qc</span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;aps_qc&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   rows: 5</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   flagged rows: 0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                 rule n_flagged</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>          gs_negative         0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>           E_negative         0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>          Ci_negative         0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       nonfinite_core         0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  CiCa_outside_screen         0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       Ca_nonpositive         0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         VPD_negative         0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        PPFD_negative         0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   RH_outside_percent         0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     Patm_nonpositive         0</span>
+</code></pre></div>
+    </div>
   </div>
   <div class="col-md-3 hidden-xs hidden-sm" id="pkgdown-sidebar">
     <nav id="toc" data-toggle="toc" class="sticky-top"><h2 data-toc-skip>Contents</h2>

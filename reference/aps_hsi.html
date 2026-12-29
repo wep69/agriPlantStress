@@ -17,7 +17,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">agriPlantStress</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.0.0</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.1.0</span>
       </span>
     </div>
 
@@ -169,6 +169,35 @@
     <p>ENVI support is intentionally constrained to Standard BIL/BIP/BSQ data types 4, 5 and 12; proprietary vendor raw formats are not decoded.</p>
     </div>
 
+    <div id="ref-examples">
+    <h2>Examples</h2>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">cube</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/array.html" class="external-link">array</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">4</span> <span class="op">*</span> <span class="fl">5</span> <span class="op">*</span> <span class="fl">6</span><span class="op">)</span>, dim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">4</span>, <span class="fl">5</span>, <span class="fl">6</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu">aps_hsi</span><span class="op">(</span><span class="va">cube</span>, wavelengths <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fl">450</span>, <span class="fl">700</span>, length.out <span class="op">=</span> <span class="fl">6</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">aps_hsi_spectrum</span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;agriPlantStress::AgriSpectrum&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  @ spectra        : num [1, 1:6] 0.595 0.504 0.479 0.475 0.643 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  @ wavelengths    : num [1:6] 450 500 550 600 650 700</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  @ sample_data    : 'data.frame':	1 obs. of  1 variable:</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ sample_id: chr "HSI_ROI"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  @ value_type     : chr "reflectance"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  @ wavelength_unit: chr "nm"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  @ instrument     : NULL</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  @ protocol       : NULL</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  @ preprocessing  : list()</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  @ provenance     : List of 5</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ source         : chr "hyperspectral_cube"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ created_at     : chr "2026-12-29T16:16:48+0000"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ package_version: chr "1.1.0"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ r_version      : chr "4.6.2"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ details        : list()</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  @ metadata       : List of 1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ created_at: chr "2026-12-29T16:16:48+0000"</span>
+<span class="r-in"><span><span class="va">hdr</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="fu"><a href="aps_demo_path.html">aps_demo_path</a></span><span class="op">(</span><span class="st">"hsi"</span><span class="op">)</span>, <span class="st">"aps_demo_hsi_control.hdr"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">demo</span> <span class="op">&lt;-</span> <span class="fu">aps_read_envi</span><span class="op">(</span><span class="va">hdr</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/dim.html" class="external-link">dim</a></span><span class="op">(</span><span class="va">demo</span><span class="op">@</span><span class="va">cube</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 24 30 61</span>
+</code></pre></div>
+    </div>
   </div>
   <div class="col-md-3 hidden-xs hidden-sm" id="pkgdown-sidebar">
     <nav id="toc" data-toggle="toc" class="sticky-top"><h2 data-toc-skip>Contents</h2>

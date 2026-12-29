@@ -32,7 +32,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">agriPlantStress</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.0.0</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.1.0</span>
       </span>
     </div>
 
@@ -135,7 +135,7 @@
 explainability and model cards</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/wep69/agriPlantStress/blob/main/vignettes/v17-calibration-conformal-xai.Rmd" class="external-link"><code>vignettes/v17-calibration-conformal-xai.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/wep69/agriPlantStress/blob/HEAD/vignettes/v17-calibration-conformal-xai.Rmd" class="external-link"><code>vignettes/v17-calibration-conformal-xai.Rmd</code></a></small>
       <div class="hidden name"><code>v17-calibration-conformal-xai.Rmd</code></div>
 
     </div>
@@ -197,12 +197,12 @@ model.</p>
 <span><span class="co">#&gt; 5  0.4461650 0.3076175 0.5847125</span></span>
 <span><span class="co">#&gt; 6  0.5240197 0.3854722 0.6625672</span></span></code></pre></div>
 <p>For absolute-residual split conformal prediction the score is</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>i</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><msub><mover><mi>y</mi><mo accent="true">̂</mo></mover><mi>i</mi></msub><mo stretchy="false" form="prefix">|</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>s</mi><mi>i</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><msub><mover><mi>y</mi><mo accent="true">̂</mo></mover><mi>i</mi></msub><mo stretchy="false" form="prefix">|</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
 s_i = |y_i-\hat y_i|.
 </annotation></semantics></math></p>
 <p>A finite-sample empirical quantile is computed from the calibration
 scores. The prediction interval for a new observation is</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo>−</mo><mi>q</mi><mo>,</mo><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo>+</mo><mi>q</mi><mo stretchy="false" form="postfix">]</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo>−</mo><mi>q</mi><mo>,</mo><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo>+</mo><mi>q</mi><mo stretchy="false" form="postfix">]</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
 [\hat y-q,\hat y+q].
 </annotation></semantics></math></p>
 <p>Coverage is a property to be checked on exchangeable future data.
@@ -212,7 +212,7 @@ Group/site shift can invalidate that assumption.</p>
 <h2 id="classification-sets">Classification sets<a class="anchor" aria-label="anchor" href="#classification-sets"></a>
 </h2>
 <p>For classification, the nonconformity score is</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>i</mi></msub><mo>=</mo><mn>1</mn><mo>−</mo><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><msub><mi>y</mi><mi>i</mi></msub></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>s</mi><mi>i</mi></msub><mo>=</mo><mn>1</mn><mo>−</mo><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><msub><mi>y</mi><mi>i</mi></msub></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
 s_i = 1-\hat p_{y_i}.
 </annotation></semantics></math></p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
@@ -292,7 +292,7 @@ make such curves biologically unrealistic.</p>
 <span><span class="co">#&gt; limitations               limitations</span></span>
 <span><span class="co">#&gt; scientific_warning scientific_warning</span></span>
 <span><span class="co">#&gt;                                                                                                                                                                                     value</span></span>
-<span><span class="co">#&gt; package_version                                                                                                                                                                     0.9.0</span></span>
+<span><span class="co">#&gt; package_version                                                                                                                                                                     1.1.0</span></span>
 <span><span class="co">#&gt; task                                                                                                                                                                           regression</span></span>
 <span><span class="co">#&gt; engine                                                                                                                                                                                 lm</span></span>
 <span><span class="co">#&gt; outcome                                                                                                                                                                   severity_target</span></span>
@@ -306,7 +306,7 @@ make such curves biologically unrealistic.</p>
 <p>A model card records task, engine, predictors, split strategy,
 intended use and limitations.</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/aps_model_card.html">aps_write_model_card</a></span><span class="op">(</span><span class="va">card</span>,<span class="st">"MODEL_CARD.md"</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/aps_model_card.html">aps_write_model_card</a></span><span class="op">(</span><span class="va">card</span>,<span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir</a></span><span class="op">(</span><span class="op">)</span>,<span class="st">"MODEL_CARD.md"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="what-0-9-0-does-not-claim">What 0.9.0 does not claim<a class="anchor" aria-label="anchor" href="#what-0-9-0-does-not-claim"></a>

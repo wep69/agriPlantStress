@@ -17,7 +17,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">agriPlantStress</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.0.0</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.1.0</span>
       </span>
     </div>
 
@@ -142,6 +142,20 @@
     <p>aps_qc.</p>
     </div>
 
+    <div id="ref-examples">
+    <h2>Examples</h2>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="aps_thermal.html">aps_thermal</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fl">28</span>, <span class="fl">4</span>, <span class="fl">4</span><span class="op">)</span>, emissivity <span class="op">=</span> <span class="fl">0.97</span>,</span></span>
+<span class="r-in"><span>                 reflected_temp_C <span class="op">=</span> <span class="fl">26</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">aps_thermal_qc</span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;aps_qc&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   rows: 4</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   flagged rows: 4</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                         rule n_flagged</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                nonfinite_row         0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>          temp_outside_screen         0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  missing_radiometry_metadata         4</span>
+</code></pre></div>
+    </div>
   </div>
   <div class="col-md-3 hidden-xs hidden-sm" id="pkgdown-sidebar">
     <nav id="toc" data-toggle="toc" class="sticky-top"><h2 data-toc-skip>Contents</h2>

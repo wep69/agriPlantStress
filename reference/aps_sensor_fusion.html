@@ -17,7 +17,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">agriPlantStress</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.0.0</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.1.0</span>
       </span>
     </div>
 
@@ -117,8 +117,8 @@
     </div>
 
     <div id="ref-usage">
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">aps_sensor_fusion</span><span class="op">(</span><span class="va">blocks</span>, <span class="va">by</span>, method <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"early"</span>,<span class="st">"block_scaled"</span><span class="op">)</span>, scaling <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"zscore"</span>,<span class="st">"center"</span>,<span class="st">"none"</span><span class="op">)</span>, require_complete <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
-<span><span class="fu">aps_multiblock</span><span class="op">(</span><span class="va">blocks</span>, <span class="va">by</span>, scaling <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"zscore"</span>,<span class="st">"center"</span>,<span class="st">"none"</span><span class="op">)</span>, require_complete <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">aps_sensor_fusion</span><span class="op">(</span><span class="va">blocks</span>, <span class="va">by</span>, method <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"early"</span>,<span class="st">"block_scaled"</span><span class="op">)</span>, scaling <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"zscore"</span>,<span class="st">"center"</span>,<span class="st">"none"</span><span class="op">)</span>, require_complete <span class="op">=</span> <span class="cn">TRUE</span>, exclude <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span>
+<span><span class="fu">aps_multiblock</span><span class="op">(</span><span class="va">blocks</span>, <span class="va">by</span>, scaling <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"zscore"</span>,<span class="st">"center"</span>,<span class="st">"none"</span><span class="op">)</span>, require_complete <span class="op">=</span> <span class="cn">TRUE</span>, exclude <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div id="arguments">
@@ -138,7 +138,10 @@
 <dd><p>Feature scaling.</p></dd>
 
 <dt id="arg-require-complete">require_complete<a class="anchor" aria-label="anchor" href="#arg-require-complete"></a></dt>
-<dd><p>Require complete alignment.</p></dd>
+<dd><p>Require identical keys in every block and complete alignment.</p></dd>
+
+<dt id="arg-exclude">exclude<a class="anchor" aria-label="anchor" href="#arg-exclude"></a></dt>
+<dd><p>Numeric columns (e.g. outcomes) never used as fused features.</p></dd>
 
 </dl></div>
     <div id="value">
@@ -150,6 +153,20 @@
     <p>Pixel, wavelength and repeated-read pseudoreplication must be resolved upstream.</p>
     </div>
 
+    <div id="ref-examples">
+    <h2>Examples</h2>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">phys</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="aps_demo_data.html">aps_demo_data</a></span><span class="op">(</span><span class="st">"fusion_physiology"</span><span class="op">)</span>, <span class="fl">10</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">chem</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="aps_demo_data.html">aps_demo_data</a></span><span class="op">(</span><span class="st">"fusion_chemistry"</span><span class="op">)</span>, <span class="fl">10</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">spec</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="aps_demo_data.html">aps_demo_data</a></span><span class="op">(</span><span class="st">"fusion_spectral"</span><span class="op">)</span>, <span class="fl">10</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">fused</span> <span class="op">&lt;-</span> <span class="fu">aps_sensor_fusion</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>phys <span class="op">=</span> <span class="va">phys</span>, chem <span class="op">=</span> <span class="va">chem</span>, spec <span class="op">=</span> <span class="va">spec</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>                           by <span class="op">=</span> <span class="st">"sample_id"</span>, method <span class="op">=</span> <span class="st">"block_scaled"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/dim.html" class="external-link">dim</a></span><span class="op">(</span><span class="va">fused</span><span class="op">@</span><span class="va">data</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 10 21</span>
+<span class="r-in"><span><span class="va">blocks</span> <span class="op">&lt;-</span> <span class="fu">aps_multiblock</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>phys <span class="op">=</span> <span class="va">phys</span>, chem <span class="op">=</span> <span class="va">chem</span><span class="op">)</span>, by <span class="op">=</span> <span class="st">"sample_id"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/dim.html" class="external-link">dim</a></span><span class="op">(</span><span class="va">blocks</span><span class="op">@</span><span class="va">data</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 10 17</span>
+</code></pre></div>
+    </div>
   </div>
   <div class="col-md-3 hidden-xs hidden-sm" id="pkgdown-sidebar">
     <nav id="toc" data-toggle="toc" class="sticky-top"><h2 data-toc-skip>Contents</h2>

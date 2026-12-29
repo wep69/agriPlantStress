@@ -17,7 +17,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">agriPlantStress</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.0.0</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.1.0</span>
       </span>
     </div>
 
@@ -158,6 +158,27 @@
     <p>AgriWaterStatus or aps_qc.</p>
     </div>
 
+    <div id="ref-examples">
+    <h2>Examples</h2>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">w</span> <span class="op">&lt;-</span> <span class="fu">aps_water_status</span><span class="op">(</span>psi <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">0.4</span>, <span class="op">-</span><span class="fl">1.2</span><span class="op">)</span>, rwc <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">92</span>, <span class="fl">78</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>                      gs <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.25</span>, <span class="fl">0.08</span><span class="op">)</span>, E <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">4</span>, <span class="fl">1.5</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>                      VPD <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1.2</span>, <span class="fl">2.0</span><span class="op">)</span>, Tleaf <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">27</span>, <span class="fl">31</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">w</span><span class="op">@</span><span class="va">data</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   .aps_row  psi rwc   gs   E VPD Tleaf</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1        1 -0.4  92 0.25 4.0 1.2    27</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2        2 -1.2  78 0.08 1.5 2.0    31</span>
+<span class="r-in"><span><span class="fu">aps_water_qc</span><span class="op">(</span><span class="va">w</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;aps_qc&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   rows: 2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   flagged rows: 0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>               rule n_flagged</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       psi_positive         0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  rwc_outside_0_100         0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        gs_negative         0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         E_negative         0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       VPD_negative         0</span>
+</code></pre></div>
+    </div>
   </div>
   <div class="col-md-3 hidden-xs hidden-sm" id="pkgdown-sidebar">
     <nav id="toc" data-toggle="toc" class="sticky-top"><h2 data-toc-skip>Contents</h2>

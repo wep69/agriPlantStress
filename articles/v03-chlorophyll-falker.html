@@ -32,7 +32,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">agriPlantStress</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.0.0</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.1.0</span>
       </span>
     </div>
 
@@ -137,7 +137,7 @@ clorofiLOG</h1>
 Pereira and Magali Haidee Pereira Martinez</h4>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/wep69/agriPlantStress/blob/main/vignettes/v03-chlorophyll-falker.Rmd" class="external-link"><code>vignettes/v03-chlorophyll-falker.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/wep69/agriPlantStress/blob/HEAD/vignettes/v03-chlorophyll-falker.Rmd" class="external-link"><code>vignettes/v03-chlorophyll-falker.Rmd</code></a></small>
       <div class="hidden name"><code>v03-chlorophyll-falker.Rmd</code></div>
 
     </div>
@@ -245,7 +245,7 @@ from optical transmittance.</p>
 <span><span class="op">)</span></span>
 <span><span class="va">chl</span></span>
 <span><span class="co">#&gt; &lt;agriPlantStress::AgriChlorophyll&gt;</span></span>
-<span><span class="co">#&gt;  @ data         :'data.frame':   720 obs. of  11 variables:</span></span>
+<span><span class="co">#&gt;  @ data         : 'data.frame':  720 obs. of  11 variables:</span></span>
 <span><span class="co">#&gt;  .. $ plant_id    : chr  "P001" "P001" "P001" "P001" ...</span></span>
 <span><span class="co">#&gt;  .. $ block       : int  1 1 1 1 1 1 1 1 1 1 ...</span></span>
 <span><span class="co">#&gt;  .. $ treatment   : chr  "control" "control" "control" "control" ...</span></span>
@@ -267,7 +267,7 @@ from optical transmittance.</p>
 <span><span class="co">#&gt;  .. @ serial          : chr ""</span></span>
 <span><span class="co">#&gt;  .. @ firmware        : chr ""</span></span>
 <span><span class="co">#&gt;  .. @ calibration_date: NULL</span></span>
-<span><span class="co">#&gt;  .. @ metadata        :List of 1</span></span>
+<span><span class="co">#&gt;  .. @ metadata        : List of 1</span></span>
 <span><span class="co">#&gt;  .. .. $ lifecycle: chr "stable"</span></span>
 <span><span class="co">#&gt;  @ protocol     : &lt;agriPlantStress::AgriProtocol&gt;</span></span>
 <span><span class="co">#&gt;  .. @ instrument : &lt;agriPlantStress::AgriInstrument&gt;</span></span>
@@ -278,24 +278,24 @@ from optical transmittance.</p>
 <span><span class="co">#&gt;  .. .. @ serial          : chr ""</span></span>
 <span><span class="co">#&gt;  .. .. @ firmware        : chr ""</span></span>
 <span><span class="co">#&gt;  .. .. @ calibration_date: NULL</span></span>
-<span><span class="co">#&gt;  .. .. @ metadata        :List of 1</span></span>
+<span><span class="co">#&gt;  .. .. @ metadata        : List of 1</span></span>
 <span><span class="co">#&gt;  .. .. .. $ lifecycle: chr "stable"</span></span>
 <span><span class="co">#&gt;  .. @ protocol_id: chr "CFL2060-UPPER-THIRD-03"</span></span>
-<span><span class="co">#&gt;  .. @ settings   :List of 4</span></span>
+<span><span class="co">#&gt;  .. @ settings   : List of 4</span></span>
 <span><span class="co">#&gt;  .. .. $ readings_per_leaf  : num 3</span></span>
 <span><span class="co">#&gt;  .. .. $ avoid_major_veins  : logi TRUE</span></span>
 <span><span class="co">#&gt;  .. .. $ fixed_leaf_position: logi TRUE</span></span>
 <span><span class="co">#&gt;  .. .. $ gps                : logi TRUE</span></span>
 <span><span class="co">#&gt;  .. @ adaptation : NULL</span></span>
 <span><span class="co">#&gt;  .. @ operator   : chr ""</span></span>
-<span><span class="co">#&gt;  .. @ metadata   :List of 1</span></span>
-<span><span class="co">#&gt;  .. .. $ created_at: chr "2026-09-19T14:11:23+0000"</span></span>
+<span><span class="co">#&gt;  .. @ metadata   : List of 1</span></span>
+<span><span class="co">#&gt;  .. .. $ created_at: chr "2026-12-29T16:17:34+0000"</span></span>
 <span><span class="co">#&gt;  @ reference    : NULL</span></span>
 <span><span class="co">#&gt;  @ derived      : logi FALSE</span></span>
-<span><span class="co">#&gt;  @ metadata     :List of 3</span></span>
+<span><span class="co">#&gt;  @ metadata     : List of 3</span></span>
 <span><span class="co">#&gt;  .. $ model     : chr "CFL2060"</span></span>
 <span><span class="co">#&gt;  .. $ index_note: chr "ICF values are dimensionless Falker optical indices. They are not absolute chlorophyll concentrations without calibration."</span></span>
-<span><span class="co">#&gt;  .. $ created_at: chr "2026-09-19T14:11:23+0000"</span></span></code></pre></div>
+<span><span class="co">#&gt;  .. $ created_at: chr "2026-12-29T16:17:34+0000"</span></span></code></pre></div>
 <p>The three values are retained separately.
 <code>agriPlantStress</code> does not assume that a total index must be
 reconstructed by adding the displayed A and B index values. The
@@ -343,6 +343,10 @@ flag a value above it. A flag does not mean automatic deletion.</p>
 <p>Export layouts can differ by model, software generation and locale.
 The importer therefore uses conservative aliases and supports an
 explicit mapping.</p>
+<blockquote>
+<p>Not executed: this chunk reads a file exported by the instrument;
+replace the path with your own export to run it.</p>
+</blockquote>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">real</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/aps_read_clorofilog.html">aps_read_clorofilog</a></span><span class="op">(</span></span>
 <span>  <span class="st">"Falker_export.csv"</span>,</span>
@@ -370,60 +374,60 @@ day.</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/aps_chl_summary.html">aps_chl_summary</a></span><span class="op">(</span><span class="va">chl</span>,by<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"treatment"</span>,<span class="st">"day"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;            treatment day     index  n     mean        sd   median      min</span></span>
-<span><span class="co">#&gt; 1            control   0 ICF_total 20 49.32415 1.8658114 49.71964 43.79879</span></span>
-<span><span class="co">#&gt; 2            control   0     ICF_a 20 30.05431 1.3640765 30.39816 25.90106</span></span>
-<span><span class="co">#&gt; 3            control   0     ICF_b 20 17.77800 0.9558388 17.95950 15.49418</span></span>
-<span><span class="co">#&gt; 4            control   4 ICF_total 20 49.73091 2.0083251 50.07328 44.55501</span></span>
-<span><span class="co">#&gt; 5            control   4     ICF_a 20 30.32337 1.4358474 30.72437 25.91039</span></span>
-<span><span class="co">#&gt; 6            control   4     ICF_b 20 18.02382 1.0222483 18.17031 16.11957</span></span>
-<span><span class="co">#&gt; 7            control   8 ICF_total 20 49.31548 1.8839037 48.75974 45.53623</span></span>
-<span><span class="co">#&gt; 8            control   8     ICF_a 20 29.95811 1.5656381 30.27400 26.39719</span></span>
-<span><span class="co">#&gt; 9            control   8     ICF_b 20 17.61467 0.8759963 17.46429 16.16973</span></span>
-<span><span class="co">#&gt; 10           control  12 ICF_total 20 49.19245 1.8479870 49.43983 45.86654</span></span>
-<span><span class="co">#&gt; 11           control  12     ICF_a 20 29.85012 1.3857700 29.77988 27.53771</span></span>
-<span><span class="co">#&gt; 12           control  12     ICF_b 20 17.80438 0.8640414 17.77392 15.97773</span></span>
-<span><span class="co">#&gt; 13           control  16 ICF_total 20 49.41929 1.8449144 49.57252 45.75368</span></span>
-<span><span class="co">#&gt; 14           control  16     ICF_a 20 30.40578 1.2345062 30.33690 28.02473</span></span>
-<span><span class="co">#&gt; 15           control  16     ICF_b 20 17.71856 0.6600576 17.68330 16.64053</span></span>
-<span><span class="co">#&gt; 16           control  20 ICF_total 20 49.09797 2.0792386 48.90279 45.28020</span></span>
-<span><span class="co">#&gt; 17           control  20     ICF_a 20 30.02903 1.5526620 29.96076 26.94294</span></span>
-<span><span class="co">#&gt; 18           control  20     ICF_b 20 17.59253 1.1560282 17.69851 15.17996</span></span>
-<span><span class="co">#&gt; 19             K_def   0 ICF_total 20 49.29154 1.3463081 49.13453 46.61791</span></span>
-<span><span class="co">#&gt; 20             K_def   0     ICF_a 20 30.14906 1.1137033 30.23161 28.51018</span></span>
-<span><span class="co">#&gt; 21             K_def   0     ICF_b 20 17.70618 0.7551157 17.67164 16.10459</span></span>
-<span><span class="co">#&gt; 22             K_def   4 ICF_total 20 48.36869 1.4653024 48.08674 45.33821</span></span>
-<span><span class="co">#&gt; 23             K_def   4     ICF_a 20 29.44069 1.1631554 29.33374 27.56686</span></span>
-<span><span class="co">#&gt; 24             K_def   4     ICF_b 20 17.58071 0.8220273 17.56608 16.05143</span></span>
-<span><span class="co">#&gt; 25             K_def   8 ICF_total 20 48.21137 1.2594290 48.13774 45.03917</span></span>
-<span><span class="co">#&gt; 26             K_def   8     ICF_a 20 29.48149 1.0446770 29.28270 27.32480</span></span>
-<span><span class="co">#&gt; 27             K_def   8     ICF_b 20 17.42166 0.7051958 17.62629 16.02259</span></span>
-<span><span class="co">#&gt; 28             K_def  12 ICF_total 20 47.47143 1.7086606 47.62289 44.33770</span></span>
-<span><span class="co">#&gt; 29             K_def  12     ICF_a 20 29.13535 0.9673121 28.90746 27.81485</span></span>
-<span><span class="co">#&gt; 30             K_def  12     ICF_b 20 17.10185 0.9356764 17.05671 15.61960</span></span>
-<span><span class="co">#&gt; 31             K_def  16 ICF_total 20 45.89318 1.4488322 45.64627 43.53899</span></span>
-<span><span class="co">#&gt; 32             K_def  16     ICF_a 20 27.90588 0.8471042 27.87600 26.33961</span></span>
-<span><span class="co">#&gt; 33             K_def  16     ICF_b 20 16.50757 0.7898970 16.76509 14.49013</span></span>
-<span><span class="co">#&gt; 34             K_def  20 ICF_total 20 44.44642 2.1135247 44.46989 39.19328</span></span>
-<span><span class="co">#&gt; 35             K_def  20     ICF_a 20 27.01339 1.6692446 27.09291 23.92847</span></span>
-<span><span class="co">#&gt; 36             K_def  20     ICF_b 20 15.87783 0.8138364 15.93036 14.07129</span></span>
-<span><span class="co">#&gt; 37             N_def   0 ICF_total 20 49.40341 1.8407164 49.21998 46.51590</span></span>
-<span><span class="co">#&gt; 38             N_def   0     ICF_a 20 30.17605 1.3110745 30.03999 27.70467</span></span>
-<span><span class="co">#&gt; 39             N_def   0     ICF_b 20 17.56850 0.8013122 17.46350 16.24389</span></span>
-<span><span class="co">#&gt; 40             N_def   4 ICF_total 20 47.68416 1.2734751 47.54779 45.35321</span></span>
-<span><span class="co">#&gt; 41             N_def   4     ICF_a 20 28.88453 1.1003676 28.88085 27.33469</span></span>
-<span><span class="co">#&gt; 42             N_def   4     ICF_b 20 17.41954 0.7848757 17.26628 16.28579</span></span>
-<span><span class="co">#&gt; 43             N_def   8 ICF_total 20 45.38570 2.2068875 45.12530 40.58443</span></span>
-<span><span class="co">#&gt; 44             N_def   8     ICF_a 20 27.46874 1.5583319 27.20717 24.43060</span></span>
-<span><span class="co">#&gt; 45             N_def   8     ICF_b 20 16.39720 1.1767923 16.66321 14.17545</span></span>
-<span><span class="co">#&gt; 46             N_def  12 ICF_total 20 42.28053 1.7039784 41.59296 39.67843</span></span>
-<span><span class="co">#&gt; 47             N_def  12     ICF_a 20 25.84364 1.4375053 25.85953 23.52675</span></span>
-<span><span class="co">#&gt; 48             N_def  12     ICF_b 20 15.34083 0.7554864 15.33950 14.25226</span></span>
-<span><span class="co">#&gt; 49             N_def  16 ICF_total 20 40.18358 1.5536918 40.03969 38.01640</span></span>
-<span><span class="co">#&gt; 50             N_def  16     ICF_a 20 24.75305 1.6938636 24.32366 22.39813</span></span>
-<span><span class="co">#&gt; 51             N_def  16     ICF_b 20 14.13805 0.7378737 14.32962 12.64991</span></span>
-<span><span class="co">#&gt; 52             N_def  20 ICF_total 20 37.33327 1.8804400 37.51377 32.67170</span></span>
-<span><span class="co">#&gt; 53             N_def  20     ICF_a 20 22.92069 1.3515160 23.08411 19.25433</span></span>
-<span><span class="co">#&gt; 54             N_def  20     ICF_b 20 13.39865 0.6789368 13.38070 12.28596</span></span>
+<span><span class="co">#&gt; 1              K_def   0 ICF_total 20 49.29154 1.3463081 49.13453 46.61791</span></span>
+<span><span class="co">#&gt; 2              K_def   0     ICF_a 20 30.14906 1.1137033 30.23161 28.51018</span></span>
+<span><span class="co">#&gt; 3              K_def   0     ICF_b 20 17.70618 0.7551157 17.67164 16.10459</span></span>
+<span><span class="co">#&gt; 4              K_def   4 ICF_total 20 48.36869 1.4653024 48.08674 45.33821</span></span>
+<span><span class="co">#&gt; 5              K_def   4     ICF_a 20 29.44069 1.1631554 29.33374 27.56686</span></span>
+<span><span class="co">#&gt; 6              K_def   4     ICF_b 20 17.58071 0.8220273 17.56608 16.05143</span></span>
+<span><span class="co">#&gt; 7              K_def   8 ICF_total 20 48.21137 1.2594290 48.13774 45.03917</span></span>
+<span><span class="co">#&gt; 8              K_def   8     ICF_a 20 29.48149 1.0446770 29.28270 27.32480</span></span>
+<span><span class="co">#&gt; 9              K_def   8     ICF_b 20 17.42166 0.7051958 17.62629 16.02259</span></span>
+<span><span class="co">#&gt; 10             K_def  12 ICF_total 20 47.47143 1.7086606 47.62289 44.33770</span></span>
+<span><span class="co">#&gt; 11             K_def  12     ICF_a 20 29.13535 0.9673121 28.90746 27.81485</span></span>
+<span><span class="co">#&gt; 12             K_def  12     ICF_b 20 17.10185 0.9356764 17.05671 15.61960</span></span>
+<span><span class="co">#&gt; 13             K_def  16 ICF_total 20 45.89318 1.4488322 45.64627 43.53899</span></span>
+<span><span class="co">#&gt; 14             K_def  16     ICF_a 20 27.90588 0.8471042 27.87600 26.33961</span></span>
+<span><span class="co">#&gt; 15             K_def  16     ICF_b 20 16.50757 0.7898970 16.76509 14.49013</span></span>
+<span><span class="co">#&gt; 16             K_def  20 ICF_total 20 44.44642 2.1135247 44.46989 39.19328</span></span>
+<span><span class="co">#&gt; 17             K_def  20     ICF_a 20 27.01339 1.6692446 27.09291 23.92847</span></span>
+<span><span class="co">#&gt; 18             K_def  20     ICF_b 20 15.87783 0.8138364 15.93036 14.07129</span></span>
+<span><span class="co">#&gt; 19             N_def   0 ICF_total 20 49.40341 1.8407164 49.21998 46.51590</span></span>
+<span><span class="co">#&gt; 20             N_def   0     ICF_a 20 30.17605 1.3110745 30.03999 27.70467</span></span>
+<span><span class="co">#&gt; 21             N_def   0     ICF_b 20 17.56850 0.8013122 17.46350 16.24389</span></span>
+<span><span class="co">#&gt; 22             N_def   4 ICF_total 20 47.68416 1.2734751 47.54779 45.35321</span></span>
+<span><span class="co">#&gt; 23             N_def   4     ICF_a 20 28.88453 1.1003676 28.88085 27.33469</span></span>
+<span><span class="co">#&gt; 24             N_def   4     ICF_b 20 17.41954 0.7848757 17.26628 16.28579</span></span>
+<span><span class="co">#&gt; 25             N_def   8 ICF_total 20 45.38570 2.2068875 45.12530 40.58443</span></span>
+<span><span class="co">#&gt; 26             N_def   8     ICF_a 20 27.46874 1.5583319 27.20717 24.43060</span></span>
+<span><span class="co">#&gt; 27             N_def   8     ICF_b 20 16.39720 1.1767923 16.66321 14.17545</span></span>
+<span><span class="co">#&gt; 28             N_def  12 ICF_total 20 42.28053 1.7039784 41.59296 39.67843</span></span>
+<span><span class="co">#&gt; 29             N_def  12     ICF_a 20 25.84364 1.4375053 25.85953 23.52675</span></span>
+<span><span class="co">#&gt; 30             N_def  12     ICF_b 20 15.34083 0.7554864 15.33950 14.25226</span></span>
+<span><span class="co">#&gt; 31             N_def  16 ICF_total 20 40.18358 1.5536918 40.03969 38.01640</span></span>
+<span><span class="co">#&gt; 32             N_def  16     ICF_a 20 24.75305 1.6938636 24.32366 22.39813</span></span>
+<span><span class="co">#&gt; 33             N_def  16     ICF_b 20 14.13805 0.7378737 14.32962 12.64991</span></span>
+<span><span class="co">#&gt; 34             N_def  20 ICF_total 20 37.33327 1.8804400 37.51377 32.67170</span></span>
+<span><span class="co">#&gt; 35             N_def  20     ICF_a 20 22.92069 1.3515160 23.08411 19.25433</span></span>
+<span><span class="co">#&gt; 36             N_def  20     ICF_b 20 13.39865 0.6789368 13.38070 12.28596</span></span>
+<span><span class="co">#&gt; 37           control   0 ICF_total 20 49.32415 1.8658114 49.71964 43.79879</span></span>
+<span><span class="co">#&gt; 38           control   0     ICF_a 20 30.05431 1.3640765 30.39816 25.90106</span></span>
+<span><span class="co">#&gt; 39           control   0     ICF_b 20 17.77800 0.9558388 17.95950 15.49418</span></span>
+<span><span class="co">#&gt; 40           control   4 ICF_total 20 49.73091 2.0083251 50.07328 44.55501</span></span>
+<span><span class="co">#&gt; 41           control   4     ICF_a 20 30.32337 1.4358474 30.72437 25.91039</span></span>
+<span><span class="co">#&gt; 42           control   4     ICF_b 20 18.02382 1.0222483 18.17031 16.11957</span></span>
+<span><span class="co">#&gt; 43           control   8 ICF_total 20 49.31548 1.8839037 48.75974 45.53623</span></span>
+<span><span class="co">#&gt; 44           control   8     ICF_a 20 29.95811 1.5656381 30.27400 26.39719</span></span>
+<span><span class="co">#&gt; 45           control   8     ICF_b 20 17.61467 0.8759963 17.46429 16.16973</span></span>
+<span><span class="co">#&gt; 46           control  12 ICF_total 20 49.19245 1.8479870 49.43983 45.86654</span></span>
+<span><span class="co">#&gt; 47           control  12     ICF_a 20 29.85012 1.3857700 29.77988 27.53771</span></span>
+<span><span class="co">#&gt; 48           control  12     ICF_b 20 17.80438 0.8640414 17.77392 15.97773</span></span>
+<span><span class="co">#&gt; 49           control  16 ICF_total 20 49.41929 1.8449144 49.57252 45.75368</span></span>
+<span><span class="co">#&gt; 50           control  16     ICF_a 20 30.40578 1.2345062 30.33690 28.02473</span></span>
+<span><span class="co">#&gt; 51           control  16     ICF_b 20 17.71856 0.6600576 17.68330 16.64053</span></span>
+<span><span class="co">#&gt; 52           control  20 ICF_total 20 49.09797 2.0792386 48.90279 45.28020</span></span>
+<span><span class="co">#&gt; 53           control  20     ICF_a 20 30.02903 1.5526620 29.96076 26.94294</span></span>
+<span><span class="co">#&gt; 54           control  20     ICF_b 20 17.59253 1.1560282 17.69851 15.17996</span></span>
 <span><span class="co">#&gt; 55          salinity   0 ICF_total 20 49.76248 2.3027189 49.69437 45.59894</span></span>
 <span><span class="co">#&gt; 56          salinity   0     ICF_a 20 30.36061 1.6879294 30.30033 27.21501</span></span>
 <span><span class="co">#&gt; 57          salinity   0     ICF_b 20 17.72309 0.9639374 17.94319 15.85070</span></span>
@@ -479,60 +483,60 @@ day.</p>
 <span><span class="co">#&gt; 107    water_deficit  20     ICF_a 20 28.19662 1.5715567 27.95091 25.91551</span></span>
 <span><span class="co">#&gt; 108    water_deficit  20     ICF_b 20 16.36305 0.9901394 16.13434 14.08864</span></span>
 <span><span class="co">#&gt;          max</span></span>
-<span><span class="co">#&gt; 1   52.00687</span></span>
-<span><span class="co">#&gt; 2   31.75129</span></span>
-<span><span class="co">#&gt; 3   19.44903</span></span>
-<span><span class="co">#&gt; 4   53.70318</span></span>
-<span><span class="co">#&gt; 5   32.14860</span></span>
-<span><span class="co">#&gt; 6   19.61637</span></span>
-<span><span class="co">#&gt; 7   53.35323</span></span>
-<span><span class="co">#&gt; 8   33.18345</span></span>
-<span><span class="co">#&gt; 9   19.17887</span></span>
-<span><span class="co">#&gt; 10  53.00296</span></span>
-<span><span class="co">#&gt; 11  32.49051</span></span>
-<span><span class="co">#&gt; 12  19.09933</span></span>
-<span><span class="co">#&gt; 13  53.84888</span></span>
-<span><span class="co">#&gt; 14  33.41198</span></span>
-<span><span class="co">#&gt; 15  18.96529</span></span>
-<span><span class="co">#&gt; 16  53.20262</span></span>
-<span><span class="co">#&gt; 17  32.84336</span></span>
-<span><span class="co">#&gt; 18  19.91052</span></span>
-<span><span class="co">#&gt; 19  52.49161</span></span>
-<span><span class="co">#&gt; 20  33.10116</span></span>
-<span><span class="co">#&gt; 21  19.29836</span></span>
-<span><span class="co">#&gt; 22  51.05058</span></span>
-<span><span class="co">#&gt; 23  31.86139</span></span>
-<span><span class="co">#&gt; 24  19.10958</span></span>
-<span><span class="co">#&gt; 25  50.69775</span></span>
-<span><span class="co">#&gt; 26  31.18528</span></span>
-<span><span class="co">#&gt; 27  18.54337</span></span>
-<span><span class="co">#&gt; 28  50.90412</span></span>
-<span><span class="co">#&gt; 29  31.32742</span></span>
-<span><span class="co">#&gt; 30  18.94580</span></span>
-<span><span class="co">#&gt; 31  49.27740</span></span>
-<span><span class="co">#&gt; 32  29.32387</span></span>
-<span><span class="co">#&gt; 33  17.61713</span></span>
-<span><span class="co">#&gt; 34  47.17899</span></span>
-<span><span class="co">#&gt; 35  30.26311</span></span>
-<span><span class="co">#&gt; 36  17.66533</span></span>
-<span><span class="co">#&gt; 37  53.15268</span></span>
-<span><span class="co">#&gt; 38  32.04413</span></span>
-<span><span class="co">#&gt; 39  19.18683</span></span>
-<span><span class="co">#&gt; 40  50.54994</span></span>
-<span><span class="co">#&gt; 41  31.15255</span></span>
-<span><span class="co">#&gt; 42  19.23576</span></span>
-<span><span class="co">#&gt; 43  49.37486</span></span>
-<span><span class="co">#&gt; 44  30.04401</span></span>
-<span><span class="co">#&gt; 45  18.89134</span></span>
-<span><span class="co">#&gt; 46  46.19193</span></span>
-<span><span class="co">#&gt; 47  28.25376</span></span>
-<span><span class="co">#&gt; 48  17.44206</span></span>
-<span><span class="co">#&gt; 49  44.10406</span></span>
-<span><span class="co">#&gt; 50  29.65461</span></span>
-<span><span class="co">#&gt; 51  15.22910</span></span>
-<span><span class="co">#&gt; 52  40.32126</span></span>
-<span><span class="co">#&gt; 53  24.79763</span></span>
-<span><span class="co">#&gt; 54  15.31619</span></span>
+<span><span class="co">#&gt; 1   52.49161</span></span>
+<span><span class="co">#&gt; 2   33.10116</span></span>
+<span><span class="co">#&gt; 3   19.29836</span></span>
+<span><span class="co">#&gt; 4   51.05058</span></span>
+<span><span class="co">#&gt; 5   31.86139</span></span>
+<span><span class="co">#&gt; 6   19.10958</span></span>
+<span><span class="co">#&gt; 7   50.69775</span></span>
+<span><span class="co">#&gt; 8   31.18528</span></span>
+<span><span class="co">#&gt; 9   18.54337</span></span>
+<span><span class="co">#&gt; 10  50.90412</span></span>
+<span><span class="co">#&gt; 11  31.32742</span></span>
+<span><span class="co">#&gt; 12  18.94580</span></span>
+<span><span class="co">#&gt; 13  49.27740</span></span>
+<span><span class="co">#&gt; 14  29.32387</span></span>
+<span><span class="co">#&gt; 15  17.61713</span></span>
+<span><span class="co">#&gt; 16  47.17899</span></span>
+<span><span class="co">#&gt; 17  30.26311</span></span>
+<span><span class="co">#&gt; 18  17.66533</span></span>
+<span><span class="co">#&gt; 19  53.15268</span></span>
+<span><span class="co">#&gt; 20  32.04413</span></span>
+<span><span class="co">#&gt; 21  19.18683</span></span>
+<span><span class="co">#&gt; 22  50.54994</span></span>
+<span><span class="co">#&gt; 23  31.15255</span></span>
+<span><span class="co">#&gt; 24  19.23576</span></span>
+<span><span class="co">#&gt; 25  49.37486</span></span>
+<span><span class="co">#&gt; 26  30.04401</span></span>
+<span><span class="co">#&gt; 27  18.89134</span></span>
+<span><span class="co">#&gt; 28  46.19193</span></span>
+<span><span class="co">#&gt; 29  28.25376</span></span>
+<span><span class="co">#&gt; 30  17.44206</span></span>
+<span><span class="co">#&gt; 31  44.10406</span></span>
+<span><span class="co">#&gt; 32  29.65461</span></span>
+<span><span class="co">#&gt; 33  15.22910</span></span>
+<span><span class="co">#&gt; 34  40.32126</span></span>
+<span><span class="co">#&gt; 35  24.79763</span></span>
+<span><span class="co">#&gt; 36  15.31619</span></span>
+<span><span class="co">#&gt; 37  52.00687</span></span>
+<span><span class="co">#&gt; 38  31.75129</span></span>
+<span><span class="co">#&gt; 39  19.44903</span></span>
+<span><span class="co">#&gt; 40  53.70318</span></span>
+<span><span class="co">#&gt; 41  32.14860</span></span>
+<span><span class="co">#&gt; 42  19.61637</span></span>
+<span><span class="co">#&gt; 43  53.35323</span></span>
+<span><span class="co">#&gt; 44  33.18345</span></span>
+<span><span class="co">#&gt; 45  19.17887</span></span>
+<span><span class="co">#&gt; 46  53.00296</span></span>
+<span><span class="co">#&gt; 47  32.49051</span></span>
+<span><span class="co">#&gt; 48  19.09933</span></span>
+<span><span class="co">#&gt; 49  53.84888</span></span>
+<span><span class="co">#&gt; 50  33.41198</span></span>
+<span><span class="co">#&gt; 51  18.96529</span></span>
+<span><span class="co">#&gt; 52  53.20262</span></span>
+<span><span class="co">#&gt; 53  32.84336</span></span>
+<span><span class="co">#&gt; 54  19.91052</span></span>
 <span><span class="co">#&gt; 55  55.04430</span></span>
 <span><span class="co">#&gt; 56  33.98756</span></span>
 <span><span class="co">#&gt; 57  19.00641</span></span>

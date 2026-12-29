@@ -32,7 +32,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">agriPlantStress</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.0.0</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.1.0</span>
       </span>
     </div>
 
@@ -135,7 +135,7 @@
 light responses</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/wep69/agriPlantStress/blob/main/vignettes/v06-irga-gas-exchange.Rmd" class="external-link"><code>vignettes/v06-irga-gas-exchange.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/wep69/agriPlantStress/blob/HEAD/vignettes/v06-irga-gas-exchange.Rmd" class="external-link"><code>vignettes/v06-irga-gas-exchange.Rmd</code></a></small>
       <div class="hidden name"><code>v06-irga-gas-exchange.Rmd</code></div>
 
     </div>
@@ -151,12 +151,12 @@ guidance emphasizes experimental stability, chamber control, leak/seal
 checks, units, and explicit assumptions in derived variables <span class="citation">(<span class="nocase">Busch et al.</span>
 2024)</span>.</p>
 <p>The canonical variables are
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>,
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>s</mi></msub><annotation encoding="application/x-tex">g_s</annotation></semantics></math>,
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math>,
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>i</mi></msub><annotation encoding="application/x-tex">C_i</annotation></semantics></math>,
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>,
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>g</mi><mi>s</mi></msub><annotation encoding="application/x-tex">g_s</annotation></semantics></math>,
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math>,
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>C</mi><mi>i</mi></msub><annotation encoding="application/x-tex">C_i</annotation></semantics></math>,
 and when available
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>a</mi></msub><annotation encoding="application/x-tex">C_a</annotation></semantics></math>,
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>C</mi><mi>a</mi></msub><annotation encoding="application/x-tex">C_a</annotation></semantics></math>,
 VPD, leaf temperature, PPFD, RH and atmospheric pressure.</p>
 </div>
 <div class="section level2">
@@ -179,7 +179,7 @@ the biological stability criterion.</p>
 <div class="section level2">
 <h2 id="transparent-derived-variables">Transparent derived variables<a class="anchor" aria-label="anchor" href="#transparent-derived-variables"></a>
 </h2>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mi>U</mi><mi>E</mi><mo>=</mo><mi>A</mi><mi>/</mi><mi>E</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>i</mi><mi>W</mi><mi>U</mi><mi>E</mi><mo>=</mo><mi>A</mi><mi>/</mi><msub><mi>g</mi><mi>s</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>C</mi><mi>i</mi></msub><mi>/</mi><msub><mi>C</mi><mi>a</mi></msub><mo>=</mo><msub><mi>C</mi><mi>i</mi></msub><mi>/</mi><msub><mi>C</mi><mi>a</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>W</mi><mi>U</mi><mi>E</mi><mo>=</mo><mi>A</mi><mi>/</mi><mi>E</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>i</mi><mi>W</mi><mi>U</mi><mi>E</mi><mo>=</mo><mi>A</mi><mi>/</mi><msub><mi>g</mi><mi>s</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>C</mi><mi>i</mi></msub><mi>/</mi><msub><mi>C</mi><mi>a</mi></msub><mo>=</mo><msub><mi>C</mi><mi>i</mi></msub><mi>/</mi><msub><mi>C</mi><mi>a</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
 WUE=A/E,\qquad iWUE=A/g_s,\qquad C_i/C_a=C_i/C_a.
 </annotation></semantics></math></p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
@@ -241,6 +241,10 @@ delete measurements.</p>
 <h2 id="importing-li-cor-files">Importing LI-COR files<a class="anchor" aria-label="anchor" href="#importing-li-cor-files"></a>
 </h2>
 <p>For exported tables, use explicit mapping when needed:</p>
+<blockquote>
+<p>Not executed: this chunk reads a file exported by the instrument;
+replace the path with your own export to run it.</p>
+</blockquote>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/aps_read_licor.html">aps_read_licor</a></span><span class="op">(</span><span class="st">"export.csv"</span>,model<span class="op">=</span><span class="st">"LI6800"</span>,backend<span class="op">=</span><span class="st">"internal"</span>,</span>
 <span> mapping<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>A<span class="op">=</span><span class="st">"A"</span>,gs<span class="op">=</span><span class="st">"gsw"</span>,E<span class="op">=</span><span class="st">"E"</span>,Ci<span class="op">=</span><span class="st">"Ci"</span>,Ca<span class="op">=</span><span class="st">"Ca"</span>,Tleaf<span class="op">=</span><span class="st">"Tleaf"</span>,</span>
@@ -249,6 +253,11 @@ delete measurements.</p>
 <code>gasanalyzer</code> <span class="citation">(Tholen 2024)</span>,
 which already supports LI-6800 and LI-6400/6400XT imports and
 recalculation:</p>
+<blockquote>
+<p>Not executed: this chunk reads a native instrument file through the
+optional <code>gasanalyzer</code> backend; replace the path with your
+own file to run it.</p>
+</blockquote>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/aps_read_licor.html">aps_read_licor</a></span><span class="op">(</span><span class="st">"native_file"</span>,model<span class="op">=</span><span class="st">"LI6800"</span>,</span>
 <span>                    backend<span class="op">=</span><span class="st">"gasanalyzer"</span>,recalculate<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
@@ -280,6 +289,10 @@ recalculation:</p>
 FvCB simulations</strong>. Descriptive mode therefore leaves Vcmax/Jmax
 as <code>NA</code>.</p>
 <p>For actual biochemical fitting:</p>
+<blockquote>
+<p>Executed only when the optional <code>plantecophys</code> and
+<code>photosynthesis</code> backends are installed.</p>
+</blockquote>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">f1</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/aps_aci.html">aps_aci</a></span><span class="op">(</span><span class="va">ga</span>,group<span class="op">=</span><span class="st">"curve_id"</span>,backend<span class="op">=</span><span class="st">"plantecophys"</span><span class="op">)</span></span>
 <span><span class="va">f2</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/aps_aci.html">aps_aci</a></span><span class="op">(</span><span class="va">ga</span>,group<span class="op">=</span><span class="st">"curve_id"</span>,backend<span class="op">=</span><span class="st">"photosynthesis"</span><span class="op">)</span></span></code></pre></div>
@@ -297,13 +310,20 @@ scientific method and should be reported.</p>
 <span>               Tleaf<span class="op">=</span><span class="st">"Tleaf"</span>,PPFD<span class="op">=</span><span class="st">"PPFD"</span><span class="op">)</span></span>
 <span><span class="va">lr</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/aps_light_response.html">aps_light_response</a></span><span class="op">(</span><span class="va">gq</span>,group<span class="op">=</span><span class="st">"curve_id"</span>,backend<span class="op">=</span><span class="st">"internal"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">lr</span><span class="op">@</span><span class="va">parameters</span><span class="op">)</span></span>
-<span><span class="co">#&gt;   group  n     Amax      alpha     theta        Rd converged</span></span>
-<span><span class="co">#&gt; 1 AQ001 11 32.27786 0.05783885 0.8353113 1.3239510      TRUE</span></span>
-<span><span class="co">#&gt; 2 AQ002 11 29.71777 0.05000882 0.8482218 0.8344633      TRUE</span></span>
-<span><span class="co">#&gt; 3 AQ003 11 32.12510 0.05793799 0.7720770 1.1540967      TRUE</span></span>
-<span><span class="co">#&gt; 4 AQ004 11 32.66688 0.05599777 0.8414658 1.1492691      TRUE</span></span>
-<span><span class="co">#&gt; 5 AQ005 11 22.17113 0.04385985 0.8887582 0.8356212      TRUE</span></span>
-<span><span class="co">#&gt; 6 AQ006 11 25.20424 0.04970137 0.7316277 1.4250404      TRUE</span></span></code></pre></div>
+<span><span class="co">#&gt;   group  n     Amax Amax_gross A_sat_net      alpha     theta        Rd</span></span>
+<span><span class="co">#&gt; 1 AQ001 11 32.27786   32.27786  30.95391 0.05783885 0.8353113 1.3239510</span></span>
+<span><span class="co">#&gt; 2 AQ002 11 29.71777   29.71777  28.88331 0.05000882 0.8482218 0.8344633</span></span>
+<span><span class="co">#&gt; 3 AQ003 11 32.12510   32.12510  30.97101 0.05793798 0.7720770 1.1540966</span></span>
+<span><span class="co">#&gt; 4 AQ004 11 32.66688   32.66688  31.51761 0.05599777 0.8414658 1.1492692</span></span>
+<span><span class="co">#&gt; 5 AQ005 11 22.17113   22.17113  21.33551 0.04385985 0.8887582 0.8356212</span></span>
+<span><span class="co">#&gt; 6 AQ006 11 25.20424   25.20424  23.77920 0.04970137 0.7316277 1.4250405</span></span>
+<span><span class="co">#&gt;   converged</span></span>
+<span><span class="co">#&gt; 1      TRUE</span></span>
+<span><span class="co">#&gt; 2      TRUE</span></span>
+<span><span class="co">#&gt; 3      TRUE</span></span>
+<span><span class="co">#&gt; 4      TRUE</span></span>
+<span><span class="co">#&gt; 5      TRUE</span></span>
+<span><span class="co">#&gt; 6      TRUE</span></span></code></pre></div>
 <p>The internal didactic model is a non-rectangular hyperbola.
 Specialist analyses can use the optional <code>photosynthesis</code>
 backend.</p>

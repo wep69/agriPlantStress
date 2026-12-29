@@ -32,7 +32,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">agriPlantStress</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.0.0</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.1.0</span>
       </span>
     </div>
 
@@ -135,7 +135,7 @@
 Workflow for Crop-Stress Diagnosis</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/wep69/agriPlantStress/blob/main/vignettes/v00-consolidated-scientific-workflow.Rmd" class="external-link"><code>vignettes/v00-consolidated-scientific-workflow.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/wep69/agriPlantStress/blob/HEAD/vignettes/v00-consolidated-scientific-workflow.Rmd" class="external-link"><code>vignettes/v00-consolidated-scientific-workflow.Rmd</code></a></small>
       <div class="hidden name"><code>v00-consolidated-scientific-workflow.Rmd</code></div>
 
     </div>
@@ -210,7 +210,64 @@ laboratories and EC meters.</p>
 <span> model<span class="op">=</span><span class="st">"CFL2060"</span>,</span>
 <span> profile<span class="op">=</span><span class="st">"falker_clorofilog_cfl2060"</span></span>
 <span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/aps_instrument_profiles.html">aps_instrument_profiles</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="../reference/aps_instrument_profiles.html">aps_instrument_profiles</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="co">#&gt;      instrument_type                   profile</span></span>
+<span><span class="co">#&gt; 1  chlorophyll_meter              generic_spad</span></span>
+<span><span class="co">#&gt; 2  chlorophyll_meter falker_clorofilog_cfl1030</span></span>
+<span><span class="co">#&gt; 3  chlorophyll_meter falker_clorofilog_cfl2060</span></span>
+<span><span class="co">#&gt; 4    pam_fluorometer               generic_pam</span></span>
+<span><span class="co">#&gt; 5   ojip_fluorometer              generic_ojip</span></span>
+<span><span class="co">#&gt; 6               irga              generic_irga</span></span>
+<span><span class="co">#&gt; 7               irga              licor_li6800</span></span>
+<span><span class="co">#&gt; 8               irga              licor_li6400</span></span>
+<span><span class="co">#&gt; 9          porometer         generic_porometer</span></span>
+<span><span class="co">#&gt; 10  pressure_chamber  generic_pressure_chamber</span></span>
+<span><span class="co">#&gt; 11    thermal_camera          flir_radiometric</span></span>
+<span><span class="co">#&gt; 12        rgb_camera               generic_rgb</span></span>
+<span><span class="co">#&gt; 13     multispectral     generic_multispectral</span></span>
+<span><span class="co">#&gt; 14     hyperspectral                  envi_hsi</span></span>
+<span><span class="co">#&gt; 15     hyperspectral           specim_envi_nir</span></span>
+<span><span class="co">#&gt; 16 spectroradiometer          generic_spectrum</span></span>
+<span><span class="co">#&gt; 17     lab_nutrition               generic_lab</span></span>
+<span><span class="co">#&gt; 18          ec_meter                generic_ec</span></span>
+<span><span class="co">#&gt;                                                                           scope</span></span>
+<span><span class="co">#&gt; 1                                               SPAD/relative chlorophyll index</span></span>
+<span><span class="co">#&gt; 2                      Falker clorofiLOG CFL1030: ICF total/a/b optical indices</span></span>
+<span><span class="co">#&gt; 3    Falker clorofiLOG CFL2060: ICF total/a/b, GPS-capable acquisition metadata</span></span>
+<span><span class="co">#&gt; 4                      PAM fluorescence: Fo/Fm/Fs/Fm'/Fo', derived PSII metrics</span></span>
+<span><span class="co">#&gt; 5                                         fast OJIP fluorescence trace metadata</span></span>
+<span><span class="co">#&gt; 6             generic infrared gas analyser: A, gs, E, Ci, Ca, VPD, Tleaf, PPFD</span></span>
+<span><span class="co">#&gt; 7                       LI-COR LI-6800 gas-exchange acquisition/import contract</span></span>
+<span><span class="co">#&gt; 8                LI-COR LI-6400/6400XT gas-exchange acquisition/import contract</span></span>
+<span><span class="co">#&gt; 9                                       leaf porometer conductance measurements</span></span>
+<span><span class="co">#&gt; 10                Scholander-type pressure-chamber water-potential measurements</span></span>
+<span><span class="co">#&gt; 11                                            FLIR radiometric temperature data</span></span>
+<span><span class="co">#&gt; 12                                                  RGB image and EXIF metadata</span></span>
+<span><span class="co">#&gt; 13                                               multiband proximal/UAV imagery</span></span>
+<span><span class="co">#&gt; 14                              ENVI Standard hyperspectral BIL/BIP/BSQ exports</span></span>
+<span><span class="co">#&gt; 15 Specim-compatible NIR hyperspectral ENVI exports; no proprietary raw decoder</span></span>
+<span><span class="co">#&gt; 16                                              leaf/canopy reflectance spectra</span></span>
+<span><span class="co">#&gt; 17                                          laboratory tissue nutrient analysis</span></span>
+<span><span class="co">#&gt; 18                                         electrical-conductivity measurements</span></span>
+<span><span class="co">#&gt;    lifecycle</span></span>
+<span><span class="co">#&gt; 1     stable</span></span>
+<span><span class="co">#&gt; 2     stable</span></span>
+<span><span class="co">#&gt; 3     stable</span></span>
+<span><span class="co">#&gt; 4     stable</span></span>
+<span><span class="co">#&gt; 5     stable</span></span>
+<span><span class="co">#&gt; 6     stable</span></span>
+<span><span class="co">#&gt; 7     stable</span></span>
+<span><span class="co">#&gt; 8     stable</span></span>
+<span><span class="co">#&gt; 9     stable</span></span>
+<span><span class="co">#&gt; 10    stable</span></span>
+<span><span class="co">#&gt; 11    stable</span></span>
+<span><span class="co">#&gt; 12    stable</span></span>
+<span><span class="co">#&gt; 13   planned</span></span>
+<span><span class="co">#&gt; 14    stable</span></span>
+<span><span class="co">#&gt; 15    stable</span></span>
+<span><span class="co">#&gt; 16    stable</span></span>
+<span><span class="co">#&gt; 17    stable</span></span>
+<span><span class="co">#&gt; 18    stable</span></span></code></pre></div>
 <p>Protocols should preserve adaptation state, light intensity, chamber
 settings, emissivity, distance, leaf/tissue position and calibration
 state when relevant.</p>
@@ -223,27 +280,338 @@ state when relevant.</p>
 <span> <span class="fu"><a href="../reference/aps_demo_data.html">aps_demo_data</a></span><span class="op">(</span><span class="st">"clorofilog_cfl2060"</span><span class="op">)</span>,</span>
 <span> instrument<span class="op">=</span><span class="va">falker</span></span>
 <span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/aps_chl_summary.html">aps_chl_summary</a></span><span class="op">(</span><span class="va">chl</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="../reference/aps_chl_summary.html">aps_chl_summary</a></span><span class="op">(</span><span class="va">chl</span><span class="op">)</span></span>
+<span><span class="co">#&gt;   .group     index   n     mean      sd   median     min     max</span></span>
+<span><span class="co">#&gt; 1    all ICF_total 720 46.69136 3.46963 47.34312 32.6717 55.0443</span></span></code></pre></div>
 <p>ICF/SPAD/CCI are optical indices. Calibration to chemical chlorophyll
 or N is study-specific.</p>
 </div>
 <div class="section level2">
 <h2 id="pam-fluorescence">4. PAM fluorescence<a class="anchor" aria-label="anchor" href="#pam-fluorescence"></a>
 </h2>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>v</mi></msub><mi>/</mi><msub><mi>F</mi><mi>m</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>F</mi><mi>m</mi></msub><mo>−</mo><msub><mi>F</mi><mi>o</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msub><mi>F</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>F</mi><mi>v</mi></msub><mi>/</mi><msub><mi>F</mi><mi>m</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>F</mi><mi>m</mi></msub><mo>−</mo><msub><mi>F</mi><mi>o</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msub><mi>F</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">
 F_v/F_m=(F_m-F_o)/F_m
 </annotation></semantics></math></p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mi>I</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msubsup><mi>F</mi><mi>m</mi><mo>′</mo></msubsup><mo>−</mo><msub><mi>F</mi><mi>s</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msubsup><mi>F</mi><mi>m</mi><mo>′</mo></msubsup></mrow><annotation encoding="application/x-tex">
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>Y</mi><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mi>I</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msubsup><mi>F</mi><mi>m</mi><mo>′</mo></msubsup><mo>−</mo><msub><mi>F</mi><mi>s</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msubsup><mi>F</mi><mi>m</mi><mo>′</mo></msubsup></mrow><annotation encoding="application/x-tex">
 Y(II)=(F_m'-F_s)/F_m'
 </annotation></semantics></math></p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mi>P</mi><mi>Q</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>F</mi><mi>m</mi></msub><mo>−</mo><msubsup><mi>F</mi><mi>m</mi><mo>′</mo></msubsup><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msubsup><mi>F</mi><mi>m</mi><mo>′</mo></msubsup></mrow><annotation encoding="application/x-tex">
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>N</mi><mi>P</mi><mi>Q</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>F</mi><mi>m</mi></msub><mo>−</mo><msubsup><mi>F</mi><mi>m</mi><mo>′</mo></msubsup><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msubsup><mi>F</mi><mi>m</mi><mo>′</mo></msubsup></mrow><annotation encoding="application/x-tex">
 NPQ=(F_m-F_m')/F_m'
 </annotation></semantics></math></p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">pam</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/aps_pam.html">aps_pam</a></span><span class="op">(</span><span class="fu"><a href="../reference/aps_demo_data.html">aps_demo_data</a></span><span class="op">(</span><span class="st">"pam"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/aps_pam.html">aps_fvfm</a></span><span class="op">(</span><span class="va">pam</span><span class="op">)</span></span>
+<span><span class="co">#&gt;   [1] 0.8379381 0.8333776 0.8337928 0.8382136 0.8358135 0.8381234 0.8327817</span></span>
+<span><span class="co">#&gt;   [8] 0.8378934 0.8364285 0.8357072 0.8309486 0.8370436 0.8400938 0.8375936</span></span>
+<span><span class="co">#&gt;  [15] 0.8314428 0.8309815 0.8433532 0.8362002 0.8360342 0.8392513 0.8353605</span></span>
+<span><span class="co">#&gt;  [22] 0.8273776 0.8386200 0.8382816 0.8380679 0.8439599 0.8344238 0.8320798</span></span>
+<span><span class="co">#&gt;  [29] 0.8319411 0.8308147 0.8336533 0.8309401 0.8238592 0.8380903 0.8304890</span></span>
+<span><span class="co">#&gt;  [36] 0.8445848 0.8372964 0.8344923 0.8359262 0.8262064 0.8320199 0.8383582</span></span>
+<span><span class="co">#&gt;  [43] 0.8306559 0.8350364 0.8314886 0.8311270 0.8313568 0.8346086 0.8350023</span></span>
+<span><span class="co">#&gt;  [50] 0.8335700 0.8331748 0.8377673 0.8302298 0.8316737 0.8347484 0.8397659</span></span>
+<span><span class="co">#&gt;  [57] 0.8387455 0.8394288 0.8398266 0.8351488 0.8421091 0.8358851 0.8389391</span></span>
+<span><span class="co">#&gt;  [64] 0.8414393 0.8306405 0.8351704 0.8430161 0.8320369 0.8336846 0.8330037</span></span>
+<span><span class="co">#&gt;  [71] 0.8341442 0.8361845 0.8308045 0.8341623 0.8392453 0.8380952 0.8323905</span></span>
+<span><span class="co">#&gt;  [78] 0.8291753 0.8227514 0.8345762 0.8333722 0.8354640 0.8373614 0.8356859</span></span>
+<span><span class="co">#&gt;  [85] 0.8347816 0.8361701 0.8373918 0.8320853 0.8301007 0.8421056 0.8313232</span></span>
+<span><span class="co">#&gt;  [92] 0.8364243 0.8318283 0.8359500 0.8399303 0.8365462 0.8259772 0.8347770</span></span>
+<span><span class="co">#&gt;  [99] 0.8382424 0.8350675 0.8340510 0.8337433 0.8328011 0.8379728 0.8381255</span></span>
+<span><span class="co">#&gt; [106] 0.8386460 0.8403341 0.8332988 0.8305347 0.8328132 0.8361054 0.8375081</span></span>
+<span><span class="co">#&gt; [113] 0.8295138 0.8282404 0.8370417 0.8353306 0.8431503 0.8358909 0.8339430</span></span>
+<span><span class="co">#&gt; [120] 0.8377385 0.8341105 0.8346545 0.8239394 0.8246376 0.8219617 0.8215539</span></span>
+<span><span class="co">#&gt; [127] 0.8297731 0.8356854 0.8285109 0.8235120 0.8164133 0.8220434 0.8300940</span></span>
+<span><span class="co">#&gt; [134] 0.8316871 0.8276391 0.8264736 0.8209263 0.8189754 0.8308037 0.8308487</span></span>
+<span><span class="co">#&gt; [141] 0.8384303 0.8199588 0.8131822 0.8128887 0.8340027 0.8350868 0.8265528</span></span>
+<span><span class="co">#&gt; [148] 0.8296558 0.8188817 0.8099592 0.8403741 0.8267897 0.8285102 0.8241788</span></span>
+<span><span class="co">#&gt; [155] 0.8227213 0.8209929 0.8379506 0.8274434 0.8290731 0.8276027 0.8192678</span></span>
+<span><span class="co">#&gt; [162] 0.8226875 0.8293067 0.8276796 0.8274676 0.8263969 0.8155015 0.8157308</span></span>
+<span><span class="co">#&gt; [169] 0.8312260 0.8382817 0.8260744 0.8260855 0.8225520 0.8200835 0.8412730</span></span>
+<span><span class="co">#&gt; [176] 0.8347896 0.8227443 0.8206528 0.8226098 0.8173752 0.8337227 0.8308546</span></span>
+<span><span class="co">#&gt; [183] 0.8226668 0.8183767 0.8199337 0.8191910 0.8323023 0.8316966 0.8282729</span></span>
+<span><span class="co">#&gt; [190] 0.8297635 0.8152856 0.8180090 0.8307765 0.8309210 0.8301412 0.8369221</span></span>
+<span><span class="co">#&gt; [197] 0.8193868 0.8172912 0.8377754 0.8301288 0.8252139 0.8290172 0.8214162</span></span>
+<span><span class="co">#&gt; [204] 0.8189803 0.8325902 0.8293691 0.8281256 0.8251846 0.8223784 0.8266840</span></span>
+<span><span class="co">#&gt; [211] 0.8259780 0.8324478 0.8284048 0.8213142 0.8194309 0.8166648 0.8290869</span></span>
+<span><span class="co">#&gt; [218] 0.8255779 0.8269650 0.8180419 0.8195939 0.8137091 0.8349957 0.8375396</span></span>
+<span><span class="co">#&gt; [225] 0.8281632 0.8249181 0.8190662 0.8190212 0.8311389 0.8291537 0.8351891</span></span>
+<span><span class="co">#&gt; [232] 0.8186658 0.8204804 0.8166117 0.8366680 0.8337873 0.8299578 0.8167200</span></span>
+<span><span class="co">#&gt; [239] 0.8205347 0.8169414 0.8339465 0.8247398 0.8250597 0.8170791 0.8173787</span></span>
+<span><span class="co">#&gt; [246] 0.8104582 0.8363194 0.8417472 0.8233341 0.8229545 0.8126009 0.8070564</span></span>
+<span><span class="co">#&gt; [253] 0.8423412 0.8388690 0.8268626 0.8228891 0.8144182 0.8080673 0.8399023</span></span>
+<span><span class="co">#&gt; [260] 0.8200695 0.8260111 0.8263503 0.8131987 0.8085927 0.8309017 0.8311362</span></span>
+<span><span class="co">#&gt; [267] 0.8267924 0.8179667 0.8053346 0.8095914 0.8335708 0.8369174 0.8270721</span></span>
+<span><span class="co">#&gt; [274] 0.8263921 0.8148947 0.8034000 0.8376717 0.8317873 0.8224098 0.8232024</span></span>
+<span><span class="co">#&gt; [281] 0.8120226 0.8114116 0.8371028 0.8332782 0.8340866 0.8206545 0.8163855</span></span>
+<span><span class="co">#&gt; [288] 0.8063335 0.8328135 0.8332534 0.8265598 0.8168744 0.8145266 0.8090177</span></span>
+<span><span class="co">#&gt; [295] 0.8367576 0.8345857 0.8240822 0.8184234 0.8135861 0.8121799 0.8317580</span></span>
+<span><span class="co">#&gt; [302] 0.8359261 0.8257470 0.8197155 0.8156465 0.8145235 0.8366107 0.8284112</span></span>
+<span><span class="co">#&gt; [309] 0.8238820 0.8233136 0.8146994 0.8155491 0.8436055 0.8277410 0.8229961</span></span>
+<span><span class="co">#&gt; [316] 0.8286359 0.8120700 0.8067261 0.8351571 0.8299691 0.8263414 0.8200410</span></span>
+<span><span class="co">#&gt; [323] 0.8097533 0.8111655 0.8314236 0.8353964 0.8219387 0.8268302 0.8162816</span></span>
+<span><span class="co">#&gt; [330] 0.8053405 0.8328471 0.8291071 0.8313792 0.8288662 0.8174212 0.8080883</span></span>
+<span><span class="co">#&gt; [337] 0.8304388 0.8312334 0.8266848 0.8168092 0.8202062 0.8125581 0.8396722</span></span>
+<span><span class="co">#&gt; [344] 0.8410110 0.8258191 0.8292653 0.8175112 0.8097262 0.8399375 0.8268288</span></span>
+<span><span class="co">#&gt; [351] 0.8296147 0.8246732 0.8148078 0.8109810 0.8384485 0.8294383 0.8299642</span></span>
+<span><span class="co">#&gt; [358] 0.8196029 0.8207533 0.8101512 0.8367674 0.8254023 0.8149737 0.8188006</span></span>
+<span><span class="co">#&gt; [365] 0.7999491 0.8073673 0.8372197 0.8246068 0.8207549 0.8178215 0.8113238</span></span>
+<span><span class="co">#&gt; [372] 0.8047173 0.8375464 0.8276948 0.8185218 0.8144437 0.8122837 0.8001774</span></span>
+<span><span class="co">#&gt; [379] 0.8287439 0.8312734 0.8247794 0.8149279 0.8124716 0.7923307 0.8363622</span></span>
+<span><span class="co">#&gt; [386] 0.8337749 0.8213013 0.8162426 0.8106233 0.8003316 0.8425870 0.8315034</span></span>
+<span><span class="co">#&gt; [393] 0.8176056 0.8203708 0.8133533 0.8054581 0.8321927 0.8315352 0.8208998</span></span>
+<span><span class="co">#&gt; [400] 0.8135699 0.8040422 0.7992897 0.8340702 0.8293424 0.8221511 0.8125636</span></span>
+<span><span class="co">#&gt; [407] 0.8195980 0.8028924 0.8238689 0.8316244 0.8223272 0.8199414 0.8089925</span></span>
+<span><span class="co">#&gt; [414] 0.7995772 0.8283435 0.8244364 0.8244289 0.8187886 0.8082490 0.8003936</span></span>
+<span><span class="co">#&gt; [421] 0.8374069 0.8312288 0.8254606 0.8140092 0.8085558 0.8000586 0.8337748</span></span>
+<span><span class="co">#&gt; [428] 0.8298898 0.8273324 0.8132349 0.8057068 0.8052598 0.8340080 0.8237775</span></span>
+<span><span class="co">#&gt; [435] 0.8189449 0.8175682 0.8081242 0.8079046 0.8404498 0.8312355 0.8265662</span></span>
+<span><span class="co">#&gt; [442] 0.8213406 0.7958009 0.8073902 0.8346619 0.8252326 0.8229983 0.8134707</span></span>
+<span><span class="co">#&gt; [449] 0.8090402 0.7937791 0.8322450 0.8278683 0.8195234 0.8177664 0.8141548</span></span>
+<span><span class="co">#&gt; [456] 0.8033145 0.8383304 0.8305091 0.8195620 0.8139122 0.8113458 0.8023410</span></span>
+<span><span class="co">#&gt; [463] 0.8352316 0.8361811 0.8252300 0.8180847 0.8056301 0.7987730 0.8263902</span></span>
+<span><span class="co">#&gt; [470] 0.8332974 0.8215180 0.8129390 0.8080504 0.7997914 0.8340812 0.8269763</span></span>
+<span><span class="co">#&gt; [477] 0.8258435 0.8222942 0.8087472 0.8034204 0.8357745 0.8349148 0.8235620</span></span>
+<span><span class="co">#&gt; [484] 0.8194132 0.8135317 0.8060151 0.8370993 0.8320335 0.8213590 0.8220785</span></span>
+<span><span class="co">#&gt; [491] 0.8107558 0.8112647 0.8316059 0.8242905 0.8266884 0.8178556 0.8078470</span></span>
+<span><span class="co">#&gt; [498] 0.8044957 0.8450835 0.8261785 0.8227058 0.8199638 0.8068897 0.8097277</span></span>
+<span><span class="co">#&gt; [505] 0.8346304 0.8350699 0.8279296 0.8223712 0.8124060 0.8116919 0.8355333</span></span>
+<span><span class="co">#&gt; [512] 0.8344035 0.8232244 0.8184382 0.8152264 0.8102924 0.8326043 0.8341462</span></span>
+<span><span class="co">#&gt; [519] 0.8250199 0.8236411 0.8107052 0.8116597 0.8373007 0.8250013 0.8224117</span></span>
+<span><span class="co">#&gt; [526] 0.8221693 0.8117033 0.8021849 0.8350641 0.8300685 0.8252404 0.8257643</span></span>
+<span><span class="co">#&gt; [533] 0.8107518 0.8066230 0.8381841 0.8280345 0.8291930 0.8172889 0.8130829</span></span>
+<span><span class="co">#&gt; [540] 0.8024465 0.8272271 0.8293878 0.8262993 0.8147438 0.8116500 0.8064835</span></span>
+<span><span class="co">#&gt; [547] 0.8295980 0.8349440 0.8278027 0.8219476 0.8084272 0.8064189 0.8430030</span></span>
+<span><span class="co">#&gt; [554] 0.8329149 0.8181167 0.8194810 0.8127255 0.8111969 0.8337942 0.8302029</span></span>
+<span><span class="co">#&gt; [561] 0.8217308 0.8146658 0.8245826 0.8116818 0.8336637 0.8345192 0.8301353</span></span>
+<span><span class="co">#&gt; [568] 0.8164365 0.8120497 0.8062955 0.8293759 0.8299600 0.8205391 0.8193347</span></span>
+<span><span class="co">#&gt; [575] 0.8155825 0.8075343 0.8381127 0.8309741 0.8274090 0.8093406 0.8145420</span></span>
+<span><span class="co">#&gt; [582] 0.8072828 0.8415707 0.8333357 0.8216482 0.8226103 0.8090406 0.8074591</span></span>
+<span><span class="co">#&gt; [589] 0.8391909 0.8308619 0.8263068 0.8190656 0.8062689 0.8140636 0.8313812</span></span>
+<span><span class="co">#&gt; [596] 0.8263897 0.8273871 0.8245966 0.8102760 0.8180077 0.8368226 0.8256804</span></span>
+<span><span class="co">#&gt; [603] 0.8169214 0.8062058 0.7961568 0.7839794 0.8310055 0.8228276 0.8225245</span></span>
+<span><span class="co">#&gt; [610] 0.8053968 0.7959543 0.7750273 0.8334848 0.8215242 0.8149620 0.8005767</span></span>
+<span><span class="co">#&gt; [617] 0.7915819 0.7781211 0.8311693 0.8184613 0.8139024 0.7944879 0.7892865</span></span>
+<span><span class="co">#&gt; [624] 0.7746474 0.8333024 0.8293290 0.8109319 0.8076298 0.7850952 0.7751032</span></span>
+<span><span class="co">#&gt; [631] 0.8330408 0.8258806 0.8205633 0.8044321 0.7928560 0.7806854 0.8346388</span></span>
+<span><span class="co">#&gt; [638] 0.8300614 0.8210040 0.8078538 0.7970394 0.7742157 0.8349513 0.8361993</span></span>
+<span><span class="co">#&gt; [645] 0.8148770 0.8049961 0.7919193 0.7837212 0.8335704 0.8278393 0.8207771</span></span>
+<span><span class="co">#&gt; [652] 0.7990179 0.7962406 0.7847289 0.8362847 0.8295527 0.8172745 0.8087281</span></span>
+<span><span class="co">#&gt; [659] 0.7907377 0.7864502 0.8263874 0.8196723 0.8184459 0.8073511 0.7918119</span></span>
+<span><span class="co">#&gt; [666] 0.7820596 0.8308617 0.8215959 0.8109125 0.8071354 0.7959124 0.7806825</span></span>
+<span><span class="co">#&gt; [673] 0.8378961 0.8220770 0.8156495 0.8028455 0.7972981 0.7757666 0.8301967</span></span>
+<span><span class="co">#&gt; [680] 0.8255075 0.8203883 0.8080861 0.7952727 0.7751976 0.8324323 0.8271104</span></span>
+<span><span class="co">#&gt; [687] 0.8120863 0.8002544 0.7935986 0.7818109 0.8353459 0.8361636 0.8112249</span></span>
+<span><span class="co">#&gt; [694] 0.8109256 0.7968130 0.7753052 0.8396805 0.8276248 0.8155635 0.8111511</span></span>
+<span><span class="co">#&gt; [701] 0.7954830 0.7880220 0.8337881 0.8248656 0.8165933 0.8084756 0.7941729</span></span>
+<span><span class="co">#&gt; [708] 0.7755339 0.8272795 0.8208351 0.8191824 0.8025966 0.7895121 0.7696966</span></span>
+<span><span class="co">#&gt; [715] 0.8318843 0.8248433 0.8202834 0.8117445 0.7896166 0.7765462</span></span>
 <span><span class="fu"><a href="../reference/aps_pam.html">aps_yii</a></span><span class="op">(</span><span class="va">pam</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/aps_pam.html">aps_npq</a></span><span class="op">(</span><span class="va">pam</span><span class="op">)</span></span></code></pre></div>
+<span><span class="co">#&gt;   [1] 0.5428469 0.5668144 0.5663339 0.5543296 0.5604478 0.5575391 0.5655361</span></span>
+<span><span class="co">#&gt;   [8] 0.5616271 0.5626799 0.5594183 0.5591030 0.5580973 0.5422653 0.5415702</span></span>
+<span><span class="co">#&gt;  [15] 0.5331977 0.5600688 0.5515056 0.5676061 0.5777144 0.5536515 0.5707099</span></span>
+<span><span class="co">#&gt;  [22] 0.5789616 0.5509906 0.5677951 0.5604332 0.5786396 0.5523686 0.5631849</span></span>
+<span><span class="co">#&gt;  [29] 0.5567245 0.5735802 0.5612519 0.5353261 0.5803147 0.5659897 0.5555471</span></span>
+<span><span class="co">#&gt;  [36] 0.5746193 0.5716650 0.5570019 0.5526095 0.5490021 0.5505402 0.5759123</span></span>
+<span><span class="co">#&gt;  [43] 0.5631405 0.5813269 0.5758379 0.5747349 0.5487508 0.5590402 0.5370403</span></span>
+<span><span class="co">#&gt;  [50] 0.5577084 0.5519666 0.5644125 0.5553257 0.5636142 0.5609831 0.5644434</span></span>
+<span><span class="co">#&gt;  [57] 0.5736478 0.5657868 0.5652136 0.5669396 0.5514988 0.5617662 0.5536135</span></span>
+<span><span class="co">#&gt;  [64] 0.5526416 0.5761877 0.5678138 0.5626935 0.5587415 0.5557703 0.5477405</span></span>
+<span><span class="co">#&gt;  [71] 0.5383715 0.5645188 0.5656423 0.5540136 0.5671402 0.5675965 0.5709122</span></span>
+<span><span class="co">#&gt;  [78] 0.5744444 0.5563174 0.5604683 0.5685656 0.5617953 0.5674717 0.5499807</span></span>
+<span><span class="co">#&gt;  [85] 0.5854084 0.5767060 0.5618176 0.5603163 0.5406659 0.5520027 0.5634604</span></span>
+<span><span class="co">#&gt;  [92] 0.5692535 0.5549756 0.5774301 0.5457721 0.5520675 0.5813540 0.5476916</span></span>
+<span><span class="co">#&gt;  [99] 0.5510434 0.5715066 0.5581819 0.5488539 0.5451691 0.5392205 0.5620097</span></span>
+<span><span class="co">#&gt; [106] 0.5612072 0.5489115 0.5716290 0.5517301 0.5535393 0.5438656 0.5523927</span></span>
+<span><span class="co">#&gt; [113] 0.5343484 0.5481813 0.5447294 0.5456520 0.5513695 0.5395979 0.5650277</span></span>
+<span><span class="co">#&gt; [120] 0.5666857 0.5540168 0.5381669 0.5505942 0.5176571 0.5022750 0.5005872</span></span>
+<span><span class="co">#&gt; [127] 0.5728184 0.5464270 0.5230669 0.5159192 0.4977634 0.4786850 0.5670942</span></span>
+<span><span class="co">#&gt; [134] 0.5350049 0.5439134 0.5569513 0.5097589 0.4753095 0.5559563 0.5443710</span></span>
+<span><span class="co">#&gt; [141] 0.5357169 0.5306955 0.5126600 0.4812677 0.5584610 0.5530299 0.5219275</span></span>
+<span><span class="co">#&gt; [148] 0.5244515 0.5067018 0.4960338 0.5779546 0.5375589 0.5203457 0.5392575</span></span>
+<span><span class="co">#&gt; [155] 0.5055849 0.4868030 0.5720550 0.5490413 0.5426249 0.5242070 0.5080169</span></span>
+<span><span class="co">#&gt; [162] 0.4881514 0.5770718 0.5268740 0.5623973 0.5214062 0.4855063 0.5007431</span></span>
+<span><span class="co">#&gt; [169] 0.5680820 0.5356312 0.5365866 0.5091754 0.5086137 0.4639254 0.5780510</span></span>
+<span><span class="co">#&gt; [176] 0.5484937 0.5241999 0.5184641 0.4905383 0.4912322 0.5628034 0.5562163</span></span>
+<span><span class="co">#&gt; [183] 0.5180356 0.5242983 0.5033240 0.4842599 0.5600985 0.5346690 0.5359590</span></span>
+<span><span class="co">#&gt; [190] 0.5174814 0.5096424 0.4908720 0.5567864 0.5495870 0.5532787 0.5077072</span></span>
+<span><span class="co">#&gt; [197] 0.5025823 0.4963893 0.5536224 0.5600665 0.5475406 0.5269294 0.5251612</span></span>
+<span><span class="co">#&gt; [204] 0.5075984 0.5644241 0.5464645 0.5249665 0.5308862 0.4984971 0.4816076</span></span>
+<span><span class="co">#&gt; [211] 0.5801609 0.5404349 0.5398307 0.5319451 0.4932940 0.4863923 0.5979889</span></span>
+<span><span class="co">#&gt; [218] 0.5563746 0.5420448 0.5246295 0.4854221 0.4896304 0.5577258 0.5613304</span></span>
+<span><span class="co">#&gt; [225] 0.5299557 0.5132092 0.5146808 0.4847085 0.5449180 0.5465019 0.5316712</span></span>
+<span><span class="co">#&gt; [232] 0.5070771 0.5040789 0.4979141 0.5538967 0.5387597 0.5454331 0.5257059</span></span>
+<span><span class="co">#&gt; [239] 0.5088026 0.4766930 0.5466116 0.5652687 0.5393252 0.4934610 0.5049672</span></span>
+<span><span class="co">#&gt; [246] 0.4925576 0.5482371 0.5282948 0.5453923 0.5198524 0.4836515 0.4988253</span></span>
+<span><span class="co">#&gt; [253] 0.5555204 0.5403624 0.5017390 0.5028800 0.4870719 0.4853150 0.5443233</span></span>
+<span><span class="co">#&gt; [260] 0.5488142 0.5175694 0.5235809 0.4974677 0.4685958 0.5605951 0.5614197</span></span>
+<span><span class="co">#&gt; [267] 0.5313629 0.4953989 0.4966953 0.4756291 0.5469643 0.5470196 0.5555073</span></span>
+<span><span class="co">#&gt; [274] 0.5161842 0.5055235 0.4818706 0.5473848 0.5483638 0.5339493 0.5079579</span></span>
+<span><span class="co">#&gt; [281] 0.5134090 0.4752996 0.5691245 0.5318511 0.5237644 0.5232779 0.5062710</span></span>
+<span><span class="co">#&gt; [288] 0.4899723 0.5576316 0.5533769 0.5223525 0.5178390 0.5118953 0.4636799</span></span>
+<span><span class="co">#&gt; [295] 0.5571853 0.5692607 0.5447718 0.5177900 0.4955109 0.4621465 0.5827002</span></span>
+<span><span class="co">#&gt; [302] 0.5394305 0.5139192 0.5340324 0.4989122 0.4907706 0.5860974 0.5390635</span></span>
+<span><span class="co">#&gt; [309] 0.5403962 0.5139006 0.4861287 0.4882348 0.5571026 0.5406715 0.5430874</span></span>
+<span><span class="co">#&gt; [316] 0.5131381 0.4768221 0.4709039 0.5551198 0.5452385 0.5202571 0.5146767</span></span>
+<span><span class="co">#&gt; [323] 0.5296548 0.4886474 0.5486446 0.5355489 0.5426130 0.5214131 0.4920678</span></span>
+<span><span class="co">#&gt; [330] 0.4787764 0.5590472 0.5349470 0.5322086 0.5132212 0.5030203 0.4817544</span></span>
+<span><span class="co">#&gt; [337] 0.5773604 0.5500164 0.5355796 0.5165712 0.4879284 0.5026485 0.5587059</span></span>
+<span><span class="co">#&gt; [344] 0.5692677 0.5389756 0.5061888 0.5017234 0.4782883 0.5734094 0.5496945</span></span>
+<span><span class="co">#&gt; [351] 0.5371485 0.5335757 0.5146222 0.4826149 0.5436506 0.5465952 0.5373046</span></span>
+<span><span class="co">#&gt; [358] 0.5269267 0.5027492 0.4882577 0.5485320 0.5312779 0.5064483 0.5047630</span></span>
+<span><span class="co">#&gt; [365] 0.4648929 0.4661587 0.5417434 0.5423250 0.5329484 0.4934445 0.4588606</span></span>
+<span><span class="co">#&gt; [372] 0.4407744 0.5551745 0.5390118 0.5146667 0.5184174 0.4604647 0.4404210</span></span>
+<span><span class="co">#&gt; [379] 0.5336594 0.5231446 0.5065912 0.5032377 0.4526233 0.4472658 0.5654044</span></span>
+<span><span class="co">#&gt; [386] 0.5402553 0.5248520 0.5179167 0.5032613 0.4314711 0.5793051 0.5465139</span></span>
+<span><span class="co">#&gt; [393] 0.5343857 0.4906946 0.4722380 0.4623088 0.5516625 0.5328531 0.5334299</span></span>
+<span><span class="co">#&gt; [400] 0.4876786 0.4768962 0.4538122 0.5660896 0.5480776 0.5273859 0.4949044</span></span>
+<span><span class="co">#&gt; [407] 0.4663201 0.4445559 0.5728061 0.5137455 0.5074743 0.4880398 0.4812902</span></span>
+<span><span class="co">#&gt; [414] 0.4790263 0.5557861 0.5733957 0.5246319 0.5027161 0.4507539 0.4815646</span></span>
+<span><span class="co">#&gt; [421] 0.5408921 0.5150729 0.5121115 0.5083654 0.4606475 0.4724892 0.5549819</span></span>
+<span><span class="co">#&gt; [428] 0.5356036 0.5236042 0.4653179 0.4798150 0.4522682 0.5459940 0.5465599</span></span>
+<span><span class="co">#&gt; [435] 0.5257142 0.5057461 0.4735227 0.4321151 0.5613573 0.5455503 0.5309197</span></span>
+<span><span class="co">#&gt; [442] 0.5028891 0.4763280 0.4435453 0.5505062 0.5316028 0.5071676 0.5068816</span></span>
+<span><span class="co">#&gt; [449] 0.4801965 0.4629685 0.5506241 0.5473234 0.5068667 0.4938184 0.4741533</span></span>
+<span><span class="co">#&gt; [456] 0.4469818 0.5609880 0.5386480 0.5358103 0.5147331 0.4753585 0.4310589</span></span>
+<span><span class="co">#&gt; [463] 0.5682549 0.5249856 0.5240006 0.5044580 0.4930348 0.4455705 0.5502931</span></span>
+<span><span class="co">#&gt; [470] 0.5116328 0.5067956 0.5173904 0.4590576 0.4417333 0.5692508 0.5536908</span></span>
+<span><span class="co">#&gt; [477] 0.5439680 0.4916586 0.4716654 0.4453942 0.5628415 0.5427101 0.5157749</span></span>
+<span><span class="co">#&gt; [484] 0.4845003 0.4577556 0.4385152 0.5478061 0.5492237 0.5207352 0.4818920</span></span>
+<span><span class="co">#&gt; [491] 0.4696740 0.4562721 0.5598364 0.5398243 0.5098887 0.4727423 0.4527288</span></span>
+<span><span class="co">#&gt; [498] 0.4321991 0.5515546 0.5452522 0.5126508 0.5139818 0.4555398 0.4324442</span></span>
+<span><span class="co">#&gt; [505] 0.5504180 0.5188299 0.5301401 0.4990300 0.4846732 0.4365674 0.5678973</span></span>
+<span><span class="co">#&gt; [512] 0.5402886 0.5068612 0.4885077 0.4911563 0.4458786 0.5458294 0.5431866</span></span>
+<span><span class="co">#&gt; [519] 0.5272369 0.5160628 0.4687802 0.4585282 0.5517201 0.5620810 0.5168932</span></span>
+<span><span class="co">#&gt; [526] 0.4882046 0.4444185 0.4417345 0.5603392 0.5272278 0.5328390 0.4890468</span></span>
+<span><span class="co">#&gt; [533] 0.4470984 0.4330866 0.5530878 0.5545815 0.5148127 0.4861879 0.4546434</span></span>
+<span><span class="co">#&gt; [540] 0.4451827 0.5593788 0.5624620 0.5252470 0.4882689 0.4688629 0.4639799</span></span>
+<span><span class="co">#&gt; [547] 0.5476337 0.5346416 0.5085203 0.4892077 0.4785259 0.4543872 0.5650698</span></span>
+<span><span class="co">#&gt; [554] 0.5510236 0.5132212 0.4723978 0.4952784 0.4602594 0.5599978 0.5274133</span></span>
+<span><span class="co">#&gt; [561] 0.4873990 0.4856123 0.4548498 0.4387220 0.5498410 0.5408792 0.5144335</span></span>
+<span><span class="co">#&gt; [568] 0.5081261 0.4475262 0.4356182 0.5580710 0.5437683 0.5150570 0.4925782</span></span>
+<span><span class="co">#&gt; [575] 0.4875483 0.4304081 0.5421971 0.5487133 0.5185509 0.5066476 0.4540581</span></span>
+<span><span class="co">#&gt; [582] 0.4402681 0.5535619 0.5537866 0.5086414 0.4971905 0.4869303 0.4529145</span></span>
+<span><span class="co">#&gt; [589] 0.5431224 0.5454257 0.5051669 0.4967905 0.4704877 0.4487030 0.5542510</span></span>
+<span><span class="co">#&gt; [596] 0.5378686 0.5157957 0.4717269 0.4735092 0.4292928 0.5585951 0.5333719</span></span>
+<span><span class="co">#&gt; [603] 0.4872370 0.4544279 0.4303600 0.4061356 0.5639070 0.5265916 0.5017356</span></span>
+<span><span class="co">#&gt; [610] 0.4794423 0.4321886 0.3817323 0.5532007 0.5408249 0.5087121 0.4573625</span></span>
+<span><span class="co">#&gt; [617] 0.4029134 0.3926682 0.5485125 0.5284967 0.4921603 0.4669411 0.4204507</span></span>
+<span><span class="co">#&gt; [624] 0.4114792 0.5599040 0.5441395 0.5143212 0.4680302 0.4348942 0.3792045</span></span>
+<span><span class="co">#&gt; [631] 0.5595818 0.5513735 0.4959515 0.4722749 0.4304771 0.3995502 0.5577679</span></span>
+<span><span class="co">#&gt; [638] 0.5395373 0.4907581 0.4936477 0.4498735 0.3892987 0.5464451 0.5328143</span></span>
+<span><span class="co">#&gt; [645] 0.4881071 0.4393459 0.4355626 0.3875808 0.5817822 0.5466545 0.5017291</span></span>
+<span><span class="co">#&gt; [652] 0.4801639 0.4240230 0.3739743 0.5476348 0.5325985 0.5211292 0.4571057</span></span>
+<span><span class="co">#&gt; [659] 0.4404793 0.3863471 0.5610564 0.5277029 0.5050683 0.4523036 0.4263201</span></span>
+<span><span class="co">#&gt; [666] 0.3996542 0.5512246 0.5432022 0.5059118 0.4523129 0.4196027 0.3725643</span></span>
+<span><span class="co">#&gt; [673] 0.5644867 0.5153755 0.4955197 0.4580047 0.4232925 0.3788683 0.5603669</span></span>
+<span><span class="co">#&gt; [680] 0.5300241 0.4928982 0.4625719 0.4268207 0.3798549 0.5714588 0.5253067</span></span>
+<span><span class="co">#&gt; [687] 0.4897118 0.4657758 0.4400182 0.3595494 0.5567311 0.5286283 0.5049311</span></span>
+<span><span class="co">#&gt; [694] 0.4518365 0.4394325 0.3897871 0.5556329 0.5083325 0.4997960 0.4457014</span></span>
+<span><span class="co">#&gt; [701] 0.4267196 0.3575410 0.5667627 0.5327458 0.4960236 0.4607291 0.4329005</span></span>
+<span><span class="co">#&gt; [708] 0.3830854 0.5433987 0.5336723 0.4960250 0.4660410 0.4342149 0.3841681</span></span>
+<span><span class="co">#&gt; [715] 0.5587035 0.5555360 0.4954510 0.4652979 0.4192806 0.3932933</span></span>
+<span><span class="fu"><a href="../reference/aps_pam.html">aps_npq</a></span><span class="op">(</span><span class="va">pam</span><span class="op">)</span></span>
+<span><span class="co">#&gt;   [1] 0.6993283 0.7369203 0.7017963 0.8174894 0.7254772 0.7003175 0.8272277</span></span>
+<span><span class="co">#&gt;   [8] 0.6644317 0.7317363 0.6996225 0.6897290 0.7460139 0.6790296 0.7227920</span></span>
+<span><span class="co">#&gt;  [15] 0.7826216 0.7844391 0.7653133 0.7166664 0.8139821 0.7726192 0.7236171</span></span>
+<span><span class="co">#&gt;  [22] 0.7418785 0.7115157 0.7451497 0.7133145 0.7798367 0.8442432 0.7438835</span></span>
+<span><span class="co">#&gt;  [29] 0.7260869 0.7674660 0.7445546 0.8264436 0.7089125 0.6971513 0.7555189</span></span>
+<span><span class="co">#&gt;  [36] 0.7515976 0.6747254 0.7967681 0.7515170 0.7607941 0.7725284 0.7007239</span></span>
+<span><span class="co">#&gt;  [43] 0.7467672 0.7262170 0.6562806 0.7721499 0.7977318 0.8475605 0.7958430</span></span>
+<span><span class="co">#&gt;  [50] 0.7182612 0.8811883 0.7196953 0.7693255 0.8424197 0.7789872 0.8498768</span></span>
+<span><span class="co">#&gt;  [57] 0.6862493 0.8386196 0.6812385 0.7249457 0.7909715 0.7517231 0.6648966</span></span>
+<span><span class="co">#&gt;  [64] 0.7233572 0.7442351 0.7169530 0.7094485 0.7757221 0.6863349 0.6990921</span></span>
+<span><span class="co">#&gt;  [71] 0.7170279 0.7496484 0.8714942 0.6466028 0.6990329 0.7632031 0.7378985</span></span>
+<span><span class="co">#&gt;  [78] 0.8471534 0.7362708 0.8131205 0.7190769 0.8342868 0.7263921 0.7315576</span></span>
+<span><span class="co">#&gt;  [85] 0.7667849 0.8329883 0.7582703 0.7385912 0.8253661 0.7814856 0.8421078</span></span>
+<span><span class="co">#&gt;  [92] 0.7685524 0.7360462 0.8263481 0.8744794 0.6648898 0.6864165 0.7016913</span></span>
+<span><span class="co">#&gt;  [99] 0.7361043 0.6967562 0.7538060 0.8139930 0.7513277 0.7358406 0.6848928</span></span>
+<span><span class="co">#&gt; [106] 0.7437346 0.7612349 0.7920790 0.7483676 0.7544018 0.7763703 0.7074168</span></span>
+<span><span class="co">#&gt; [113] 0.7286392 0.7127870 0.8205976 0.7839501 0.7607459 0.6228845 0.7502390</span></span>
+<span><span class="co">#&gt; [120] 0.7993134 0.7386769 0.8007576 0.9065380 0.8610984 1.0429620 1.0056932</span></span>
+<span><span class="co">#&gt; [127] 0.6950121 0.7475038 0.8647663 0.8832569 1.0137233 1.0450460 0.7866368</span></span>
+<span><span class="co">#&gt; [134] 0.7886507 0.7994733 0.8510456 1.0252205 1.0346514 0.6872531 0.7006541</span></span>
+<span><span class="co">#&gt; [141] 0.8447576 0.9055898 0.9492915 1.0938704 0.7362164 0.7814690 0.8072688</span></span>
+<span><span class="co">#&gt; [148] 0.9579189 0.9784729 0.9491460 0.7347257 0.8040001 0.8196606 0.9343611</span></span>
+<span><span class="co">#&gt; [155] 1.0030619 1.0232209 0.6333636 0.7742846 0.8133853 0.8413462 0.9601202</span></span>
+<span><span class="co">#&gt; [162] 1.0201622 0.7751753 0.7942262 0.8072551 0.9394262 0.9938512 1.0224077</span></span>
+<span><span class="co">#&gt; [169] 0.7221101 0.7631403 0.8290203 0.9763810 0.9839419 1.0319004 0.7115018</span></span>
+<span><span class="co">#&gt; [176] 0.8177958 0.9084220 0.9116398 0.9449460 1.0240378 0.7240389 0.7702661</span></span>
+<span><span class="co">#&gt; [183] 0.8087505 0.8377680 1.0232722 1.0433584 0.7915135 0.7837176 0.8317654</span></span>
+<span><span class="co">#&gt; [190] 0.9336183 0.9333075 1.0438997 0.7223107 0.8142137 0.7355938 0.8294754</span></span>
+<span><span class="co">#&gt; [197] 0.9736454 1.1000319 0.8001232 0.8734368 0.7485435 0.8314880 0.9013948</span></span>
+<span><span class="co">#&gt; [204] 0.9907324 0.6992509 0.7175298 0.8240420 0.9240402 0.9281778 1.0834218</span></span>
+<span><span class="co">#&gt; [211] 0.8279794 0.8519889 0.9182541 0.9023298 0.9888367 1.0343277 0.7383597</span></span>
+<span><span class="co">#&gt; [218] 0.7261597 0.8325083 0.9130947 1.0236918 1.0288172 0.7686290 0.8422618</span></span>
+<span><span class="co">#&gt; [225] 0.9121976 0.9872857 0.9207337 0.9785448 0.7794268 0.7943561 0.9108991</span></span>
+<span><span class="co">#&gt; [232] 0.9705543 0.8983717 0.9927046 0.7164326 0.7047568 0.8172346 0.9329363</span></span>
+<span><span class="co">#&gt; [239] 1.0402910 1.0281863 0.6803682 0.8042568 0.9167562 0.9280466 1.0347319</span></span>
+<span><span class="co">#&gt; [246] 1.0742616 0.7910506 0.8278084 0.7609009 0.9763840 1.0898049 1.0933408</span></span>
+<span><span class="co">#&gt; [253] 0.6801248 0.8154248 0.9529890 1.0348788 1.0585946 1.0853035 0.8178320</span></span>
+<span><span class="co">#&gt; [260] 0.7323305 0.9224032 0.8723726 1.0611286 1.1951832 0.7398162 0.8659542</span></span>
+<span><span class="co">#&gt; [267] 0.8587481 0.9663201 1.0409146 1.0625189 0.8262626 0.7706525 0.9132128</span></span>
+<span><span class="co">#&gt; [274] 0.9490861 1.0301292 1.1587332 0.8323208 0.7799458 0.9225058 0.9528068</span></span>
+<span><span class="co">#&gt; [281] 1.0268832 1.1534273 0.7882218 0.7477100 0.9031104 0.9881461 1.0081208</span></span>
+<span><span class="co">#&gt; [288] 1.1015419 0.7224733 0.7854376 0.8287459 1.0019048 1.0927778 1.0806868</span></span>
+<span><span class="co">#&gt; [295] 0.8121369 0.7586886 0.8481504 0.9136708 1.1426989 1.1601780 0.7634460</span></span>
+<span><span class="co">#&gt; [302] 0.7749835 0.8578759 1.0195075 0.9870804 1.0112355 0.6775056 0.8549884</span></span>
+<span><span class="co">#&gt; [309] 0.9786533 0.9804475 1.0230298 1.0921117 0.7686373 0.8231999 0.8524442</span></span>
+<span><span class="co">#&gt; [316] 0.9913318 1.0181550 1.1398436 0.8650042 0.7612469 0.8845110 0.9883680</span></span>
+<span><span class="co">#&gt; [323] 0.9980220 1.0655766 0.7478269 0.7982571 0.8616059 0.9722501 0.9446635</span></span>
+<span><span class="co">#&gt; [330] 1.0862413 0.7634266 0.8575836 0.8986422 1.0176685 1.0162865 1.1105224</span></span>
+<span><span class="co">#&gt; [337] 0.7390591 0.7871294 0.9379208 0.9325577 0.9685972 1.0881268 0.7263279</span></span>
+<span><span class="co">#&gt; [344] 0.8040999 0.8439277 0.9469812 1.0422048 1.1474657 0.7282888 0.7926034</span></span>
+<span><span class="co">#&gt; [351] 0.8467810 0.9047686 1.0039606 1.1004605 0.6875646 0.7718269 0.8657553</span></span>
+<span><span class="co">#&gt; [358] 0.8928044 1.0461334 1.1387622 0.6465848 0.7326719 0.9172821 1.0079306</span></span>
+<span><span class="co">#&gt; [365] 1.1059412 1.2176306 0.7301767 0.7683889 0.8558488 1.0107784 1.1582044</span></span>
+<span><span class="co">#&gt; [372] 1.1850301 0.6938137 0.8383864 0.9028245 1.0075203 1.0901781 1.2397410</span></span>
+<span><span class="co">#&gt; [379] 0.7580447 0.8203409 0.8823978 0.9465302 1.1906424 1.1550134 0.7484023</span></span>
+<span><span class="co">#&gt; [386] 0.9313122 0.9715125 0.9651929 1.1059091 1.2412595 0.7792302 0.8831091</span></span>
+<span><span class="co">#&gt; [393] 0.8462380 1.0465146 1.1494323 1.2743952 0.6850654 0.8359191 0.9485888</span></span>
+<span><span class="co">#&gt; [400] 1.1020027 1.1951453 1.1720040 0.6622178 0.7702572 0.8930123 0.9978109</span></span>
+<span><span class="co">#&gt; [407] 1.1685815 1.2698726 0.7238475 0.8417028 0.8294761 0.9946554 1.0507166</span></span>
+<span><span class="co">#&gt; [414] 1.2295191 0.8420254 0.8210410 0.9658571 1.0055128 1.1328286 1.2029981</span></span>
+<span><span class="co">#&gt; [421] 0.8143065 0.8061749 0.8972384 1.0134206 1.1545626 1.1385908 0.6994372</span></span>
+<span><span class="co">#&gt; [428] 0.8415880 0.8989524 1.0496294 1.1056841 1.2394259 0.7175304 0.7851531</span></span>
+<span><span class="co">#&gt; [435] 0.9225724 1.0933405 1.0697337 1.2651665 0.8654373 0.8008873 0.9269900</span></span>
+<span><span class="co">#&gt; [442] 0.9174450 1.1116591 1.2220544 0.7158980 0.7427105 0.9840458 1.1065086</span></span>
+<span><span class="co">#&gt; [449] 1.1063813 1.1993008 0.7432845 0.8534635 0.9200274 1.0900232 1.2021707</span></span>
+<span><span class="co">#&gt; [456] 1.2626138 0.7326892 0.8360581 0.9228363 0.9317232 1.1274474 1.1914944</span></span>
+<span><span class="co">#&gt; [463] 0.7427491 0.8245102 0.9738214 1.0347445 1.0987323 1.1059262 0.7226066</span></span>
+<span><span class="co">#&gt; [470] 0.8591601 0.8645375 1.0727383 1.0666550 1.2373609 0.7312018 0.8277461</span></span>
+<span><span class="co">#&gt; [477] 0.9208072 0.9754284 1.0910378 1.2600318 0.7415146 0.7199594 1.0371329</span></span>
+<span><span class="co">#&gt; [484] 1.0126459 1.2334516 1.3102022 0.7625315 0.8069058 0.9544761 1.0088917</span></span>
+<span><span class="co">#&gt; [491] 1.1836502 1.2569013 0.8181351 0.8899636 0.9067394 1.0637302 1.1341247</span></span>
+<span><span class="co">#&gt; [498] 1.2515486 0.7337093 0.8668895 1.0247313 1.1309009 1.2114082 1.3077633</span></span>
+<span><span class="co">#&gt; [505] 0.7068702 0.8637531 0.9460820 1.1098921 1.1434003 1.3273901 0.7678046</span></span>
+<span><span class="co">#&gt; [512] 0.7687294 0.8434893 1.0598165 1.1466174 1.2587236 0.6907401 0.8281119</span></span>
+<span><span class="co">#&gt; [519] 0.9309923 1.0458733 1.1910503 1.2916029 0.7429325 0.8255341 0.9164419</span></span>
+<span><span class="co">#&gt; [526] 1.0827047 1.1596392 1.3387153 0.6987645 0.8339389 0.9747045 0.9565000</span></span>
+<span><span class="co">#&gt; [533] 1.2164919 1.2897209 0.8558396 0.7894240 0.9635016 1.0737543 1.1207798</span></span>
+<span><span class="co">#&gt; [540] 1.2457405 0.7776167 0.8964067 1.0017189 1.1002597 1.1971753 1.2183107</span></span>
+<span><span class="co">#&gt; [547] 0.6780168 0.7231800 0.9606977 0.9981888 1.1490935 1.3041516 0.6840323</span></span>
+<span><span class="co">#&gt; [554] 0.8922259 0.9817018 0.9706926 1.2059523 1.3053390 0.6781876 0.9222497</span></span>
+<span><span class="co">#&gt; [561] 0.9574148 1.0059317 1.1115069 1.2818285 0.8181930 0.8457562 1.0212251</span></span>
+<span><span class="co">#&gt; [568] 1.1391296 1.2484383 1.2802384 0.6640631 0.7619055 1.0668319 1.0674788</span></span>
+<span><span class="co">#&gt; [575] 1.1607811 1.3084960 0.7059250 0.8525898 0.9524110 1.0411732 1.1020974</span></span>
+<span><span class="co">#&gt; [582] 1.3486317 0.8762090 0.7660433 0.9098320 1.0106550 1.1997581 1.3177724</span></span>
+<span><span class="co">#&gt; [589] 0.7711922 0.8525942 0.8610244 1.1302831 1.1614974 1.2985987 0.7234899</span></span>
+<span><span class="co">#&gt; [596] 0.8380379 0.8699178 1.0109993 1.1346255 1.3044560 0.8274029 0.8716042</span></span>
+<span><span class="co">#&gt; [603] 1.0034221 1.1323515 1.3506123 1.4922364 0.7476703 0.8339064 0.9719286</span></span>
+<span><span class="co">#&gt; [610] 1.1507649 1.3548650 1.3597121 0.7436597 0.8941746 0.9676013 1.2136140</span></span>
+<span><span class="co">#&gt; [617] 1.2746230 1.5444239 0.6917081 0.8171670 1.0667980 1.1546764 1.4144842</span></span>
+<span><span class="co">#&gt; [624] 1.4809646 0.7826406 0.9068704 0.9422773 1.0406910 1.2816564 1.4231496</span></span>
+<span><span class="co">#&gt; [631] 0.6961923 0.9065454 0.9873872 1.1576509 1.3431948 1.5175580 0.7183219</span></span>
+<span><span class="co">#&gt; [638] 0.8416036 0.9616196 1.0880038 1.3745737 1.4951596 0.6922322 0.8086500</span></span>
+<span><span class="co">#&gt; [645] 0.9674152 1.1958903 1.4228490 1.4802046 0.7595335 0.8715430 1.0501149</span></span>
+<span><span class="co">#&gt; [652] 1.2007112 1.2606017 1.4690819 0.7023754 0.9209734 0.9166546 1.0971057</span></span>
+<span><span class="co">#&gt; [659] 1.3041005 1.5094486 0.7887101 0.8228048 1.0098124 1.1651639 1.3438863</span></span>
+<span><span class="co">#&gt; [666] 1.4839382 0.7910459 0.8808385 0.9384335 1.1004871 1.2935883 1.4941959</span></span>
+<span><span class="co">#&gt; [673] 0.8075319 0.8311308 1.1076476 1.1414217 1.3246386 1.4409705 0.7075203</span></span>
+<span><span class="co">#&gt; [680] 0.8532996 1.0672546 1.1318586 1.3499304 1.4763357 0.7423669 0.8574232</span></span>
+<span><span class="co">#&gt; [687] 0.9296974 1.1487310 1.3009468 1.5072081 0.7986332 0.9384718 1.0871588</span></span>
+<span><span class="co">#&gt; [694] 1.1948541 1.2522200 1.5184869 0.7330512 0.9651197 0.9239429 1.2346839</span></span>
+<span><span class="co">#&gt; [701] 1.2700949 1.5376200 0.7420386 0.9060756 1.0564467 1.1647284 1.2685912</span></span>
+<span><span class="co">#&gt; [708] 1.4738315 0.7200660 0.8806411 1.1637513 1.1146751 1.3572614 1.4876482</span></span>
+<span><span class="co">#&gt; [715] 0.7290135 0.8732216 1.0248863 1.2562730 1.2848829 1.4908035</span></span></code></pre></div>
 <p>ETR requires explicit optical assumptions; generic absorptance/PSII
 partition values are not silently inserted.</p>
 </div>
@@ -270,16 +638,16 @@ transform.</p>
 <h2 id="gas-exchange">6. Gas exchange<a class="anchor" aria-label="anchor" href="#gas-exchange"></a>
 </h2>
 <p>The IRGA layer preserves
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>,
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>s</mi></msub><annotation encoding="application/x-tex">g_s</annotation></semantics></math>,
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math>,
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>i</mi></msub><annotation encoding="application/x-tex">C_i</annotation></semantics></math>,
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>a</mi></msub><annotation encoding="application/x-tex">C_a</annotation></semantics></math>,
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>,
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>g</mi><mi>s</mi></msub><annotation encoding="application/x-tex">g_s</annotation></semantics></math>,
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math>,
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>C</mi><mi>i</mi></msub><annotation encoding="application/x-tex">C_i</annotation></semantics></math>,
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>C</mi><mi>a</mi></msub><annotation encoding="application/x-tex">C_a</annotation></semantics></math>,
 leaf temperature, VPD and PPFD when available.</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># gas &lt;- aps_irga(irga_data)</span></span>
 <span><span class="co"># aps_wue(gas)</span></span></code></pre></div>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mi>U</mi><mi>E</mi><mo>=</mo><mi>A</mi><mi>/</mi><mi>E</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>i</mi><mi>W</mi><mi>U</mi><mi>E</mi><mo>=</mo><mi>A</mi><mi>/</mi><msub><mi>g</mi><mi>s</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>W</mi><mi>U</mi><mi>E</mi><mo>=</mo><mi>A</mi><mi>/</mi><mi>E</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>i</mi><mi>W</mi><mi>U</mi><mi>E</mi><mo>=</mo><mi>A</mi><mi>/</mi><msub><mi>g</mi><mi>s</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
 WUE=A/E,\qquad iWUE=A/g_s.
 </annotation></semantics></math></p>
 <p>A-Ci and light-response analyses retain their model assumptions and
@@ -290,11 +658,12 @@ optional backend provenance.</p>
 </h2>
 <p>Pressure-chamber sign conventions remain explicit.</p>
 <p>Relative water content is:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi>W</mi><mi>C</mi><mo>=</mo><mfrac><mrow><mi>F</mi><mi>W</mi><mo>−</mo><mi>D</mi><mi>W</mi></mrow><mrow><mi>T</mi><mi>W</mi><mo>−</mo><mi>D</mi><mi>W</mi></mrow></mfrac><mo>×</mo><mn>100</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>R</mi><mi>W</mi><mi>C</mi><mo>=</mo><mfrac><mrow><mi>F</mi><mi>W</mi><mo>−</mo><mi>D</mi><mi>W</mi></mrow><mrow><mi>T</mi><mi>W</mi><mo>−</mo><mi>D</mi><mi>W</mi></mrow></mfrac><mo>×</mo><mn>100</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
 RWC=\frac{FW-DW}{TW-DW}\times100.
 </annotation></semantics></math></p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/aps_rwc.html">aps_rwc</a></span><span class="op">(</span><span class="fl">8</span>,<span class="fl">10</span>,<span class="fl">2</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/aps_rwc.html">aps_rwc</a></span><span class="op">(</span><span class="fl">8</span>,<span class="fl">10</span>,<span class="fl">2</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] 75</span></span></code></pre></div>
 <p>Multiplying all three masses by the same positive number must leave
 RWC unchanged; 1.0.0 freezes this as a metamorphic regression test.</p>
 </div>
@@ -304,11 +673,12 @@ RWC unchanged; 1.0.0 freezes this as a metamorphic regression test.</p>
 <p>Radiometric interpretation retains emissivity, reflected temperature,
 atmospheric temperature, RH, distance and mask.</p>
 <p>Empirical CWSI:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mi>W</mi><mi>S</mi><mi>I</mi><mo>=</mo><mfrac><mrow><msub><mi>T</mi><mi>c</mi></msub><mo>−</mo><msub><mi>T</mi><mrow><mi>w</mi><mi>e</mi><mi>t</mi></mrow></msub></mrow><mrow><msub><mi>T</mi><mrow><mi>d</mi><mi>r</mi><mi>y</mi></mrow></msub><mo>−</mo><msub><mi>T</mi><mrow><mi>w</mi><mi>e</mi><mi>t</mi></mrow></msub></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>C</mi><mi>W</mi><mi>S</mi><mi>I</mi><mo>=</mo><mfrac><mrow><msub><mi>T</mi><mi>c</mi></msub><mo>−</mo><msub><mi>T</mi><mrow><mi>w</mi><mi>e</mi><mi>t</mi></mrow></msub></mrow><mrow><msub><mi>T</mi><mrow><mi>d</mi><mi>r</mi><mi>y</mi></mrow></msub><mo>−</mo><msub><mi>T</mi><mrow><mi>w</mi><mi>e</mi><mi>t</mi></mrow></msub></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
 CWSI=\frac{T_c-T_{wet}}{T_{dry}-T_{wet}}.
 </annotation></semantics></math></p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/aps_cwsi.html">aps_cwsi</a></span><span class="op">(</span><span class="fl">28</span>,<span class="fl">24</span>,<span class="fl">32</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/aps_cwsi.html">aps_cwsi</a></span><span class="op">(</span><span class="fl">28</span>,<span class="fl">24</span>,<span class="fl">32</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] 0.5</span></span></code></pre></div>
 <p>Wet and dry references are explicit. The package does not create a
 universal crop baseline.</p>
 </div>
@@ -337,7 +707,26 @@ retained.</p>
 <span><span class="op">)</span></span></code></pre></div>
 <p>Sufficiency intervals are external scientific references:</p>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/aps_sufficiency.html">aps_sufficiency</a></span><span class="op">(</span><span class="va">nutrition</span>,<span class="fu"><a href="../reference/aps_demo_data.html">aps_demo_data</a></span><span class="op">(</span><span class="st">"sufficiency_ranges"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/aps_sufficiency.html">aps_sufficiency</a></span><span class="op">(</span><span class="va">nutrition</span>,<span class="fu"><a href="../reference/aps_demo_data.html">aps_demo_data</a></span><span class="op">(</span><span class="st">"sufficiency_ranges"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; &lt;agriPlantStress::AgriSufficiency&gt;</span></span>
+<span><span class="co">#&gt;  @ diagnosis: 'data.frame':  2880 obs. of  6 variables:</span></span>
+<span><span class="co">#&gt;  .. $ sample_id: int  1 2 3 4 5 6 7 8 9 10 ...</span></span>
+<span><span class="co">#&gt;  .. $ nutrient : chr  "N" "N" "N" "N" ...</span></span>
+<span><span class="co">#&gt;  .. $ value    : num  3.45 3.27 3.09 2.45 2.39 ...</span></span>
+<span><span class="co">#&gt;  .. $ lower    : num  2.9 2.9 2.9 2.9 2.9 2.9 2.9 2.9 2.9 2.9 ...</span></span>
+<span><span class="co">#&gt;  .. $ upper    : num  3.7 3.7 3.7 3.7 3.7 3.7 3.7 3.7 3.7 3.7 ...</span></span>
+<span><span class="co">#&gt;  .. $ status   : chr  "within_range" "within_range" "within_range" "below_range" ...</span></span>
+<span><span class="co">#&gt;  @ ranges   : 'data.frame':  6 obs. of  5 variables:</span></span>
+<span><span class="co">#&gt;  .. $ nutrient: chr  "N" "P" "K" "Ca" ...</span></span>
+<span><span class="co">#&gt;  .. $ lower   : num  2.9 0.27 2.4 1.25 0.36 0.23</span></span>
+<span><span class="co">#&gt;  .. $ upper   : num  3.7 0.39 3.5 1.9 0.6 0.36</span></span>
+<span><span class="co">#&gt;  .. $ unit    : chr  "%" "%" "%" "%" ...</span></span>
+<span><span class="co">#&gt;  .. $ source  : chr  "synthetic_teaching_range" "synthetic_teaching_range" "synthetic_teaching_range" "synthetic_teaching_range" ...</span></span>
+<span><span class="co">#&gt;  @ metadata : List of 4</span></span>
+<span><span class="co">#&gt;  .. $ created_at  : chr "2026-12-29T16:17:13+0000"</span></span>
+<span><span class="co">#&gt;  .. $ tissue      : chr "diagnostic leaf"</span></span>
+<span><span class="co">#&gt;  .. $ growth_stage: chr "documented stage"</span></span>
+<span><span class="co">#&gt;  .. $ warning     : chr "The package does not certify that supplied ranges are valid for the crop, tissue, stage, environment or analytical method."</span></span></code></pre></div>
 <p>They are not hard-coded universal recommendations.</p>
 </div>
 <div class="section level2">
@@ -345,7 +734,7 @@ retained.</p>
 </h2>
 <p>An <code>AgriSalinity</code> object can combine EC with Na, K, Cl, Ca
 and Mg and derive transparent ionic ratios such as:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mi>a</mi><mi>/</mi><mi>K</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>N</mi><mi>a</mi><mi>/</mi><mi>K</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
 Na/K.
 </annotation></semantics></math></p>
 <p>Crop, extract and measurement-context thresholds remain external to
@@ -366,7 +755,20 @@ the generic API.</p>
 <span> ratio_selection<span class="op">=</span><span class="st">"canonical"</span></span>
 <span><span class="op">)</span></span>
 <span><span class="va">dr</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/aps_dris.html">aps_dris</a></span><span class="op">(</span><span class="va">d</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">12</span>,<span class="op">]</span>,<span class="va">dn</span>,id<span class="op">=</span><span class="st">"sample_id"</span>,method<span class="op">=</span><span class="st">"jones"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/aps_dris.html">aps_dris_nbi</a></span><span class="op">(</span><span class="va">dr</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="../reference/aps_dris.html">aps_dris_nbi</a></span><span class="op">(</span><span class="va">dr</span><span class="op">)</span></span>
+<span><span class="co">#&gt;    sample_id       NBI      NBIm     index_sum</span></span>
+<span><span class="co">#&gt; 1      F0001  4.029068 0.6715113  0.000000e+00</span></span>
+<span><span class="co">#&gt; 2      F0002  3.270411 0.5450686 -2.081668e-17</span></span>
+<span><span class="co">#&gt; 3      F0003  4.147278 0.6912130  1.040834e-17</span></span>
+<span><span class="co">#&gt; 4      F0004  8.371556 1.3952594  1.110223e-16</span></span>
+<span><span class="co">#&gt; 5      F0005 10.477412 1.7462353  1.110223e-16</span></span>
+<span><span class="co">#&gt; 6      F0006  7.216504 1.2027506 -1.110223e-16</span></span>
+<span><span class="co">#&gt; 7      F0007  5.399881 0.8999801  0.000000e+00</span></span>
+<span><span class="co">#&gt; 8      F0008  5.941208 0.9902013  5.551115e-17</span></span>
+<span><span class="co">#&gt; 9      F0009  7.755421 1.2925702 -2.775558e-17</span></span>
+<span><span class="co">#&gt; 10     F0010  6.886265 1.1477108 -2.220446e-16</span></span>
+<span><span class="co">#&gt; 11     F0011 12.292422 2.0487370  2.220446e-16</span></span>
+<span><span class="co">#&gt; 12     F0012  3.574764 0.5957941  0.000000e+00</span></span></code></pre></div>
 <p>Jones, Beaufils and Elwali-Gascho formulas remain separate. A
 most-negative index means relative imbalance within the selected DRIS
 system, not proof of fertilizer response.</p>
@@ -382,15 +784,111 @@ with a residual component.</p>
 <span> units<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/stats/setNames.html" class="external-link">setNames</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="st">"%"</span>,<span class="fl">6</span><span class="op">)</span>,<span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"N"</span>,<span class="st">"P"</span>,<span class="st">"K"</span>,<span class="st">"Ca"</span>,<span class="st">"Mg"</span>,<span class="st">"S"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <p>CLR:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mi>l</mi><msub><mi>r</mi><mi>i</mi></msub><mo>=</mo><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msup><mi>D</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><munder><mo>∑</mo><mi>j</mi></munder><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><munder><mo>∑</mo><mi>i</mi></munder><mi>c</mi><mi>l</mi><msub><mi>r</mi><mi>i</mi></msub><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>c</mi><mi>l</mi><msub><mi>r</mi><mi>i</mi></msub><mo>=</mo><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msup><mi>D</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><munder><mo>∑</mo><mi>j</mi></munder><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><munder><mo>∑</mo><mi>i</mi></munder><mi>c</mi><mi>l</mi><msub><mi>r</mi><mi>i</mi></msub><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
 clr_i=\log(x_i)-D^{-1}\sum_j\log(x_j),
 \qquad \sum_i clr_i=0.
 </annotation></semantics></math></p>
 <div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">clr</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/aps_cnd_clr.html">aps_cnd_clr</a></span><span class="op">(</span><span class="va">comp</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/colSums.html" class="external-link">rowSums</a></span><span class="op">(</span><span class="va">clr</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="https://rdrr.io/r/base/colSums.html" class="external-link">rowSums</a></span><span class="op">(</span><span class="va">clr</span><span class="op">)</span></span>
+<span><span class="co">#&gt;   [1] -4.996004e-16 -5.551115e-16 -2.220446e-16 -2.220446e-16  1.110223e-16</span></span>
+<span><span class="co">#&gt;   [6] -2.220446e-16 -1.665335e-16 -2.220446e-16  5.551115e-17  5.551115e-16</span></span>
+<span><span class="co">#&gt;  [11] -5.551115e-17  4.996004e-16 -4.996004e-16 -1.110223e-16 -4.440892e-16</span></span>
+<span><span class="co">#&gt;  [16]  1.110223e-16 -1.110223e-16 -2.220446e-16  6.106227e-16 -1.110223e-16</span></span>
+<span><span class="co">#&gt;  [21] -3.330669e-16 -5.551115e-17  3.330669e-16 -1.665335e-16  1.110223e-16</span></span>
+<span><span class="co">#&gt;  [26]  4.440892e-16  1.110223e-16  4.440892e-16  1.110223e-16  1.110223e-16</span></span>
+<span><span class="co">#&gt;  [31] -1.110223e-16  2.220446e-16 -1.110223e-16 -3.330669e-16 -3.330669e-16</span></span>
+<span><span class="co">#&gt;  [36]  3.885781e-16  3.330669e-16 -1.110223e-16 -1.110223e-16  0.000000e+00</span></span>
+<span><span class="co">#&gt;  [41]  2.775558e-16  1.665335e-16 -1.110223e-16 -3.330669e-16  2.775558e-16</span></span>
+<span><span class="co">#&gt;  [46]  8.326673e-17 -2.220446e-16  3.885781e-16  5.551115e-17  3.885781e-16</span></span>
+<span><span class="co">#&gt;  [51] -5.551115e-16 -2.220446e-16  2.775558e-16  4.440892e-16  3.885781e-16</span></span>
+<span><span class="co">#&gt;  [56]  3.885781e-16  0.000000e+00  1.665335e-16 -5.551115e-17  2.220446e-16</span></span>
+<span><span class="co">#&gt;  [61]  2.775558e-16  0.000000e+00 -1.665335e-16  1.110223e-16  2.220446e-16</span></span>
+<span><span class="co">#&gt;  [66]  3.330669e-16 -1.110223e-16  0.000000e+00  2.220446e-16 -3.885781e-16</span></span>
+<span><span class="co">#&gt;  [71]  7.216450e-16  5.551115e-17 -2.775558e-16  3.885781e-16 -5.551115e-17</span></span>
+<span><span class="co">#&gt;  [76]  3.330669e-16 -1.665335e-16 -2.220446e-16  5.551115e-16 -3.330669e-16</span></span>
+<span><span class="co">#&gt;  [81]  1.665335e-16 -6.106227e-16  1.665335e-16 -1.110223e-16 -1.110223e-16</span></span>
+<span><span class="co">#&gt;  [86]  3.330669e-16  2.775558e-16  0.000000e+00 -2.775558e-16 -1.665335e-16</span></span>
+<span><span class="co">#&gt;  [91]  4.996004e-16 -2.775558e-16  2.775558e-16 -3.330669e-16  2.775558e-16</span></span>
+<span><span class="co">#&gt;  [96] -5.551115e-16 -2.775558e-16  0.000000e+00 -5.551115e-17  2.775558e-16</span></span>
+<span><span class="co">#&gt; [101]  4.996004e-16 -1.110223e-16  2.220446e-16 -5.551115e-17 -2.220446e-16</span></span>
+<span><span class="co">#&gt; [106]  1.665335e-16 -2.220446e-16  3.885781e-16 -1.665335e-16  4.996004e-16</span></span>
+<span><span class="co">#&gt; [111] -6.106227e-16  3.330669e-16 -2.775558e-16 -4.440892e-16 -1.110223e-16</span></span>
+<span><span class="co">#&gt; [116] -4.996004e-16 -1.665335e-16 -1.665335e-16 -3.885781e-16  2.220446e-16</span></span>
+<span><span class="co">#&gt; [121]  2.775558e-16  2.775558e-16  2.775558e-16  5.551115e-17 -2.775558e-16</span></span>
+<span><span class="co">#&gt; [126]  0.000000e+00  5.551115e-17 -1.665335e-16 -6.106227e-16  5.551115e-16</span></span>
+<span><span class="co">#&gt; [131]  3.885781e-16 -3.885781e-16  2.775558e-16 -2.775558e-16 -1.110223e-16</span></span>
+<span><span class="co">#&gt; [136] -5.551115e-17 -3.330669e-16  0.000000e+00  1.110223e-16 -3.330669e-16</span></span>
+<span><span class="co">#&gt; [141] -1.665335e-16  1.110223e-16 -1.110223e-16  4.440892e-16  2.220446e-16</span></span>
+<span><span class="co">#&gt; [146]  1.665335e-16  4.996004e-16  2.220446e-16 -1.110223e-16  4.440892e-16</span></span>
+<span><span class="co">#&gt; [151] -7.216450e-16  4.440892e-16 -4.440892e-16  4.440892e-16  2.775558e-16</span></span>
+<span><span class="co">#&gt; [156]  3.330669e-16 -6.661338e-16  3.885781e-16 -1.665335e-16 -4.440892e-16</span></span>
+<span><span class="co">#&gt; [161] -3.330669e-16 -3.330669e-16 -2.220446e-16  1.110223e-16  2.220446e-16</span></span>
+<span><span class="co">#&gt; [166] -5.551115e-17  3.885781e-16 -3.330669e-16 -5.551115e-17  2.220446e-16</span></span>
+<span><span class="co">#&gt; [171]  2.220446e-16  3.330669e-16  2.220446e-16 -2.220446e-16 -2.220446e-16</span></span>
+<span><span class="co">#&gt; [176]  5.551115e-16 -5.551115e-16  3.330669e-16  4.440892e-16 -3.330669e-16</span></span>
+<span><span class="co">#&gt; [181] -2.220446e-16 -2.220446e-16 -1.665335e-16 -1.665335e-16  4.996004e-16</span></span>
+<span><span class="co">#&gt; [186]  1.665335e-16 -1.110223e-16 -3.330669e-16  2.220446e-16  0.000000e+00</span></span>
+<span><span class="co">#&gt; [191] -1.110223e-16  3.330669e-16 -4.440892e-16  2.220446e-16 -1.110223e-16</span></span>
+<span><span class="co">#&gt; [196] -5.551115e-16  3.330669e-16  1.110223e-16 -2.220446e-16  2.220446e-16</span></span>
+<span><span class="co">#&gt; [201]  1.110223e-16  3.885781e-16 -3.330669e-16  3.330669e-16  3.330669e-16</span></span>
+<span><span class="co">#&gt; [206]  1.665335e-16 -3.330669e-16 -2.220446e-16 -1.110223e-16 -2.220446e-16</span></span>
+<span><span class="co">#&gt; [211] -5.551115e-17 -7.771561e-16  0.000000e+00  1.665335e-16 -3.330669e-16</span></span>
+<span><span class="co">#&gt; [216] -1.665335e-16  5.551115e-17  5.551115e-16 -2.220446e-16  4.996004e-16</span></span>
+<span><span class="co">#&gt; [221]  1.665335e-16  2.775558e-16  4.440892e-16  2.220446e-16 -5.551115e-17</span></span>
+<span><span class="co">#&gt; [226]  1.110223e-16 -1.110223e-16 -4.440892e-16  0.000000e+00  2.775558e-16</span></span>
+<span><span class="co">#&gt; [231] -3.330669e-16  2.775558e-16  3.330669e-16  1.110223e-16 -7.771561e-16</span></span>
+<span><span class="co">#&gt; [236]  2.775558e-16 -1.110223e-16 -1.110223e-16 -2.220446e-16  0.000000e+00</span></span>
+<span><span class="co">#&gt; [241] -2.220446e-16  3.330669e-16 -3.330669e-16 -1.665335e-16 -4.996004e-16</span></span>
+<span><span class="co">#&gt; [246]  1.665335e-16 -1.110223e-16 -3.885781e-16  4.996004e-16 -2.220446e-16</span></span>
+<span><span class="co">#&gt; [251]  2.220446e-16 -2.220446e-16  1.110223e-16  0.000000e+00 -2.775558e-16</span></span>
+<span><span class="co">#&gt; [256]  6.106227e-16  0.000000e+00 -5.551115e-17  5.551115e-17 -6.661338e-16</span></span>
+<span><span class="co">#&gt; [261]  4.440892e-16 -2.220446e-16  1.110223e-16  1.110223e-16 -4.996004e-16</span></span>
+<span><span class="co">#&gt; [266]  2.220446e-16  1.110223e-16 -3.330669e-16 -1.110223e-16 -1.665335e-16</span></span>
+<span><span class="co">#&gt; [271] -3.885781e-16  1.110223e-16 -3.885781e-16 -2.220446e-16 -4.996004e-16</span></span>
+<span><span class="co">#&gt; [276]  1.665335e-16 -1.110223e-16  1.110223e-16  0.000000e+00 -1.110223e-16</span></span>
+<span><span class="co">#&gt; [281] -5.551115e-17  1.110223e-16 -3.330669e-16 -1.110223e-16  3.330669e-16</span></span>
+<span><span class="co">#&gt; [286]  0.000000e+00  2.775558e-16  1.110223e-16  1.665335e-16  1.665335e-16</span></span>
+<span><span class="co">#&gt; [291] -1.665335e-16 -1.110223e-16  0.000000e+00  1.665335e-16  3.330669e-16</span></span>
+<span><span class="co">#&gt; [296] -1.110223e-16  4.440892e-16  4.996004e-16 -5.551115e-16  3.885781e-16</span></span>
+<span><span class="co">#&gt; [301]  0.000000e+00  2.775558e-16 -1.110223e-16  4.996004e-16 -2.775558e-16</span></span>
+<span><span class="co">#&gt; [306]  5.551115e-16  0.000000e+00 -1.110223e-16  0.000000e+00 -4.440892e-16</span></span>
+<span><span class="co">#&gt; [311]  2.220446e-16  2.220446e-16  4.440892e-16  2.220446e-16 -3.330669e-16</span></span>
+<span><span class="co">#&gt; [316]  1.665335e-16 -4.440892e-16 -2.220446e-16 -2.775558e-16 -1.665335e-16</span></span>
+<span><span class="co">#&gt; [321] -2.220446e-16 -4.440892e-16  3.330669e-16  2.775558e-16  5.551115e-17</span></span>
+<span><span class="co">#&gt; [326]  2.775558e-16 -2.775558e-16 -1.665335e-16  1.110223e-16  5.551115e-17</span></span>
+<span><span class="co">#&gt; [331]  2.220446e-16  3.330669e-16 -2.220446e-16 -3.885781e-16  5.551115e-17</span></span>
+<span><span class="co">#&gt; [336]  4.440892e-16  2.775558e-16  1.110223e-16 -1.665335e-16  0.000000e+00</span></span>
+<span><span class="co">#&gt; [341] -2.220446e-16 -5.551115e-16 -1.110223e-16 -1.665335e-16  4.996004e-16</span></span>
+<span><span class="co">#&gt; [346]  2.220446e-16 -5.551115e-17  0.000000e+00  0.000000e+00  2.220446e-16</span></span>
+<span><span class="co">#&gt; [351] -3.885781e-16  2.220446e-16 -1.110223e-16 -3.330669e-16  2.775558e-16</span></span>
+<span><span class="co">#&gt; [356] -5.551115e-17  2.220446e-16 -3.330669e-16  0.000000e+00 -3.330669e-16</span></span>
+<span><span class="co">#&gt; [361]  3.330669e-16  2.220446e-16  5.551115e-17 -1.110223e-16 -5.551115e-17</span></span>
+<span><span class="co">#&gt; [366]  4.996004e-16  1.110223e-16  4.440892e-16  0.000000e+00  5.551115e-17</span></span>
+<span><span class="co">#&gt; [371] -1.110223e-16  5.551115e-17  1.665335e-16  0.000000e+00  2.220446e-16</span></span>
+<span><span class="co">#&gt; [376]  5.551115e-17  2.220446e-16 -1.665335e-16 -5.551115e-17  1.665335e-16</span></span>
+<span><span class="co">#&gt; [381] -4.440892e-16 -4.440892e-16  1.110223e-16  2.220446e-16  4.440892e-16</span></span>
+<span><span class="co">#&gt; [386] -2.775558e-16 -1.110223e-16 -1.110223e-16  3.330669e-16 -2.220446e-16</span></span>
+<span><span class="co">#&gt; [391]  4.996004e-16  0.000000e+00  0.000000e+00 -3.330669e-16  3.885781e-16</span></span>
+<span><span class="co">#&gt; [396]  1.665335e-16  1.110223e-16 -2.775558e-16 -3.330669e-16  6.661338e-16</span></span>
+<span><span class="co">#&gt; [401]  4.996004e-16 -7.216450e-16 -6.661338e-16  0.000000e+00 -3.330669e-16</span></span>
+<span><span class="co">#&gt; [406]  1.110223e-16 -1.110223e-16 -1.665335e-16 -3.330669e-16 -3.885781e-16</span></span>
+<span><span class="co">#&gt; [411]  5.551115e-16 -2.775558e-16 -1.110223e-16  3.885781e-16  1.110223e-16</span></span>
+<span><span class="co">#&gt; [416] -3.330669e-16  1.110223e-16 -3.885781e-16 -5.551115e-17  2.220446e-16</span></span>
+<span><span class="co">#&gt; [421]  0.000000e+00  2.220446e-16 -3.885781e-16  2.220446e-16  1.665335e-16</span></span>
+<span><span class="co">#&gt; [426] -1.110223e-16 -4.440892e-16  1.110223e-16  0.000000e+00  5.551115e-16</span></span>
+<span><span class="co">#&gt; [431]  5.551115e-17  1.110223e-16 -2.775558e-16 -2.775558e-16  2.220446e-16</span></span>
+<span><span class="co">#&gt; [436] -3.330669e-16  4.440892e-16 -5.551115e-17  1.110223e-16 -2.775558e-16</span></span>
+<span><span class="co">#&gt; [441]  0.000000e+00  3.885781e-16  2.775558e-16 -2.220446e-16  6.106227e-16</span></span>
+<span><span class="co">#&gt; [446] -2.775558e-16 -2.775558e-16  4.440892e-16  2.220446e-16  5.551115e-17</span></span>
+<span><span class="co">#&gt; [451]  4.996004e-16 -2.220446e-16  2.220446e-16 -4.440892e-16  4.996004e-16</span></span>
+<span><span class="co">#&gt; [456] -3.330669e-16  7.771561e-16  2.220446e-16 -3.885781e-16 -2.775558e-16</span></span>
+<span><span class="co">#&gt; [461] -1.110223e-16 -2.775558e-16  0.000000e+00  5.551115e-17  4.440892e-16</span></span>
+<span><span class="co">#&gt; [466] -3.330669e-16 -1.110223e-16 -3.885781e-16  5.551115e-17 -2.775558e-16</span></span>
+<span><span class="co">#&gt; [471] -4.996004e-16  1.665335e-16 -1.665335e-16  0.000000e+00  3.330669e-16</span></span>
+<span><span class="co">#&gt; [476]  1.110223e-16 -3.330669e-16  1.665335e-16 -1.665335e-16 -1.110223e-16</span></span></code></pre></div>
 <p>ILR uses
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">D-1</annotation></semantics></math>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>D</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">D-1</annotation></semantics></math>
 orthonormal coordinates with an explicit basis:</p>
 <div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">B</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/aps_cnd_clr.html">aps_cnd_basis</a></span><span class="op">(</span><span class="va">comp</span>,<span class="st">"helmert"</span><span class="op">)</span></span>
@@ -442,7 +940,7 @@ than replace, physiological parameters.</p>
 evidence.</p>
 <p>Early-warning analysis asks which signal crosses a predeclared
 criterion first, for example:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mrow><mi>P</mi><mi>R</mi><mi>I</mi></mrow></msub><mo>,</mo><msub><mi>t</mi><mrow><mi>P</mi><mi>A</mi><mi>M</mi></mrow></msub><mo>,</mo><msub><mi>t</mi><mrow><mi>I</mi><mi>R</mi><mi>G</mi><mi>A</mi></mrow></msub><mo>,</mo><msub><mi>t</mi><mrow><mi>t</mi><mi>h</mi><mi>e</mi><mi>r</mi><mi>m</mi><mi>a</mi><mi>l</mi></mrow></msub><mo>,</mo><msub><mi>t</mi><mrow><mi>v</mi><mi>i</mi><mi>s</mi><mi>u</mi><mi>a</mi><mi>l</mi></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>t</mi><mrow><mi>P</mi><mi>R</mi><mi>I</mi></mrow></msub><mo>,</mo><msub><mi>t</mi><mrow><mi>P</mi><mi>A</mi><mi>M</mi></mrow></msub><mo>,</mo><msub><mi>t</mi><mrow><mi>I</mi><mi>R</mi><mi>G</mi><mi>A</mi></mrow></msub><mo>,</mo><msub><mi>t</mi><mrow><mi>t</mi><mi>h</mi><mi>e</mi><mi>r</mi><mi>m</mi><mi>a</mi><mi>l</mi></mrow></msub><mo>,</mo><msub><mi>t</mi><mrow><mi>v</mi><mi>i</mi><mi>s</mi><mi>u</mi><mi>a</mi><mi>l</mi></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
 t_{PRI},t_{PAM},t_{IRGA},t_{thermal},t_{visual}.
 </annotation></semantics></math></p>
 </div>
@@ -455,7 +953,9 @@ t_{PRI},t_{PAM},t_{IRGA},t_{thermal},t_{visual}.
 <span> <span class="va">ml</span>,method<span class="op">=</span><span class="st">"group"</span>,id_cols<span class="op">=</span><span class="st">"field_id"</span>,</span>
 <span> prop_train<span class="op">=</span><span class="fl">.6</span>,prop_calibration<span class="op">=</span><span class="fl">.2</span>,seed<span class="op">=</span><span class="fl">123</span></span>
 <span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/aps_split.html">aps_leakage_check</a></span><span class="op">(</span><span class="va">split</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="../reference/aps_split.html">aps_leakage_check</a></span><span class="op">(</span><span class="va">split</span><span class="op">)</span></span>
+<span><span class="co">#&gt;           check overlap passed</span></span>
+<span><span class="co">#&gt; 1 group_overlap       0   TRUE</span></span></code></pre></div>
 <p>For spatial transfer, use spatial blocks. For future-time prediction,
 use chronological assessment. For deployment claims, use external
 site/year/cultivar data where possible.</p>
@@ -471,7 +971,11 @@ site/year/cultivar data where possible.</p>
 <span><span class="va">test</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/aps_split.html">aps_split_data</a></span><span class="op">(</span><span class="va">split</span>,<span class="st">"test"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">reg</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/aps_train.html">aps_train</a></span><span class="op">(</span><span class="va">train</span>,<span class="st">"severity_target"</span>,<span class="va">pred</span>,<span class="st">"regression"</span>,<span class="st">"lm"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/aps_train.html">aps_evaluate</a></span><span class="op">(</span><span class="va">reg</span>,<span class="va">test</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="../reference/aps_train.html">aps_evaluate</a></span><span class="op">(</span><span class="va">reg</span>,<span class="va">test</span><span class="op">)</span></span>
+<span><span class="co">#&gt;      metric      value</span></span>
+<span><span class="co">#&gt; rmse   rmse 0.09497578</span></span>
+<span><span class="co">#&gt; mae     mae 0.08095932</span></span>
+<span><span class="co">#&gt; rsq     rsq 0.92721759</span></span></code></pre></div>
 <p>Optional ranger/xgboost/torch models should outperform a transparent
 baseline under the same assessment structure before complexity is
 justified.</p>
@@ -490,6 +994,8 @@ processes.</p>
 </h2>
 <div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">clf</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/aps_train.html">aps_train</a></span><span class="op">(</span><span class="va">train</span>,<span class="st">"stress_binary"</span>,<span class="va">pred</span>,<span class="st">"classification"</span>,<span class="st">"glm"</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Warning: glm.fit: algorithm did not converge</span></span>
+<span><span class="co">#&gt; Warning: glm.fit: fitted probabilities numerically 0 or 1 occurred</span></span>
 <span><span class="va">platt</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/aps_calibrate_probability.html">aps_calibrate_probability</a></span><span class="op">(</span><span class="va">clf</span>,<span class="va">cal</span>,<span class="st">"platt"</span><span class="op">)</span></span></code></pre></div>
 <p>The calibration partition is separate from training.</p>
 </div>
@@ -497,16 +1003,47 @@ processes.</p>
 <h2 id="conformal-uncertainty">22. Conformal uncertainty<a class="anchor" aria-label="anchor" href="#conformal-uncertainty"></a>
 </h2>
 <p>For regression:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>i</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><msub><mover><mi>y</mi><mo accent="true">̂</mo></mover><mi>i</mi></msub><mo stretchy="false" form="prefix">|</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>s</mi><mi>i</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><msub><mover><mi>y</mi><mo accent="true">̂</mo></mover><mi>i</mi></msub><mo stretchy="false" form="prefix">|</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
 s_i=|y_i-\hat y_i|.
 </annotation></semantics></math></p>
 <p>The implemented split-conformal interval is:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo>−</mo><mi>q</mi><mo>,</mo><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo>+</mo><mi>q</mi><mo stretchy="false" form="postfix">]</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo>−</mo><mi>q</mi><mo>,</mo><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo>+</mo><mi>q</mi><mo stretchy="false" form="postfix">]</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
 [\hat y-q,\hat y+q].
 </annotation></semantics></math></p>
 <div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">cf</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/aps_conformal.html">aps_conformal</a></span><span class="op">(</span><span class="va">reg</span>,<span class="va">cal</span>,alpha<span class="op">=</span><span class="fl">.10</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/aps_conformal.html">aps_conformal_predict</a></span><span class="op">(</span><span class="va">reg</span>,<span class="va">cf</span>,<span class="va">test</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="../reference/aps_conformal.html">aps_conformal_predict</a></span><span class="op">(</span><span class="va">reg</span>,<span class="va">cf</span>,<span class="va">test</span><span class="op">)</span></span>
+<span><span class="co">#&gt;    prediction       lower     upper</span></span>
+<span><span class="co">#&gt; 1  0.70477851  0.56623101 0.8433260</span></span>
+<span><span class="co">#&gt; 2  0.75362214  0.61507464 0.8921696</span></span>
+<span><span class="co">#&gt; 3  1.09915844  0.96061094 1.2377059</span></span>
+<span><span class="co">#&gt; 4  0.47187253  0.33332503 0.6104200</span></span>
+<span><span class="co">#&gt; 5  0.44616501  0.30761751 0.5847125</span></span>
+<span><span class="co">#&gt; 6  0.52401967  0.38547217 0.6625672</span></span>
+<span><span class="co">#&gt; 7  0.51981055  0.38126305 0.6583581</span></span>
+<span><span class="co">#&gt; 8  0.75869713  0.62014963 0.8972446</span></span>
+<span><span class="co">#&gt; 9  0.77650328  0.63795578 0.9150508</span></span>
+<span><span class="co">#&gt; 10 0.78435008  0.64580258 0.9228976</span></span>
+<span><span class="co">#&gt; 11 0.73457478  0.59602728 0.8731223</span></span>
+<span><span class="co">#&gt; 12 0.77685349  0.63830599 0.9154010</span></span>
+<span><span class="co">#&gt; 13 1.01899435  0.88044685 1.1575419</span></span>
+<span><span class="co">#&gt; 14 0.08677143 -0.05177607 0.2253189</span></span>
+<span><span class="co">#&gt; 15 0.09270139 -0.04584611 0.2312489</span></span>
+<span><span class="co">#&gt; 16 0.70274239  0.56419489 0.8412899</span></span>
+<span><span class="co">#&gt; 17 1.04315988  0.90461238 1.1817074</span></span>
+<span><span class="co">#&gt; 18 0.76181781  0.62327031 0.9003653</span></span>
+<span><span class="co">#&gt; 19 1.01959039  0.88104289 1.1581379</span></span>
+<span><span class="co">#&gt; 20 0.56997777  0.43143027 0.7085253</span></span>
+<span><span class="co">#&gt; 21 1.04131911  0.90277161 1.1798666</span></span>
+<span><span class="co">#&gt; 22 0.57549146  0.43694396 0.7140390</span></span>
+<span><span class="co">#&gt; 23 0.57814751  0.43960001 0.7166950</span></span>
+<span><span class="co">#&gt; 24 0.57322687  0.43467936 0.7117744</span></span>
+<span><span class="co">#&gt; 25 1.02131521  0.88276771 1.1598627</span></span>
+<span><span class="co">#&gt; 26 0.59402906  0.45548156 0.7325766</span></span>
+<span><span class="co">#&gt; 27 0.16310217  0.02455467 0.3016497</span></span>
+<span><span class="co">#&gt; 28 0.09795384 -0.04059366 0.2365013</span></span>
+<span><span class="co">#&gt; 29 0.11159377 -0.02695373 0.2501413</span></span>
+<span><span class="co">#&gt; 30 0.07336391 -0.06518359 0.2119114</span></span></code></pre></div>
 <p>Coverage relies on the relevant exchangeability assumption and can
 degrade under domain shift.</p>
 </div>
@@ -515,7 +1052,12 @@ degrade under domain shift.</p>
 </h2>
 <div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ex</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/aps_explain.html">aps_explain</a></span><span class="op">(</span><span class="va">reg</span>,<span class="va">test</span>,repeats<span class="op">=</span><span class="fl">5</span><span class="op">)</span></span>
-<span><span class="va">ex</span><span class="op">@</span><span class="va">importance</span></span></code></pre></div>
+<span><span class="va">ex</span><span class="op">@</span><span class="va">importance</span></span>
+<span><span class="co">#&gt;   variable    importance           sd</span></span>
+<span><span class="co">#&gt; 1     SPAD -0.0003918768 5.375992e-05</span></span>
+<span><span class="co">#&gt; 2     FvFm  0.0166177939 8.451425e-03</span></span>
+<span><span class="co">#&gt; 3  PhiPSII  0.0779369324 2.170114e-02</span></span>
+<span><span class="co">#&gt; 4        A  0.1334187126 2.427869e-02</span></span></code></pre></div>
 <p>Permutation importance is predictive, not causal. Strong importance
 for CWSI, PRI or a nutrient index does not prove mechanism or fertilizer
 response.</p>
@@ -530,7 +1072,31 @@ response.</p>
 <span> limitations<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"validate in target crop/site"</span>,</span>
 <span>               <span class="st">"feature acquisition time must match deployment time"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
-<span><span class="va">card</span><span class="op">@</span><span class="va">table</span></span></code></pre></div>
+<span><span class="va">card</span><span class="op">@</span><span class="va">table</span></span>
+<span><span class="co">#&gt;                                 field</span></span>
+<span><span class="co">#&gt; package_version       package_version</span></span>
+<span><span class="co">#&gt; task                             task</span></span>
+<span><span class="co">#&gt; engine                         engine</span></span>
+<span><span class="co">#&gt; outcome                       outcome</span></span>
+<span><span class="co">#&gt; predictors                 predictors</span></span>
+<span><span class="co">#&gt; intended_use             intended_use</span></span>
+<span><span class="co">#&gt; training_data           training_data</span></span>
+<span><span class="co">#&gt; split_strategy         split_strategy</span></span>
+<span><span class="co">#&gt; evaluation                 evaluation</span></span>
+<span><span class="co">#&gt; limitations               limitations</span></span>
+<span><span class="co">#&gt; scientific_warning scientific_warning</span></span>
+<span><span class="co">#&gt;                                                                                                                                                                                     value</span></span>
+<span><span class="co">#&gt; package_version                                                                                                                                                                     1.1.0</span></span>
+<span><span class="co">#&gt; task                                                                                                                                                                           regression</span></span>
+<span><span class="co">#&gt; engine                                                                                                                                                                                 lm</span></span>
+<span><span class="co">#&gt; outcome                                                                                                                                                                   severity_target</span></span>
+<span><span class="co">#&gt; predictors                                                                                                                                                         SPAD, FvFm, PhiPSII, A</span></span>
+<span><span class="co">#&gt; intended_use                                                                                                                                                         crop-stress research</span></span>
+<span><span class="co">#&gt; training_data                                                                                                                                                               user supplied</span></span>
+<span><span class="co">#&gt; split_strategy                                                                                                                                                                      group</span></span>
+<span><span class="co">#&gt; evaluation                                                                                                                                          rmse 0.09498; mae 0.08096; rsq 0.9272</span></span>
+<span><span class="co">#&gt; limitations                                                                                             validate in target crop/site, feature acquisition time must match deployment time</span></span>
+<span><span class="co">#&gt; scientific_warning Predictive discrimination does not establish stress mechanism, nutrient causality or fertilizer response. External/site/time validation is required before deployment.</span></span></code></pre></div>
 <p>The card keeps performance attached to its intended use, validation
 structure and limitations.</p>
 </div>

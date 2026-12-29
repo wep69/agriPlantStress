@@ -32,7 +32,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">agriPlantStress</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.0.0</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.1.0</span>
       </span>
     </div>
 
@@ -137,7 +137,7 @@ to interpretable PSII metrics</h1>
 Pereira and Magali Haidee Pereira Martinez</h4>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/wep69/agriPlantStress/blob/main/vignettes/v04-pam-fluorescence.Rmd" class="external-link"><code>vignettes/v04-pam-fluorescence.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/wep69/agriPlantStress/blob/HEAD/vignettes/v04-pam-fluorescence.Rmd" class="external-link"><code>vignettes/v04-pam-fluorescence.Rmd</code></a></small>
       <div class="hidden name"><code>v04-pam-fluorescence.Rmd</code></div>
 
     </div>
@@ -184,36 +184,36 @@ procedure belongs to the study protocol.</p>
 <h2 id="the-core-equations">The core equations<a class="anchor" aria-label="anchor" href="#the-core-equations"></a>
 </h2>
 <p>For dark-adapted minimum and maximum fluorescence,</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>v</mi></msub><mo>=</mo><msub><mi>F</mi><mi>m</mi></msub><mo>−</mo><msub><mi>F</mi><mi>o</mi></msub></mrow><annotation encoding="application/x-tex">
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>F</mi><mi>v</mi></msub><mo>=</mo><msub><mi>F</mi><mi>m</mi></msub><mo>−</mo><msub><mi>F</mi><mi>o</mi></msub></mrow><annotation encoding="application/x-tex">
 F_v = F_m - F_o
 </annotation></semantics></math></p>
 <p>and</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>v</mi></msub><mi>/</mi><msub><mi>F</mi><mi>m</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>F</mi><mi>m</mi></msub><mo>−</mo><msub><mi>F</mi><mi>o</mi></msub></mrow><msub><mi>F</mi><mi>m</mi></msub></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>F</mi><mi>v</mi></msub><mi>/</mi><msub><mi>F</mi><mi>m</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>F</mi><mi>m</mi></msub><mo>−</mo><msub><mi>F</mi><mi>o</mi></msub></mrow><msub><mi>F</mi><mi>m</mi></msub></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
 F_v/F_m = \frac{F_m-F_o}{F_m}.
 </annotation></semantics></math></p>
 <p>For a light-adapted leaf with steady fluorescence
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mi>s</mi></msub><annotation encoding="application/x-tex">F_s</annotation></semantics></math>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>F</mi><mi>s</mi></msub><annotation encoding="application/x-tex">F_s</annotation></semantics></math>
 and a saturating-pulse maximum
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>F</mi><mi>m</mi><mo>′</mo></msubsup><annotation encoding="application/x-tex">F_m'</annotation></semantics></math>,
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msubsup><mi>F</mi><mi>m</mi><mo>′</mo></msubsup><annotation encoding="application/x-tex">F_m'</annotation></semantics></math>,
 the operating efficiency of PSII is</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Φ</mi><mrow><mi>P</mi><mi>S</mi><mi>I</mi><mi>I</mi></mrow></msub><mo>=</mo><mfrac><mrow><msubsup><mi>F</mi><mi>m</mi><mo>′</mo></msubsup><mo>−</mo><msub><mi>F</mi><mi>s</mi></msub></mrow><msubsup><mi>F</mi><mi>m</mi><mo>′</mo></msubsup></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="normal">Φ</mi><mrow><mi>P</mi><mi>S</mi><mi>I</mi><mi>I</mi></mrow></msub><mo>=</mo><mfrac><mrow><msubsup><mi>F</mi><mi>m</mi><mo>′</mo></msubsup><mo>−</mo><msub><mi>F</mi><mi>s</mi></msub></mrow><msubsup><mi>F</mi><mi>m</mi><mo>′</mo></msubsup></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
 \Phi_{PSII} =
 \frac{F_m'-F_s}{F_m'}.
 </annotation></semantics></math></p>
 <p>Non-photochemical quenching is</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mi>P</mi><mi>Q</mi><mo>=</mo><mfrac><mrow><msub><mi>F</mi><mi>m</mi></msub><mo>−</mo><msubsup><mi>F</mi><mi>m</mi><mo>′</mo></msubsup></mrow><msubsup><mi>F</mi><mi>m</mi><mo>′</mo></msubsup></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>N</mi><mi>P</mi><mi>Q</mi><mo>=</mo><mfrac><mrow><msub><mi>F</mi><mi>m</mi></msub><mo>−</mo><msubsup><mi>F</mi><mi>m</mi><mo>′</mo></msubsup></mrow><msubsup><mi>F</mi><mi>m</mi><mo>′</mo></msubsup></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
 NPQ =
 \frac{F_m-F_m'}{F_m'}.
 </annotation></semantics></math></p>
 <p>When
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>F</mi><mi>o</mi><mo>′</mo></msubsup><annotation encoding="application/x-tex">F_o'</annotation></semantics></math>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msubsup><mi>F</mi><mi>o</mi><mo>′</mo></msubsup><annotation encoding="application/x-tex">F_o'</annotation></semantics></math>
 is available,</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mi>P</mi></msub><mo>=</mo><mfrac><mrow><msubsup><mi>F</mi><mi>m</mi><mo>′</mo></msubsup><mo>−</mo><msub><mi>F</mi><mi>s</mi></msub></mrow><mrow><msubsup><mi>F</mi><mi>m</mi><mo>′</mo></msubsup><mo>−</mo><msubsup><mi>F</mi><mi>o</mi><mo>′</mo></msubsup></mrow></mfrac></mrow><annotation encoding="application/x-tex">
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>q</mi><mi>P</mi></msub><mo>=</mo><mfrac><mrow><msubsup><mi>F</mi><mi>m</mi><mo>′</mo></msubsup><mo>−</mo><msub><mi>F</mi><mi>s</mi></msub></mrow><mrow><msubsup><mi>F</mi><mi>m</mi><mo>′</mo></msubsup><mo>−</mo><msubsup><mi>F</mi><mi>o</mi><mo>′</mo></msubsup></mrow></mfrac></mrow><annotation encoding="application/x-tex">
 q_P =
 \frac{F_m'-F_s}{F_m'-F_o'}
 </annotation></semantics></math></p>
 <p>and the lake-model quantity is</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mi>L</mi></msub><mo>=</mo><msub><mi>q</mi><mi>P</mi></msub><mfrac><msubsup><mi>F</mi><mi>o</mi><mo>′</mo></msubsup><msub><mi>F</mi><mi>s</mi></msub></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>q</mi><mi>L</mi></msub><mo>=</mo><msub><mi>q</mi><mi>P</mi></msub><mfrac><msubsup><mi>F</mi><mi>o</mi><mo>′</mo></msubsup><msub><mi>F</mi><mi>s</mi></msub></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
 q_L =
 q_P\frac{F_o'}{F_s}.
 </annotation></semantics></math></p>
@@ -251,7 +251,7 @@ by hand.</p>
 <h2 id="etr-assumptions-must-be-visible">ETR assumptions must be visible<a class="anchor" aria-label="anchor" href="#etr-assumptions-must-be-visible"></a>
 </h2>
 <p>A common approximate PSII electron-transport calculation is</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mi>T</mi><mi>R</mi><mo>=</mo><msub><mi mathvariant="normal">Φ</mi><mrow><mi>P</mi><mi>S</mi><mi>I</mi><mi>I</mi></mrow></msub><mo>×</mo><mi>P</mi><mi>A</mi><mi>R</mi><mo>×</mo><msub><mi>α</mi><mrow><mi>l</mi><mi>e</mi><mi>a</mi><mi>f</mi></mrow></msub><mo>×</mo><msub><mi>f</mi><mrow><mi>P</mi><mi>S</mi><mi>I</mi><mi>I</mi></mrow></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>E</mi><mi>T</mi><mi>R</mi><mo>=</mo><msub><mi mathvariant="normal">Φ</mi><mrow><mi>P</mi><mi>S</mi><mi>I</mi><mi>I</mi></mrow></msub><mo>×</mo><mi>P</mi><mi>A</mi><mi>R</mi><mo>×</mo><msub><mi>α</mi><mrow><mi>l</mi><mi>e</mi><mi>a</mi><mi>f</mi></mrow></msub><mo>×</mo><msub><mi>f</mi><mrow><mi>P</mi><mi>S</mi><mi>I</mi><mi>I</mi></mrow></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">
 ETR =
 \Phi_{PSII}
 \times PAR
@@ -259,9 +259,9 @@ ETR =
 \times f_{PSII},
 </annotation></semantics></math></p>
 <p>where
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>α</mi><mrow><mi>l</mi><mi>e</mi><mi>a</mi><mi>f</mi></mrow></msub><annotation encoding="application/x-tex">\alpha_{leaf}</annotation></semantics></math>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>α</mi><mrow><mi>l</mi><mi>e</mi><mi>a</mi><mi>f</mi></mrow></msub><annotation encoding="application/x-tex">\alpha_{leaf}</annotation></semantics></math>
 is leaf absorptance and
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mrow><mi>P</mi><mi>S</mi><mi>I</mi><mi>I</mi></mrow></msub><annotation encoding="application/x-tex">f_{PSII}</annotation></semantics></math>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>f</mi><mrow><mi>P</mi><mi>S</mi><mi>I</mi><mi>I</mi></mrow></msub><annotation encoding="application/x-tex">f_{PSII}</annotation></semantics></math>
 is the assumed fraction of absorbed excitation associated with PSII.</p>
 <p><code>agriPlantStress</code> refuses to insert 0.84 and 0.5
 silently.</p>
@@ -269,7 +269,7 @@ silently.</p>
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/aps_pam.html">aps_etr</a></span><span class="op">(</span><span class="va">small</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #BBBB00; font-weight: bold;">Error</span><span style="font-weight: bold;"> in `aps_etr()`:</span></span></span>
 <span><span class="co">#&gt; <span style="color: #BBBB00;">!</span> ETR requires explicit `absorptance` and `psii_fraction`.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> Version 0.2.0 does not silently assume 0.84 and 0.5.</span></span></code></pre></div>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">i</span> agriPlantStress does not silently assume 0.84 and 0.5.</span></span></code></pre></div>
 <p>The assumptions must be explicit:</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/aps_pam.html">aps_etr</a></span><span class="op">(</span></span>
@@ -385,9 +385,9 @@ time/settings to address the study question.</p>
 <span><span class="op">)</span></span>
 <span><span class="va">rlc</span><span class="op">@</span><span class="va">data</span></span>
 <span><span class="co">#&gt;              group   n ETRmax_observed PAR_at_ETRmax converged</span></span>
-<span><span class="co">#&gt; 1          control 120        241.8832          1000        NA</span></span>
-<span><span class="co">#&gt; 2            K_def 120        211.1124          1000        NA</span></span>
-<span><span class="co">#&gt; 3            N_def 120        213.1913          1000        NA</span></span>
+<span><span class="co">#&gt; 1            K_def 120        211.1124          1000        NA</span></span>
+<span><span class="co">#&gt; 2            N_def 120        213.1913          1000        NA</span></span>
+<span><span class="co">#&gt; 3          control 120        241.8832          1000        NA</span></span>
 <span><span class="co">#&gt; 4         salinity 120        202.2571          1000        NA</span></span>
 <span><span class="co">#&gt; 5 salinity_x_K_def 120        172.8213          1000        NA</span></span>
 <span><span class="co">#&gt; 6    water_deficit 120        194.8716          1000        NA</span></span></code></pre></div>
@@ -400,9 +400,9 @@ time/settings to address the study question.</p>
 <span><span class="op">)</span></span>
 <span><span class="va">rlc_fit</span><span class="op">@</span><span class="va">data</span></span>
 <span><span class="co">#&gt;              group   n ETRmax_fit alpha converged</span></span>
-<span><span class="co">#&gt; 1          control 120         NA    NA     FALSE</span></span>
-<span><span class="co">#&gt; 2            K_def 120         NA    NA     FALSE</span></span>
-<span><span class="co">#&gt; 3            N_def 120         NA    NA     FALSE</span></span>
+<span><span class="co">#&gt; 1            K_def 120         NA    NA     FALSE</span></span>
+<span><span class="co">#&gt; 2            N_def 120         NA    NA     FALSE</span></span>
+<span><span class="co">#&gt; 3          control 120         NA    NA     FALSE</span></span>
 <span><span class="co">#&gt; 4         salinity 120         NA    NA     FALSE</span></span>
 <span><span class="co">#&gt; 5 salinity_x_K_def 120         NA    NA     FALSE</span></span>
 <span><span class="co">#&gt; 6    water_deficit 120         NA    NA     FALSE</span></span></code></pre></div>

@@ -17,7 +17,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">agriPlantStress</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.0.0</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.1.0</span>
       </span>
     </div>
 
@@ -162,6 +162,28 @@
     <p>This is a transparent statistical rule, not a validated predictive alarm.</p>
     </div>
 
+    <div id="ref-examples">
+    <h2>Examples</h2>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="aps_demo_data.html">aps_demo_data</a></span><span class="op">(</span><span class="st">"early_warning"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">w</span> <span class="op">&lt;-</span> <span class="fu">aps_early_warning</span><span class="op">(</span><span class="va">d</span>, feature <span class="op">=</span> <span class="st">"SPAD"</span>, time <span class="op">=</span> <span class="st">"day"</span>,</span></span>
+<span class="r-in"><span>                       group <span class="op">=</span> <span class="st">"treatment"</span>, control <span class="op">=</span> <span class="st">"control"</span>,</span></span>
+<span class="r-in"><span>                       threshold <span class="op">=</span> <span class="fl">1.5</span>, direction <span class="op">=</span> <span class="st">"decrease"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">w</span><span class="op">@</span><span class="va">detection</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>              group detection_time detected</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1            N_def              8     TRUE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2            K_def             12     TRUE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3         salinity              8     TRUE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4    water_deficit             16     TRUE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5 salinity_x_K_def              8     TRUE</span>
+<span class="r-in"><span><span class="fu">aps_detection_time</span><span class="op">(</span><span class="va">w</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>              group detection_time detected</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1            N_def              8     TRUE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2            K_def             12     TRUE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3         salinity              8     TRUE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4    water_deficit             16     TRUE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5 salinity_x_K_def              8     TRUE</span>
+</code></pre></div>
+    </div>
   </div>
   <div class="col-md-3 hidden-xs hidden-sm" id="pkgdown-sidebar">
     <nav id="toc" data-toggle="toc" class="sticky-top"><h2 data-toc-skip>Contents</h2>

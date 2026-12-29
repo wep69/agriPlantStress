@@ -32,7 +32,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">agriPlantStress</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.0.0</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.1.0</span>
       </span>
     </div>
 
@@ -137,7 +137,7 @@ curve before calculating indices</h1>
 Pereira and Magali Haidee Pereira Martinez</h4>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/wep69/agriPlantStress/blob/main/vignettes/v05-ojip-jip-test.Rmd" class="external-link"><code>vignettes/v05-ojip-jip-test.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/wep69/agriPlantStress/blob/HEAD/vignettes/v05-ojip-jip-test.Rmd" class="external-link"><code>vignettes/v05-ojip-jip-test.Rmd</code></a></small>
       <div class="hidden name"><code>v05-ojip-jip-test.Rmd</code></div>
 
     </div>
@@ -215,7 +215,7 @@ six didactic stress labels.</p>
 <span><span class="op">)</span></span>
 <span><span class="va">oj</span></span>
 <span><span class="co">#&gt; &lt;agriPlantStress::AgriOJIP&gt;</span></span>
-<span><span class="co">#&gt;  @ data           :'data.frame': 9000 obs. of  6 variables:</span></span>
+<span><span class="co">#&gt;  @ data           : 'data.frame':    9000 obs. of  6 variables:</span></span>
 <span><span class="co">#&gt;  .. $ sample_id        : chr  "O001" "O001" "O001" "O001" ...</span></span>
 <span><span class="co">#&gt;  .. $ treatment        : chr  "control" "control" "control" "control" ...</span></span>
 <span><span class="co">#&gt;  .. $ replicate        : int  1 1 1 1 1 1 1 1 1 1 ...</span></span>
@@ -229,22 +229,22 @@ six didactic stress labels.</p>
 <span><span class="co">#&gt;  @ instrument     : NULL</span></span>
 <span><span class="co">#&gt;  @ protocol       : NULL</span></span>
 <span><span class="co">#&gt;  @ time_unit      : chr "us"</span></span>
-<span><span class="co">#&gt;  @ step_definition:List of 5</span></span>
+<span><span class="co">#&gt;  @ step_definition: List of 5</span></span>
 <span><span class="co">#&gt;  .. $ O_us: num 20</span></span>
 <span><span class="co">#&gt;  .. $ K_us: num 300</span></span>
 <span><span class="co">#&gt;  .. $ J_us: num 2000</span></span>
 <span><span class="co">#&gt;  .. $ I_us: num 30000</span></span>
 <span><span class="co">#&gt;  .. $ P   : chr "maximum"</span></span>
-<span><span class="co">#&gt;  @ provenance     :List of 5</span></span>
+<span><span class="co">#&gt;  @ provenance     : List of 5</span></span>
 <span><span class="co">#&gt;  .. $ source         : chr "ojip_trace"</span></span>
-<span><span class="co">#&gt;  .. $ created_at     : chr "2026-09-19T14:11:30+0000"</span></span>
-<span><span class="co">#&gt;  .. $ package_version: chr "1.0.0"</span></span>
-<span><span class="co">#&gt;  .. $ r_version      : chr "4.6.1"</span></span>
+<span><span class="co">#&gt;  .. $ created_at     : chr "2026-12-29T16:17:44+0000"</span></span>
+<span><span class="co">#&gt;  .. $ package_version: chr "1.1.0"</span></span>
+<span><span class="co">#&gt;  .. $ r_version      : chr "4.6.2"</span></span>
 <span><span class="co">#&gt;  .. $ details        : list()</span></span>
-<span><span class="co">#&gt;  @ metadata       :List of 3</span></span>
+<span><span class="co">#&gt;  @ metadata       : List of 3</span></span>
 <span><span class="co">#&gt;  .. $ canonical_time_unit: chr "us"</span></span>
-<span><span class="co">#&gt;  .. $ created_at         : chr "2026-09-19T14:11:30+0000"</span></span>
-<span><span class="co">#&gt;  .. $ source_hash        : chr "b7ae3f06708283fa2869f6cc85e9da98"</span></span></code></pre></div>
+<span><span class="co">#&gt;  .. $ created_at         : chr "2026-12-29T16:17:44+0000"</span></span>
+<span><span class="co">#&gt;  .. $ source_hash        : chr "c4a613320c95c982542f23fa2d68e9d6"</span></span></code></pre></div>
 <p>The original columns remain in <code>oj@data</code>. An internal
 canonical microsecond column is added so traces with seconds or
 milliseconds can use the same downstream API.</p>
@@ -255,20 +255,27 @@ milliseconds can use the same downstream API.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">steps</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/aps_ojip_steps.html">aps_ojip_steps</a></span><span class="op">(</span><span class="va">oj</span>,method<span class="op">=</span><span class="st">"nearest"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">steps</span><span class="op">)</span></span>
-<span><span class="co">#&gt;   sample_id       Fo     F300       Fj       Fi       Fm  tFm_us      Area O_us</span></span>
-<span><span class="co">#&gt; 1      O001 439.2020 1058.979 1306.338 1794.872 2422.428  695531  85740470   20</span></span>
-<span><span class="co">#&gt; 2      O002 448.2630 1076.986 1323.395 1806.140 2402.374  483763  80584273   20</span></span>
-<span><span class="co">#&gt; 3      O003 452.7598 1075.700 1349.494 1809.022 2410.256  559379  77402678   20</span></span>
-<span><span class="co">#&gt; 4      O004 407.5993 1047.484 1287.420 1766.371 2399.997 1000000  90354581   20</span></span>
-<span><span class="co">#&gt; 5      O005 416.8991 1044.736 1298.783 1785.093 2400.441  929958 107592937   20</span></span>
-<span><span class="co">#&gt; 6      O006 452.9631 1077.891 1339.226 1822.597 2420.142  804248  90199276   20</span></span>
-<span><span class="co">#&gt;   K_us J_us  I_us extraction_method treatment</span></span>
-<span><span class="co">#&gt; 1  300 2000 30000           nearest   control</span></span>
-<span><span class="co">#&gt; 2  300 2000 30000           nearest   control</span></span>
-<span><span class="co">#&gt; 3  300 2000 30000           nearest   control</span></span>
-<span><span class="co">#&gt; 4  300 2000 30000           nearest   control</span></span>
-<span><span class="co">#&gt; 5  300 2000 30000           nearest   control</span></span>
-<span><span class="co">#&gt; 6  300 2000 30000           nearest   control</span></span></code></pre></div>
+<span><span class="co">#&gt;   sample_id       Fo     F300       Fj       Fi       Fm  tFm_us   tFm_ms</span></span>
+<span><span class="co">#&gt; 1      O001 439.2020 1058.979 1306.338 1794.872 2422.428  695531  695.531</span></span>
+<span><span class="co">#&gt; 2      O002 448.2630 1076.986 1323.395 1806.140 2402.374  483763  483.763</span></span>
+<span><span class="co">#&gt; 3      O003 452.7598 1075.700 1349.494 1809.022 2410.256  559379  559.379</span></span>
+<span><span class="co">#&gt; 4      O004 407.5993 1047.484 1287.420 1766.371 2399.997 1000000 1000.000</span></span>
+<span><span class="co">#&gt; 5      O005 416.8991 1044.736 1298.783 1785.093 2400.441  929958  929.958</span></span>
+<span><span class="co">#&gt; 6      O006 452.9631 1077.891 1339.226 1822.597 2420.142  804248  804.248</span></span>
+<span><span class="co">#&gt;        Area       Area_unit O_us K_us J_us  I_us O_time_used_us K_time_used_us</span></span>
+<span><span class="co">#&gt; 1  85740.47 ms*fluorescence   20  300 2000 30000             20            294</span></span>
+<span><span class="co">#&gt; 2  80584.27 ms*fluorescence   20  300 2000 30000             20            294</span></span>
+<span><span class="co">#&gt; 3  77402.68 ms*fluorescence   20  300 2000 30000             20            294</span></span>
+<span><span class="co">#&gt; 4  90354.58 ms*fluorescence   20  300 2000 30000             20            294</span></span>
+<span><span class="co">#&gt; 5 107592.94 ms*fluorescence   20  300 2000 30000             20            294</span></span>
+<span><span class="co">#&gt; 6  90199.28 ms*fluorescence   20  300 2000 30000             20            294</span></span>
+<span><span class="co">#&gt;   J_time_used_us I_time_used_us extraction_method treatment</span></span>
+<span><span class="co">#&gt; 1           1940          30636           nearest   control</span></span>
+<span><span class="co">#&gt; 2           1940          30636           nearest   control</span></span>
+<span><span class="co">#&gt; 3           1940          30636           nearest   control</span></span>
+<span><span class="co">#&gt; 4           1940          30636           nearest   control</span></span>
+<span><span class="co">#&gt; 5           1940          30636           nearest   control</span></span>
+<span><span class="co">#&gt; 6           1940          30636           nearest   control</span></span></code></pre></div>
 <p>The default targets are O=20 us, K=300 us, J=2 ms and I=30 ms. P is
 the observed maximum. The output also stores the actual P time and a
 complementary area estimate.</p>
@@ -283,33 +290,33 @@ affect subsequent parameters.</p>
 <h2 id="basic-normalized-variables">Basic normalized variables<a class="anchor" aria-label="anchor" href="#basic-normalized-variables"></a>
 </h2>
 <p>With</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>v</mi></msub><mo>=</mo><msub><mi>F</mi><mi>m</mi></msub><mo>−</mo><msub><mi>F</mi><mi>o</mi></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>F</mi><mi>v</mi></msub><mo>=</mo><msub><mi>F</mi><mi>m</mi></msub><mo>−</mo><msub><mi>F</mi><mi>o</mi></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">
 F_v=F_m-F_o,
 </annotation></semantics></math></p>
 <p>relative variable fluorescence at J and I is</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>J</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>F</mi><mi>J</mi></msub><mo>−</mo><msub><mi>F</mi><mi>o</mi></msub></mrow><mrow><msub><mi>F</mi><mi>m</mi></msub><mo>−</mo><msub><mi>F</mi><mi>o</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mi>J</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>F</mi><mi>J</mi></msub><mo>−</mo><msub><mi>F</mi><mi>o</mi></msub></mrow><mrow><msub><mi>F</mi><mi>m</mi></msub><mo>−</mo><msub><mi>F</mi><mi>o</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">
 V_J=\frac{F_J-F_o}{F_m-F_o}
 </annotation></semantics></math></p>
 <p>and</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>I</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>F</mi><mi>I</mi></msub><mo>−</mo><msub><mi>F</mi><mi>o</mi></msub></mrow><mrow><msub><mi>F</mi><mi>m</mi></msub><mo>−</mo><msub><mi>F</mi><mi>o</mi></msub></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mi>I</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>F</mi><mi>I</mi></msub><mo>−</mo><msub><mi>F</mi><mi>o</mi></msub></mrow><mrow><msub><mi>F</mi><mi>m</mi></msub><mo>−</mo><msub><mi>F</mi><mi>o</mi></msub></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
 V_I=\frac{F_I-F_o}{F_m-F_o}.
 </annotation></semantics></math></p>
 <p>The maximum quantum yield of primary PSII photochemistry is</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϕ</mi><mrow><mi>P</mi><mn>0</mn></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>F</mi><mi>m</mi></msub><mo>−</mo><msub><mi>F</mi><mi>o</mi></msub></mrow><msub><mi>F</mi><mi>m</mi></msub></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>ϕ</mi><mrow><mi>P</mi><mn>0</mn></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>F</mi><mi>m</mi></msub><mo>−</mo><msub><mi>F</mi><mi>o</mi></msub></mrow><msub><mi>F</mi><mi>m</mi></msub></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
 \phi_{P0}=\frac{F_m-F_o}{F_m}.
 </annotation></semantics></math></p>
 <p>The probability that a trapped electron moves beyond the primary
 quinone acceptor is</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ψ</mi><mrow><mi>E</mi><mn>0</mn></mrow></msub><mo>=</mo><mn>1</mn><mo>−</mo><msub><mi>V</mi><mi>J</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>ψ</mi><mrow><mi>E</mi><mn>0</mn></mrow></msub><mo>=</mo><mn>1</mn><mo>−</mo><msub><mi>V</mi><mi>J</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
 \psi_{E0}=1-V_J.
 </annotation></semantics></math></p>
 <p>The corresponding electron-transport quantum yield is</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϕ</mi><mrow><mi>E</mi><mn>0</mn></mrow></msub><mo>=</mo><msub><mi>ϕ</mi><mrow><mi>P</mi><mn>0</mn></mrow></msub><msub><mi>ψ</mi><mrow><mi>E</mi><mn>0</mn></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>ϕ</mi><mrow><mi>E</mi><mn>0</mn></mrow></msub><mo>=</mo><msub><mi>ϕ</mi><mrow><mi>P</mi><mn>0</mn></mrow></msub><msub><mi>ψ</mi><mrow><mi>E</mi><mn>0</mn></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
 \phi_{E0}=\phi_{P0}\psi_{E0}.
 </annotation></semantics></math></p>
 <p>The probability describing transfer from intersystem electron
 acceptors toward the PSI-end-acceptor side is</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>δ</mi><mrow><mi>R</mi><mn>0</mn></mrow></msub><mo>=</mo><mfrac><mrow><mn>1</mn><mo>−</mo><msub><mi>V</mi><mi>I</mi></msub></mrow><mrow><mn>1</mn><mo>−</mo><msub><mi>V</mi><mi>J</mi></msub></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>δ</mi><mrow><mi>R</mi><mn>0</mn></mrow></msub><mo>=</mo><mfrac><mrow><mn>1</mn><mo>−</mo><msub><mi>V</mi><mi>I</mi></msub></mrow><mrow><mn>1</mn><mo>−</mo><msub><mi>V</mi><mi>J</mi></msub></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
 \delta_{R0}=\frac{1-V_I}{1-V_J}.
 </annotation></semantics></math></p>
 <p>These are mathematical transformations of a measurement under the
@@ -320,28 +327,28 @@ of a particular stress.</p>
 <h2 id="why-kf300-matters">Why K/F300 matters<a class="anchor" aria-label="anchor" href="#why-kf300-matters"></a>
 </h2>
 <p>The initial slope term is calculated as</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mn>0</mn></msub><mo>=</mo><mn>4</mn><mfrac><mrow><msub><mi>F</mi><mrow><mn>300</mn><mi>μ</mi><mi>s</mi></mrow></msub><mo>−</mo><msub><mi>F</mi><mi>o</mi></msub></mrow><mrow><msub><mi>F</mi><mi>m</mi></msub><mo>−</mo><msub><mi>F</mi><mi>o</mi></msub></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>M</mi><mn>0</mn></msub><mo>=</mo><mn>4</mn><mfrac><mrow><msub><mi>F</mi><mrow><mn>300</mn><mi>μ</mi><mi>s</mi></mrow></msub><mo>−</mo><msub><mi>F</mi><mi>o</mi></msub></mrow><mrow><msub><mi>F</mi><mi>m</mi></msub><mo>−</mo><msub><mi>F</mi><mi>o</mi></msub></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
 M_0 =
 4\frac{F_{300\mu s}-F_o}{F_m-F_o}.
 </annotation></semantics></math></p>
 <p>From it,</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><msub><mi>R</mi><mn>0</mn></msub><mi>/</mi><mi>R</mi><mi>C</mi><mo>=</mo><mfrac><msub><mi>M</mi><mn>0</mn></msub><msub><mi>V</mi><mi>J</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>T</mi><msub><mi>R</mi><mn>0</mn></msub><mi>/</mi><mi>R</mi><mi>C</mi><mo>=</mo><mfrac><msub><mi>M</mi><mn>0</mn></msub><msub><mi>V</mi><mi>J</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">
 TR_0/RC=\frac{M_0}{V_J}
 </annotation></semantics></math></p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>B</mi><mi>S</mi><mi>/</mi><mi>R</mi><mi>C</mi><mo>=</mo><mfrac><mrow><msub><mi>M</mi><mn>0</mn></msub><mi>/</mi><msub><mi>V</mi><mi>J</mi></msub></mrow><msub><mi>ϕ</mi><mrow><mi>P</mi><mn>0</mn></mrow></msub></mfrac></mrow><annotation encoding="application/x-tex">
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>A</mi><mi>B</mi><mi>S</mi><mi>/</mi><mi>R</mi><mi>C</mi><mo>=</mo><mfrac><mrow><msub><mi>M</mi><mn>0</mn></msub><mi>/</mi><msub><mi>V</mi><mi>J</mi></msub></mrow><msub><mi>ϕ</mi><mrow><mi>P</mi><mn>0</mn></mrow></msub></mfrac></mrow><annotation encoding="application/x-tex">
 ABS/RC=
 \frac{M_0/V_J}{\phi_{P0}}
 </annotation></semantics></math></p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><msub><mi>T</mi><mn>0</mn></msub><mi>/</mi><mi>R</mi><mi>C</mi><mo>=</mo><mfrac><msub><mi>M</mi><mn>0</mn></msub><msub><mi>V</mi><mi>J</mi></msub></mfrac><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>V</mi><mi>J</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>E</mi><msub><mi>T</mi><mn>0</mn></msub><mi>/</mi><mi>R</mi><mi>C</mi><mo>=</mo><mfrac><msub><mi>M</mi><mn>0</mn></msub><msub><mi>V</mi><mi>J</mi></msub></mfrac><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>V</mi><mi>J</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
 ET_0/RC=
 \frac{M_0}{V_J}(1-V_J)
 </annotation></semantics></math></p>
 <p>and</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><msub><mi>I</mi><mn>0</mn></msub><mi>/</mi><mi>R</mi><mi>C</mi><mo>=</mo><mi>A</mi><mi>B</mi><mi>S</mi><mi>/</mi><mi>R</mi><mi>C</mi><mo>−</mo><mi>T</mi><msub><mi>R</mi><mn>0</mn></msub><mi>/</mi><mi>R</mi><mi>C</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>D</mi><msub><mi>I</mi><mn>0</mn></msub><mi>/</mi><mi>R</mi><mi>C</mi><mo>=</mo><mi>A</mi><mi>B</mi><mi>S</mi><mi>/</mi><mi>R</mi><mi>C</mi><mo>−</mo><mi>T</mi><msub><mi>R</mi><mn>0</mn></msub><mi>/</mi><mi>R</mi><mi>C</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
 DI_0/RC=ABS/RC-TR_0/RC.
 </annotation></semantics></math></p>
 <p>If F300 is absent, version 0.3.0 does not fabricate
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>M</mi><mn>0</mn></msub><annotation encoding="application/x-tex">M_0</annotation></semantics></math>.
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>M</mi><mn>0</mn></msub><annotation encoding="application/x-tex">M_0</annotation></semantics></math>.
 Consequently the reaction-centre fluxes and PIabs that require this
 information remain <code>NA</code>. This policy intentionally agrees
 with the conservative behaviour documented for the current
@@ -354,28 +361,35 @@ with the conservative behaviour documented for the current
 <code class="sourceCode R"><span><span class="va">jip</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/aps_jip.html">aps_jip</a></span><span class="op">(</span><span class="va">oj</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">jip</span><span class="op">@</span><span class="va">parameters</span><span class="op">)</span></span>
 <span><span class="co">#&gt;   sample_id treatment       Fv     Fv_Fm        Vj        Vi       Mo    psi_Eo</span></span>
-<span><span class="co">#&gt; 1      O001   control 1983.226 0.8186935 0.4372351 0.6835679 1.250037 0.5627649</span></span>
-<span><span class="co">#&gt; 2      O002   control 1954.111 0.8134083 0.4478413 0.6948821 1.286974 0.5521587</span></span>
-<span><span class="co">#&gt; 3      O003   control 1957.496 0.8121528 0.4581025 0.6928558 1.272932 0.5418975</span></span>
-<span><span class="co">#&gt; 4      O004   control 1992.398 0.8301668 0.4415890 0.6819784 1.284654 0.5584110</span></span>
-<span><span class="co">#&gt; 5      O005   control 1983.542 0.8263239 0.4446005 0.6897735 1.266093 0.5553995</span></span>
-<span><span class="co">#&gt; 6      O006   control 1967.178 0.8128361 0.4505252 0.6962429 1.270709 0.5494748</span></span>
+<span><span class="co">#&gt; 1      O001   control 1983.226 0.8186935 0.4372351 0.6835679 1.116105 0.5627649</span></span>
+<span><span class="co">#&gt; 2      O002   control 1954.111 0.8134083 0.4478413 0.6948821 1.149084 0.5521587</span></span>
+<span><span class="co">#&gt; 3      O003   control 1957.496 0.8121528 0.4581025 0.6928558 1.136547 0.5418975</span></span>
+<span><span class="co">#&gt; 4      O004   control 1992.398 0.8301668 0.4415890 0.6819784 1.147012 0.5584110</span></span>
+<span><span class="co">#&gt; 5      O005   control 1983.542 0.8263239 0.4446005 0.6897735 1.130441 0.5553995</span></span>
+<span><span class="co">#&gt; 6      O006   control 1967.178 0.8128361 0.4505252 0.6962429 1.134561 0.5494748</span></span>
 <span><span class="co">#&gt;      phi_Eo  delta_Ro    phi_Ro   ABS_RC   TRo_RC   ETo_RC    DIo_RC    REo_RC</span></span>
-<span><span class="co">#&gt; 1 0.4607319 0.5622813 0.2590609 3.492099 2.858959 1.608922 0.6331403 0.9046665</span></span>
-<span><span class="co">#&gt; 2 0.4491305 0.5525910 0.2481855 3.532947 2.873728 1.586754 0.6592186 0.8768261</span></span>
-<span><span class="co">#&gt; 3 0.4401036 0.5667940 0.2494480 3.421408 2.778706 1.505774 0.6427019 0.8534636</span></span>
-<span><span class="co">#&gt; 4 0.4635743 0.5695116 0.2640110 3.504310 2.909162 1.624508 0.5951484 0.9251763</span></span>
-<span><span class="co">#&gt; 5 0.4589399 0.5585647 0.2563476 3.446239 2.847710 1.581617 0.5985292 0.8834353</span></span>
-<span><span class="co">#&gt; 6 0.4466330 0.5528136 0.2469048 3.469956 2.820505 1.549797 0.6494504 0.8567486</span></span>
-<span><span class="co">#&gt;      RC_ABS   PI_abs PI_total       Sm        N     Vk_Vj</span></span>
-<span><span class="co">#&gt; 1 0.2863607 1.664306 2.137921 43232.83 123600.9 0.7147397</span></span>
-<span><span class="co">#&gt; 2 0.2830498 1.521314 1.878962 41238.33 118507.8 0.7184321</span></span>
-<span><span class="co">#&gt; 3 0.2922773 1.494798 1.955750 39541.67 109874.7 0.6946766</span></span>
-<span><span class="co">#&gt; 4 0.2853629 1.763908 2.333550 45349.68 131929.5 0.7272905</span></span>
-<span><span class="co">#&gt; 5 0.2901714 1.724648 2.182262 54242.84 154467.9 0.7119275</span></span>
-<span><span class="co">#&gt; 6 0.2881881 1.526461 1.887017 45852.11 129326.1 0.7051264</span></span></code></pre></div>
+<span><span class="co">#&gt; 1 0.4607319 0.5622813 0.2590609 3.117946 2.552642 1.436537 0.5653039 0.8077379</span></span>
+<span><span class="co">#&gt; 2 0.4491305 0.5525910 0.2481855 3.154417 2.565829 1.416745 0.5885880 0.7828804</span></span>
+<span><span class="co">#&gt; 3 0.4401036 0.5667940 0.2494480 3.054829 2.480988 1.344441 0.5738410 0.7620211</span></span>
+<span><span class="co">#&gt; 4 0.4635743 0.5695116 0.2640110 3.128848 2.597466 1.450454 0.5313825 0.8260503</span></span>
+<span><span class="co">#&gt; 5 0.4589399 0.5585647 0.2563476 3.076999 2.542598 1.412158 0.5344011 0.7887815</span></span>
+<span><span class="co">#&gt; 6 0.4466330 0.5528136 0.2469048 3.098175 2.518308 1.383747 0.5798664 0.7649542</span></span>
+<span><span class="co">#&gt;      RC_ABS   PI_abs PI_total       Sm Sm_unit         N     Vk_Vj       W_K</span></span>
+<span><span class="co">#&gt; 1 0.3207240 1.864023 2.394472 43.23283      ms 110.35792 0.7147397 0.7147397</span></span>
+<span><span class="co">#&gt; 2 0.3170158 1.703872 2.104438 41.23833      ms 105.81051 0.7184321 0.7184321</span></span>
+<span><span class="co">#&gt; 3 0.3273506 1.674174 2.190440 39.54167      ms  98.10241 0.6946766 0.6946766</span></span>
+<span><span class="co">#&gt; 4 0.3196064 1.975577 2.613576 45.34968      ms 117.79424 0.7272905 0.7272905</span></span>
+<span><span class="co">#&gt; 5 0.3249919 1.931606 2.444133 54.24284      ms 137.91776 0.7119275 0.7119275</span></span>
+<span><span class="co">#&gt; 6 0.3227707 1.709636 2.113459 45.85211      ms 115.46975 0.7051264 0.7051264</span></span>
+<span><span class="co">#&gt;         V_K    phi_Do Mo_factor Fv_Fm_outside_0_1 jip_valid</span></span>
+<span><span class="co">#&gt; 1 0.3125093 0.1813065  3.571429             FALSE      TRUE</span></span>
+<span><span class="co">#&gt; 2 0.3217436 0.1865917  3.571429             FALSE      TRUE</span></span>
+<span><span class="co">#&gt; 3 0.3182331 0.1878472  3.571429             FALSE      TRUE</span></span>
+<span><span class="co">#&gt; 4 0.3211634 0.1698332  3.571429             FALSE      TRUE</span></span>
+<span><span class="co">#&gt; 5 0.3165233 0.1736761  3.571429             FALSE      TRUE</span></span>
+<span><span class="co">#&gt; 6 0.3176772 0.1871639  3.571429             FALSE      TRUE</span></span></code></pre></div>
 <p>The performance index on absorption basis is</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><msub><mi>I</mi><mrow><mi>A</mi><mi>B</mi><mi>S</mi></mrow></msub><mo>=</mo><mfrac><mrow><mi>R</mi><mi>C</mi></mrow><mrow><mi>A</mi><mi>B</mi><mi>S</mi></mrow></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><msub><mi>ϕ</mi><mrow><mi>P</mi><mn>0</mn></mrow></msub><mrow><mn>1</mn><mo>−</mo><msub><mi>ϕ</mi><mrow><mi>P</mi><mn>0</mn></mrow></msub></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><msub><mi>ψ</mi><mrow><mi>E</mi><mn>0</mn></mrow></msub><mrow><mn>1</mn><mo>−</mo><msub><mi>ψ</mi><mrow><mi>E</mi><mn>0</mn></mrow></msub></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><msub><mi>I</mi><mrow><mi>A</mi><mi>B</mi><mi>S</mi></mrow></msub><mo>=</mo><mfrac><mrow><mi>R</mi><mi>C</mi></mrow><mrow><mi>A</mi><mi>B</mi><mi>S</mi></mrow></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><msub><mi>ϕ</mi><mrow><mi>P</mi><mn>0</mn></mrow></msub><mrow><mn>1</mn><mo>−</mo><msub><mi>ϕ</mi><mrow><mi>P</mi><mn>0</mn></mrow></msub></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><msub><mi>ψ</mi><mrow><mi>E</mi><mn>0</mn></mrow></msub><mrow><mn>1</mn><mo>−</mo><msub><mi>ψ</mi><mrow><mi>E</mi><mn>0</mn></mrow></msub></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
 PI_{ABS} =
 \frac{RC}{ABS}
 \left(\frac{\phi_{P0}}{1-\phi_{P0}}\right)
@@ -383,7 +397,7 @@ PI_{ABS} =
 </annotation></semantics></math></p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="../reference/aps_jip.html">aps_pi_abs</a></span><span class="op">(</span><span class="va">jip</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 1.664306 1.521314 1.494798 1.763908 1.724648 1.526461</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] 1.864023 1.703872 1.674174 1.975577 1.931606 1.709636</span></span></code></pre></div>
 <p><code>PI_abs</code> integrates several components of PSII
 performance. A treatment effect on PIabs should be interpreted together
 with its constituent parameters and the experimental context, not as a
@@ -407,11 +421,13 @@ mechanistic diagnosis by itself.</p>
 <span><span class="va">s</span><span class="op">@</span><span class="va">parameters</span></span>
 <span><span class="co">#&gt;   sample_id  Fv Fv_Fm  Vj     Vi  Mo psi_Eo phi_Eo delta_Ro phi_Ro ABS_RC</span></span>
 <span><span class="co">#&gt; 1        S1 800   0.8 0.5 0.8125 0.3    0.5    0.4    0.375   0.15   0.75</span></span>
-<span><span class="co">#&gt;   TRo_RC ETo_RC DIo_RC REo_RC   RC_ABS   PI_abs PI_total   Sm    N Vk_Vj</span></span>
-<span><span class="co">#&gt; 1    0.6    0.3   0.15 0.1125 1.333333 5.333333      3.2 62.5 37.5  0.15</span></span></code></pre></div>
+<span><span class="co">#&gt;   TRo_RC ETo_RC DIo_RC REo_RC   RC_ABS   PI_abs PI_total   Sm Sm_unit    N</span></span>
+<span><span class="co">#&gt; 1    0.6    0.3   0.15 0.1125 1.333333 5.333333      3.2 62.5      ms 37.5</span></span>
+<span><span class="co">#&gt;   Vk_Vj  W_K   V_K phi_Do Mo_factor Fv_Fm_outside_0_1 jip_valid</span></span>
+<span><span class="co">#&gt; 1  0.15 0.15 0.075    0.2         4             FALSE      TRUE</span></span></code></pre></div>
 <p>This dataset is constructed so several equations are easily
 verified:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>v</mi></msub><mi>/</mi><msub><mi>F</mi><mi>m</mi></msub><mo>=</mo><mn>0.8</mn><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>V</mi><mi>J</mi></msub><mo>=</mo><mn>0.5</mn><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>M</mi><mn>0</mn></msub><mo>=</mo><mn>0.3</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>F</mi><mi>v</mi></msub><mi>/</mi><msub><mi>F</mi><mi>m</mi></msub><mo>=</mo><mn>0.8</mn><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>V</mi><mi>J</mi></msub><mo>=</mo><mn>0.5</mn><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>M</mi><mn>0</mn></msub><mo>=</mo><mn>0.3</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
 F_v/F_m=0.8,\qquad V_J=0.5,\qquad M_0=0.3.
 </annotation></semantics></math></p>
 <p>Students should calculate the other flux terms manually and compare
@@ -432,8 +448,10 @@ them with the R output.</p>
 <span><span class="fu"><a href="../reference/aps_jip.html">aps_jip</a></span><span class="op">(</span><span class="va">without_k</span><span class="op">)</span><span class="op">@</span><span class="va">parameters</span></span>
 <span><span class="co">#&gt;   sample_id  Fv Fv_Fm  Vj     Vi Mo psi_Eo phi_Eo delta_Ro phi_Ro ABS_RC TRo_RC</span></span>
 <span><span class="co">#&gt; 1        S1 800   0.8 0.5 0.8125 NA    0.5    0.4    0.375   0.15     NA     NA</span></span>
-<span><span class="co">#&gt;   ETo_RC DIo_RC REo_RC RC_ABS PI_abs PI_total Sm  N Vk_Vj</span></span>
-<span><span class="co">#&gt; 1     NA     NA     NA     NA     NA       NA NA NA    NA</span></span></code></pre></div>
+<span><span class="co">#&gt;   ETo_RC DIo_RC REo_RC RC_ABS PI_abs PI_total Sm Sm_unit  N Vk_Vj W_K V_K</span></span>
+<span><span class="co">#&gt; 1     NA     NA     NA     NA     NA       NA NA      ms NA    NA  NA  NA</span></span>
+<span><span class="co">#&gt;   phi_Do Mo_factor Fv_Fm_outside_0_1 jip_valid</span></span>
+<span><span class="co">#&gt; 1    0.2         4             FALSE      TRUE</span></span></code></pre></div>
 <p>The absence of PIabs is not a software failure. It records that the
 information required by the chosen formula was not observed.</p>
 <p>This is an important general principle in
@@ -445,7 +463,7 @@ table.</p>
 <h2 id="normalizing-complete-curves">Normalizing complete curves<a class="anchor" aria-label="anchor" href="#normalizing-complete-curves"></a>
 </h2>
 <p>OP normalization is</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>O</mi><mi>P</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><msub><mi>F</mi><mi>t</mi></msub><mo>−</mo><msub><mi>F</mi><mi>o</mi></msub></mrow><mrow><msub><mi>F</mi><mi>m</mi></msub><mo>−</mo><msub><mi>F</mi><mi>o</mi></msub></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mrow><mi>O</mi><mi>P</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><msub><mi>F</mi><mi>t</mi></msub><mo>−</mo><msub><mi>F</mi><mi>o</mi></msub></mrow><mrow><msub><mi>F</mi><mi>m</mi></msub><mo>−</mo><msub><mi>F</mi><mi>o</mi></msub></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
 V_{OP}(t)=
 \frac{F_t-F_o}{F_m-F_o}.
 </annotation></semantics></math></p>
@@ -537,54 +555,54 @@ or shape changes remain visible.</p>
 <span>  parameters<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Fv_Fm"</span>,<span class="st">"Vj"</span>,<span class="st">"Vi"</span>,<span class="st">"Mo"</span>,<span class="st">"PI_abs"</span>,<span class="st">"ABS_RC"</span>,<span class="st">"ETo_RC"</span>,<span class="st">"DIo_RC"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt;           treatment parameter  n      mean          sd    median</span></span>
-<span><span class="co">#&gt; 1           control     Fv_Fm 10 0.8197040 0.006937275 0.8185524</span></span>
-<span><span class="co">#&gt; 2           control        Vj 10 0.4461513 0.007306881 0.4462209</span></span>
-<span><span class="co">#&gt; 3           control        Vi 10 0.6905859 0.006249439 0.6936521</span></span>
-<span><span class="co">#&gt; 4           control        Mo 10 1.2717719 0.015591153 1.2700604</span></span>
-<span><span class="co">#&gt; 5           control    PI_abs 10 1.6266021 0.098221717 1.6162281</span></span>
-<span><span class="co">#&gt; 6           control    ABS_RC 10 3.4784815 0.071577688 3.4810275</span></span>
-<span><span class="co">#&gt; 7           control    ETo_RC 10 1.5794261 0.049426919 1.5841854</span></span>
-<span><span class="co">#&gt; 8           control    DIo_RC 10 0.6272836 0.030291677 0.6379211</span></span>
-<span><span class="co">#&gt; 9             K_def     Fv_Fm 10 0.8203040 0.005303319 0.8212713</span></span>
-<span><span class="co">#&gt; 10            K_def        Vj 10 0.4600199 0.006441640 0.4592551</span></span>
-<span><span class="co">#&gt; 11            K_def        Vi 10 0.7027248 0.005251226 0.7043286</span></span>
-<span><span class="co">#&gt; 12            K_def        Mo 10 1.3188216 0.020928906 1.3211961</span></span>
-<span><span class="co">#&gt; 13            K_def    PI_abs 10 1.5348731 0.059273470 1.5533122</span></span>
-<span><span class="co">#&gt; 14            K_def    ABS_RC 10 3.4952474 0.053984828 3.4878279</span></span>
-<span><span class="co">#&gt; 15            K_def    ETo_RC 10 1.5483098 0.036457800 1.5446636</span></span>
-<span><span class="co">#&gt; 16            K_def    DIo_RC 10 0.6281160 0.022149124 0.6232513</span></span>
-<span><span class="co">#&gt; 17            N_def     Fv_Fm 10 0.8150598 0.004997115 0.8169292</span></span>
-<span><span class="co">#&gt; 18            N_def        Vj 10 0.4568723 0.004506172 0.4556823</span></span>
-<span><span class="co">#&gt; 19            N_def        Vi 10 0.6999004 0.005429901 0.7014543</span></span>
-<span><span class="co">#&gt; 20            N_def        Mo 10 1.3045318 0.028921451 1.3099695</span></span>
-<span><span class="co">#&gt; 21            N_def    PI_abs 10 1.4968395 0.044018470 1.4975333</span></span>
-<span><span class="co">#&gt; 22            N_def    ABS_RC 10 3.5034330 0.076778429 3.5198865</span></span>
-<span><span class="co">#&gt; 23            N_def    ETo_RC 10 1.5510535 0.043845676 1.5580997</span></span>
-<span><span class="co">#&gt; 24            N_def    DIo_RC 10 0.6478477 0.019909257 0.6447750</span></span>
+<span><span class="co">#&gt; 1             K_def     Fv_Fm 10 0.8203040 0.005303319 0.8212713</span></span>
+<span><span class="co">#&gt; 2             K_def        Vj 10 0.4600199 0.006441640 0.4592551</span></span>
+<span><span class="co">#&gt; 3             K_def        Vi 10 0.7027248 0.005251226 0.7043286</span></span>
+<span><span class="co">#&gt; 4             K_def        Mo 10 1.1775193 0.018686523 1.1796394</span></span>
+<span><span class="co">#&gt; 5             K_def    PI_abs 10 1.7190579 0.066386287 1.7397097</span></span>
+<span><span class="co">#&gt; 6             K_def    ABS_RC 10 3.1207566 0.048200739 3.1141320</span></span>
+<span><span class="co">#&gt; 7             K_def    ETo_RC 10 1.3824195 0.032551607 1.3791639</span></span>
+<span><span class="co">#&gt; 8             K_def    DIo_RC 10 0.5608179 0.019776003 0.5564743</span></span>
+<span><span class="co">#&gt; 9             N_def     Fv_Fm 10 0.8150598 0.004997115 0.8169292</span></span>
+<span><span class="co">#&gt; 10            N_def        Vj 10 0.4568723 0.004506172 0.4556823</span></span>
+<span><span class="co">#&gt; 11            N_def        Vi 10 0.6999004 0.005429901 0.7014543</span></span>
+<span><span class="co">#&gt; 12            N_def        Mo 10 1.1647605 0.025822724 1.1696157</span></span>
+<span><span class="co">#&gt; 13            N_def    PI_abs 10 1.6764602 0.049300686 1.6772374</span></span>
+<span><span class="co">#&gt; 14            N_def    ABS_RC 10 3.1280652 0.068552169 3.1427558</span></span>
+<span><span class="co">#&gt; 15            N_def    ETo_RC 10 1.3848692 0.039147925 1.3911604</span></span>
+<span><span class="co">#&gt; 16            N_def    DIo_RC 10 0.5784354 0.017776122 0.5756920</span></span>
+<span><span class="co">#&gt; 17          control     Fv_Fm 10 0.8197040 0.006937275 0.8185524</span></span>
+<span><span class="co">#&gt; 18          control        Vj 10 0.4461513 0.007306881 0.4462209</span></span>
+<span><span class="co">#&gt; 19          control        Vi 10 0.6905859 0.006249439 0.6936521</span></span>
+<span><span class="co">#&gt; 20          control        Mo 10 1.1355106 0.013920673 1.1339825</span></span>
+<span><span class="co">#&gt; 21          control    PI_abs 10 1.8217944 0.110008323 1.8101754</span></span>
+<span><span class="co">#&gt; 22          control    ABS_RC 10 3.1057871 0.063908650 3.1080603</span></span>
+<span><span class="co">#&gt; 23          control    ETo_RC 10 1.4102019 0.044131177 1.4144513</span></span>
+<span><span class="co">#&gt; 24          control    DIo_RC 10 0.5600746 0.027046140 0.5695724</span></span>
 <span><span class="co">#&gt; 25         salinity     Fv_Fm 10 0.8130385 0.006255337 0.8112515</span></span>
 <span><span class="co">#&gt; 26         salinity        Vj 10 0.4691780 0.007953744 0.4690072</span></span>
 <span><span class="co">#&gt; 27         salinity        Vi 10 0.7073441 0.003734120 0.7081428</span></span>
-<span><span class="co">#&gt; 28         salinity        Mo 10 1.3476761 0.024518332 1.3486749</span></span>
-<span><span class="co">#&gt; 29         salinity    PI_abs 10 1.3957125 0.086933808 1.3958174</span></span>
-<span><span class="co">#&gt; 30         salinity    ABS_RC 10 3.5343637 0.104181804 3.5620181</span></span>
-<span><span class="co">#&gt; 31         salinity    ETo_RC 10 1.5255448 0.057588019 1.5318972</span></span>
-<span><span class="co">#&gt; 32         salinity    DIo_RC 10 0.6611427 0.037212520 0.6615082</span></span>
+<span><span class="co">#&gt; 28         salinity        Mo 10 1.2032823 0.021891368 1.2041740</span></span>
+<span><span class="co">#&gt; 29         salinity    PI_abs 10 1.5631980 0.097365865 1.5633155</span></span>
+<span><span class="co">#&gt; 30         salinity    ABS_RC 10 3.1556819 0.093019468 3.1803733</span></span>
+<span><span class="co">#&gt; 31         salinity    ETo_RC 10 1.3620936 0.051417874 1.3677654</span></span>
+<span><span class="co">#&gt; 32         salinity    DIo_RC 10 0.5903060 0.033225465 0.5906324</span></span>
 <span><span class="co">#&gt; 33 salinity_x_K_def     Fv_Fm 10 0.8091436 0.008843601 0.8110252</span></span>
 <span><span class="co">#&gt; 34 salinity_x_K_def        Vj 10 0.4837265 0.006316606 0.4836986</span></span>
 <span><span class="co">#&gt; 35 salinity_x_K_def        Vi 10 0.7139875 0.006510260 0.7120851</span></span>
-<span><span class="co">#&gt; 36 salinity_x_K_def        Mo 10 1.3915367 0.021433622 1.3941421</span></span>
-<span><span class="co">#&gt; 37 salinity_x_K_def    PI_abs 10 1.2769391 0.093443021 1.2621730</span></span>
-<span><span class="co">#&gt; 38 salinity_x_K_def    ABS_RC 10 3.5564118 0.093080152 3.5339085</span></span>
-<span><span class="co">#&gt; 39 salinity_x_K_def    ETo_RC 10 1.4857638 0.049894091 1.4792681</span></span>
-<span><span class="co">#&gt; 40 salinity_x_K_def    DIo_RC 10 0.6791112 0.043362901 0.6661623</span></span>
+<span><span class="co">#&gt; 36 salinity_x_K_def        Mo 10 1.2424435 0.019137163 1.2447697</span></span>
+<span><span class="co">#&gt; 37 salinity_x_K_def    PI_abs 10 1.4301718 0.104656184 1.4136337</span></span>
+<span><span class="co">#&gt; 38 salinity_x_K_def    ABS_RC 10 3.1753677 0.083107279 3.1552754</span></span>
+<span><span class="co">#&gt; 39 salinity_x_K_def    ETo_RC 10 1.3265749 0.044548296 1.3207751</span></span>
+<span><span class="co">#&gt; 40 salinity_x_K_def    DIo_RC 10 0.6063493 0.038716876 0.5947877</span></span>
 <span><span class="co">#&gt; 41    water_deficit     Fv_Fm 10 0.8123555 0.006733540 0.8128517</span></span>
 <span><span class="co">#&gt; 42    water_deficit        Vj 10 0.4696996 0.003473382 0.4686671</span></span>
 <span><span class="co">#&gt; 43    water_deficit        Vi 10 0.7098552 0.003489129 0.7100642</span></span>
-<span><span class="co">#&gt; 44    water_deficit        Mo 10 1.3412175 0.023859398 1.3413186</span></span>
-<span><span class="co">#&gt; 45    water_deficit    PI_abs 10 1.3928163 0.065791797 1.3882903</span></span>
-<span><span class="co">#&gt; 46    water_deficit    ABS_RC 10 3.5153331 0.067228766 3.5245432</span></span>
-<span><span class="co">#&gt; 47    water_deficit    ETo_RC 10 1.5146281 0.043615722 1.5193212</span></span>
-<span><span class="co">#&gt; 48    water_deficit    DIo_RC 10 0.6594875 0.022371791 0.6628634</span></span></code></pre></div>
+<span><span class="co">#&gt; 44    water_deficit        Mo 10 1.1975156 0.021303034 1.1976059</span></span>
+<span><span class="co">#&gt; 45    water_deficit    PI_abs 10 1.5599543 0.073686813 1.5548851</span></span>
+<span><span class="co">#&gt; 46    water_deficit    ABS_RC 10 3.1386903 0.060025684 3.1469135</span></span>
+<span><span class="co">#&gt; 47    water_deficit    ETo_RC 10 1.3523465 0.038942609 1.3565367</span></span>
+<span><span class="co">#&gt; 48    water_deficit    DIo_RC 10 0.5888281 0.019974814 0.5918424</span></span></code></pre></div>
 <p>These summaries are descriptive. If several traces arise from
 repeated readings on the same plant, a treatment comparison must respect
 the plant-level experimental design. The package does not convert trace
@@ -596,6 +614,10 @@ count into biological replication.</p>
 <p><code>fluorojip</code> 0.1.1 provides an independent R implementation
 of overlapping JIP-test quantities. It is therefore used as an optional
 differential-test backend rather than made a mandatory dependency.</p>
+<blockquote>
+<p>Executed only when the optional <code>fluorojip</code> backend is
+installed.</p>
+</blockquote>
 <div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/aps_compare_fluorojip.html">aps_compare_fluorojip</a></span><span class="op">(</span><span class="va">jip</span>,tolerance<span class="op">=</span><span class="fl">1e-7</span><span class="op">)</span></span></code></pre></div>
 <p>The package compares only quantities whose definitions can be aligned
@@ -686,12 +708,12 @@ how uncertain it is.</p>
 </h2>
 <ol style="list-style-type: decimal">
 <li>Verify
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>M</mi><mn>0</mn></msub><annotation encoding="application/x-tex">M_0</annotation></semantics></math>,
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><msub><mi>R</mi><mn>0</mn></msub><mi>/</mi><mi>R</mi><mi>C</mi></mrow><annotation encoding="application/x-tex">TR_0/RC</annotation></semantics></math>,
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>B</mi><mi>S</mi><mi>/</mi><mi>R</mi><mi>C</mi></mrow><annotation encoding="application/x-tex">ABS/RC</annotation></semantics></math>,
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><msub><mi>T</mi><mn>0</mn></msub><mi>/</mi><mi>R</mi><mi>C</mi></mrow><annotation encoding="application/x-tex">ET_0/RC</annotation></semantics></math>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>M</mi><mn>0</mn></msub><annotation encoding="application/x-tex">M_0</annotation></semantics></math>,
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>T</mi><msub><mi>R</mi><mn>0</mn></msub><mi>/</mi><mi>R</mi><mi>C</mi></mrow><annotation encoding="application/x-tex">TR_0/RC</annotation></semantics></math>,
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>A</mi><mi>B</mi><mi>S</mi><mi>/</mi><mi>R</mi><mi>C</mi></mrow><annotation encoding="application/x-tex">ABS/RC</annotation></semantics></math>,
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>E</mi><msub><mi>T</mi><mn>0</mn></msub><mi>/</mi><mi>R</mi><mi>C</mi></mrow><annotation encoding="application/x-tex">ET_0/RC</annotation></semantics></math>
 and
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><msub><mi>I</mi><mn>0</mn></msub><mi>/</mi><mi>R</mi><mi>C</mi></mrow><annotation encoding="application/x-tex">DI_0/RC</annotation></semantics></math>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>D</mi><msub><mi>I</mi><mn>0</mn></msub><mi>/</mi><mi>R</mi><mi>C</mi></mrow><annotation encoding="application/x-tex">DI_0/RC</annotation></semantics></math>
 by hand using the simple example.</li>
 <li>Delete F300 and explain why PIabs becomes unavailable.</li>
 <li>Compare nearest-step extraction with log-time interpolation.</li>
@@ -719,7 +741,7 @@ stress fingerprints.</p>
 <div id="refs" class="references csl-bib-body hanging-indent">
 <div id="ref-StirbetGovindjee2011" class="csl-entry">
 Stirbet, Alexandrina, and Govindjee. 2011. <span>“On the Relation
-Between the Kautsky Effect (Chlorophyll a Fluorescence Induction) and
+between the Kautsky Effect (Chlorophyll a Fluorescence Induction) and
 Photosystem II: Basics and Applications of the OJIP Fluorescence
 Transient.”</span> <em>Journal of Photochemistry and Photobiology B:
 Biology</em> 104 (1-2): 236–57. <a href="https://doi.org/10.1016/j.jphotobiol.2010.12.010" class="external-link">https://doi.org/10.1016/j.jphotobiol.2010.12.010</a>.

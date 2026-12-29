@@ -19,7 +19,7 @@ integrated data, analysis plans, chlorophyll-meter measurements, PAM fluorescenc
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">agriPlantStress</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.0.0</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.1.0</span>
       </span>
     </div>
 
@@ -130,6 +130,17 @@ functions <code><a href="aps_design.html">aps_design()</a></code>, <code><a href
 <code><a href="aps_plan.html">aps_plan()</a></code>, which perform additional semantic validation.</p>
     </div>
 
+    <div id="ref-examples">
+    <h2>Examples</h2>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu">AgriPlantDesign</span><span class="op">(</span>type <span class="op">=</span> <span class="st">"RCBD"</span>, treatments <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"control"</span>, <span class="st">"salinity"</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>                     experimental_unit <span class="op">=</span> <span class="st">"plant_id"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">d</span><span class="op">@</span><span class="va">type</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "RCBD"</span>
+<span class="r-in"><span><span class="va">inst</span> <span class="op">&lt;-</span> <span class="fu">AgriInstrument</span><span class="op">(</span>type <span class="op">=</span> <span class="st">"pam_fluorometer"</span>, profile <span class="op">=</span> <span class="st">"generic_pam"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">inst</span><span class="op">@</span><span class="va">profile</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "generic_pam"</span>
+</code></pre></div>
+    </div>
   </div>
   <div class="col-md-3 hidden-xs hidden-sm" id="pkgdown-sidebar">
     <nav id="toc" data-toggle="toc" class="sticky-top"><h2 data-toc-skip>Contents</h2>

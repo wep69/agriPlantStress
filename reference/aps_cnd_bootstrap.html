@@ -17,7 +17,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">agriPlantStress</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.0.0</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.1.0</span>
       </span>
     </div>
 
@@ -118,7 +118,8 @@
 
     <div id="ref-usage">
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">aps_cnd_bootstrap</span><span class="op">(</span><span class="va">norms</span>, <span class="va">newdata</span>, id <span class="op">=</span> <span class="cn">NULL</span>, B <span class="op">=</span> <span class="fl">200L</span>,</span>
-<span>  conf <span class="op">=</span> <span class="fl">.95</span>, seed <span class="op">=</span> <span class="fl">123</span><span class="op">)</span></span></code></pre></div>
+<span>  conf <span class="op">=</span> <span class="fl">.95</span>, seed <span class="op">=</span> <span class="fl">123</span>, cluster <span class="op">=</span> <span class="cn">NULL</span>, strata <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  interval_method <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"percentile"</span>, <span class="st">"basic"</span>, <span class="st">"bca"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div id="arguments">
@@ -143,12 +144,50 @@
 <dt id="arg-seed">seed<a class="anchor" aria-label="anchor" href="#arg-seed"></a></dt>
 <dd><p>Random seed.</p></dd>
 
+<dt id="arg-cluster">cluster<a class="anchor" aria-label="anchor" href="#arg-cluster"></a></dt>
+<dd><p>Optional column name in the reference data identifying
+clusters (plots/blocks/plants) resampled whole; default resamples rows
+i.i.d. (historical behaviour). Fewer than 10 clusters warns.</p></dd>
+
+<dt id="arg-strata">strata<a class="anchor" aria-label="anchor" href="#arg-strata"></a></dt>
+<dd><p>Optional column name in the reference data; resampling
+is performed within strata (clusters must be nested in strata).</p></dd>
+
+<dt id="arg-interval-method">interval_method<a class="anchor" aria-label="anchor" href="#arg-interval-method"></a></dt>
+<dd><p>Percentile (default), basic or BCa (jackknife
+over the declared resampling units, declared percentile fallback when
+not estimable). The resampling unit, cluster/strata, method, B, failed
+replicates and MCSE are recorded in the object.</p></dd>
+
 </dl></div>
     <div id="value">
     <h2>Value</h2>
     <p>AgriCNDBootstrap.</p>
     </div>
 
+    <div id="ref-examples">
+    <h2>Examples</h2>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="aps_demo_data.html">aps_demo_data</a></span><span class="op">(</span><span class="st">"cnd_macro"</span><span class="op">)</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">90</span>, <span class="op">]</span></span></span>
+<span class="r-in"><span><span class="va">comp</span> <span class="op">&lt;-</span> <span class="fu"><a href="aps_cnd_composition.html">aps_cnd_composition</a></span><span class="op">(</span><span class="va">d</span>, nutrients <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"N"</span>, <span class="st">"P"</span>, <span class="st">"K"</span>, <span class="st">"Ca"</span>, <span class="st">"Mg"</span>, <span class="st">"S"</span><span class="op">)</span>, units <span class="op">=</span> <span class="st">"%"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">norms</span> <span class="op">&lt;-</span> <span class="fu"><a href="aps_cnd_norms.html">aps_cnd_norms</a></span><span class="op">(</span><span class="va">comp</span>, yield <span class="op">=</span> <span class="st">"yield_t_ha"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">b</span> <span class="op">&lt;-</span> <span class="fu">aps_cnd_bootstrap</span><span class="op">(</span><span class="va">norms</span>, <span class="va">comp</span>, B <span class="op">=</span> <span class="fl">10</span>, seed <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">b</span><span class="op">@</span><span class="va">intervals</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   sample_id part    estimate        mean        sd  mcse_mean      lower</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1         1   Ca -0.50086643 -0.59183720 0.3150791 0.09963677 -1.0787304</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2         1    K -1.13614670 -1.21156112 0.3031697 0.09587068 -1.7693060</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3         1   Mg  1.32984733  1.40901484 0.3367109 0.10647733  0.9637498</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4         1    N -0.06790818 -0.00567633 0.2089082 0.06606257 -0.2952648</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5         1    P -0.26741587 -0.27448413 0.2260144 0.07147204 -0.6766192</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6         1    R -1.91316875 -2.15949680 0.6005510 0.18991090 -3.1625484</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         upper n_boot interval_method</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 -0.10712628     10      percentile</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 -0.89019134     10      percentile</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3  1.84381373     10      percentile</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4  0.27344390     10      percentile</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5  0.06366879     10      percentile</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6 -1.58925070     10      percentile</span>
+</code></pre></div>
+    </div>
   </div>
   <div class="col-md-3 hidden-xs hidden-sm" id="pkgdown-sidebar">
     <nav id="toc" data-toggle="toc" class="sticky-top"><h2 data-toc-skip>Contents</h2>

@@ -17,7 +17,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">agriPlantStress</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.0.0</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.1.0</span>
       </span>
     </div>
 
@@ -117,7 +117,7 @@
     </div>
 
     <div id="ref-usage">
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">aps_pressure_chamber</span><span class="op">(</span><span class="va">x</span>, <span class="va">psi</span>, tissue <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"leaf"</span>,<span class="st">"stem"</span><span class="op">)</span>, input <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"negative_water_potential"</span>,<span class="st">"positive_balancing_pressure"</span><span class="op">)</span>, bagged <span class="op">=</span> <span class="cn">NULL</span>, excision_delay_s <span class="op">=</span> <span class="cn">NULL</span>, instrument <span class="op">=</span> <span class="cn">NULL</span>, protocol <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">aps_pressure_chamber</span><span class="op">(</span><span class="va">x</span>, <span class="va">psi</span>, tissue <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"leaf"</span>,<span class="st">"stem"</span><span class="op">)</span>, input <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"negative_water_potential"</span>,<span class="st">"positive_balancing_pressure"</span><span class="op">)</span>, unit <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"MPa"</span>,<span class="st">"bar"</span>,<span class="st">"kPa"</span><span class="op">)</span>, bagged <span class="op">=</span> <span class="cn">NULL</span>, excision_delay_s <span class="op">=</span> <span class="cn">NULL</span>, instrument <span class="op">=</span> <span class="cn">NULL</span>, protocol <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div id="arguments">
@@ -135,6 +135,9 @@
 
 <dt id="arg-input">input<a class="anchor" aria-label="anchor" href="#arg-input"></a></dt>
 <dd><p>Sign convention.</p></dd>
+
+<dt id="arg-unit">unit<a class="anchor" aria-label="anchor" href="#arg-unit"></a></dt>
+<dd><p>Declared pressure unit; converted to MPa.</p></dd>
 
 <dt id="arg-bagged">bagged<a class="anchor" aria-label="anchor" href="#arg-bagged"></a></dt>
 <dd><p>Bagging.</p></dd>
@@ -154,6 +157,17 @@
     <p>AgriWaterPotential.</p>
     </div>
 
+    <div id="ref-examples">
+    <h2>Examples</h2>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="aps_demo_data.html">aps_demo_data</a></span><span class="op">(</span><span class="st">"pressure_rwc"</span><span class="op">)</span>, <span class="fl">3</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu">aps_pressure_chamber</span><span class="op">(</span><span class="va">d</span>, psi <span class="op">=</span> <span class="st">"psi_leaf_MPa"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">x</span><span class="op">@</span><span class="va">data</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"psi_leaf_MPa"</span>, <span class="st">"psi_MPa"</span><span class="op">)</span><span class="op">]</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   psi_leaf_MPa    psi_MPa</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1   -0.5193885 -0.5193885</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2   -0.4814723 -0.4814723</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3   -0.4556932 -0.4556932</span>
+</code></pre></div>
+    </div>
   </div>
   <div class="col-md-3 hidden-xs hidden-sm" id="pkgdown-sidebar">
     <nav id="toc" data-toggle="toc" class="sticky-top"><h2 data-toc-skip>Contents</h2>

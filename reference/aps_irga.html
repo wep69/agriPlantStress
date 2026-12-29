@@ -17,7 +17,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">agriPlantStress</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.0.0</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.1.0</span>
       </span>
     </div>
 
@@ -187,6 +187,36 @@
     <p>WUE=A/E; iWUE=A/gs. Report units explicitly.</p>
     </div>
 
+    <div id="ref-examples">
+    <h2>Examples</h2>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="aps_demo_data.html">aps_demo_data</a></span><span class="op">(</span><span class="st">"irga_spot"</span><span class="op">)</span>, <span class="fl">3</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu">aps_irga</span><span class="op">(</span><span class="va">d</span>, A <span class="op">=</span> <span class="st">"A"</span>, gs <span class="op">=</span> <span class="st">"gs"</span>, E <span class="op">=</span> <span class="st">"E"</span>, Ci <span class="op">=</span> <span class="st">"Ci"</span>, Ca <span class="op">=</span> <span class="st">"Ca"</span>,</span></span>
+<span class="r-in"><span>              Tleaf <span class="op">=</span> <span class="st">"Tleaf"</span>, VPD <span class="op">=</span> <span class="st">"VPD"</span>, PPFD <span class="op">=</span> <span class="st">"PPFD"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">x</span><span class="op">@</span><span class="va">data</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"A"</span>, <span class="st">"WUE"</span>, <span class="st">"iWUE"</span>, <span class="st">"CiCa"</span><span class="op">)</span><span class="op">]</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>          A      WUE     iWUE      CiCa</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 21.31461 4.326230 55.56925 0.6263491</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 20.79707 4.591889 60.25441 0.6852760</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3 21.20718 4.346244 62.05218 0.6806862</span>
+<span class="r-in"><span><span class="fu">aps_wue</span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        WUE     iWUE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 4.326230 55.56925</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 4.591889 60.25441</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3 4.346244 62.05218</span>
+<span class="r-in"><span><span class="fu">aps_gas_exchange</span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   plant_id block treatment day        A        gs        E       Ci       Ca</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1     P001     1   control   0 21.31461 0.3835685 4.926832 258.2526 412.3141</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2     P001     1   control   4 20.79707 0.3451544 4.529089 282.7668 412.6320</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3     P001     1   control   8 21.20718 0.3417636 4.879426 277.2945 407.3749</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      Tleaf      VPD     PPFD       RH     Patm provenance WUE_truth iWUE_truth</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 26.39941 1.561432 1173.397 60.23394 94.41645  synthetic  4.326230   55.56925</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 26.55934 1.753105 1184.225 58.47664 94.72639  synthetic  4.591889   60.25441</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3 26.51072 1.586176 1252.869 63.87409 94.55220  synthetic  4.346244   62.05218</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   CiCa_truth      WUE     iWUE      CiCa</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1  0.6263491 4.326230 55.56925 0.6263491</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2  0.6852760 4.591889 60.25441 0.6852760</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3  0.6806862 4.346244 62.05218 0.6806862</span>
+</code></pre></div>
+    </div>
   </div>
   <div class="col-md-3 hidden-xs hidden-sm" id="pkgdown-sidebar">
     <nav id="toc" data-toggle="toc" class="sticky-top"><h2 data-toc-skip>Contents</h2>

@@ -17,7 +17,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">agriPlantStress</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.0.0</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.1.0</span>
       </span>
     </div>
 
@@ -146,6 +146,46 @@
     <p>A data frame.</p>
     </div>
 
+    <div id="ref-examples">
+    <h2>Examples</h2>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu">aps_demo_data</span><span class="op">(</span><span class="st">"integrated"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   plant_id block treatment day     SPAD      FvFm   PhiPSII       NPQ</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1     P001     1   control   0 46.70169 0.8379381 0.5428469 0.6993283</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2     P001     1   control   4 46.96408 0.8333776 0.5668144 0.7369203</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3     P001     1   control   8 46.89647 0.8337928 0.5663339 0.7017963</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4     P001     1   control  12 46.25880 0.8382136 0.5543296 0.8174894</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5     P001     1   control  16 48.49064 0.8358135 0.5604478 0.7254772</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6     P001     1   control  20 47.67615 0.8381234 0.5575391 0.7003175</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   A_umol_m2_s gs_mol_m2_s E_mmol_m2_s Ci_umol_mol leaf_temp_C air_temp_C</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1    21.31461   0.3835685    4.926832    258.2526    26.39941   25.81080</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2    20.79707   0.3451544    4.529089    282.7668    26.55934   25.57538</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3    21.20718   0.3417636    4.879426    277.2945    26.51072   26.26969</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4    20.80049   0.3679882    4.807781    274.8836    27.47387   25.86223</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5    21.44542   0.3362905    4.835006    277.5219    27.19754   26.12045</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6    22.60922   0.3435388    4.530094    270.1160    26.64630   25.63090</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   psi_leaf_MPa    N_pct     P_pct    K_pct   Ca_pct    Mg_pct     S_pct</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1   -0.5193885 3.395672 0.3417544 2.955539 1.598402 0.4660265 0.2789379</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2   -0.4814723 3.402641 0.3135858 3.072241 1.557478 0.4615074 0.2815340</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3   -0.4556932 3.312200 0.3506118 3.079644 1.585845 0.5170122 0.2933321</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4   -0.4745002 3.570454 0.3395417 2.997963 1.565759 0.4417659 0.2723794</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5   -0.4168933 3.358329 0.3120599 3.121313 1.537604 0.4965572 0.2669757</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6   -0.4089832 3.410857 0.3096193 2.898365 1.535445 0.4635961 0.2964855</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       Na_pct    Cl_pct substrate_EC_dS_m severity_true biomass_g Na_K_ratio</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 0.04510601 0.2496100         1.1664899   0.000000000  18.67588 0.01526152</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 0.17727970 0.1230228         1.1344098   0.040747351  23.67758 0.05770370</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3 0.14886099 0.1984826         0.9962663   0.000000000  32.56014 0.04833708</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4 0.16401989 0.1452673         1.2094963   0.000000000  39.75467 0.05471045</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5 0.11445074 0.1812666         1.1492735   0.039407138  47.79820 0.03666750</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6 0.11369917 0.2681013         1.4312479   0.005126377  54.44922 0.03922873</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   WUE_inst CWSI_demo</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 4.326230 0.3213252</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 4.591889 0.3821484</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3 4.346244 0.2678506</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4 4.326422 0.4787142</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5 4.435449 0.3964757</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6 4.990894 0.3869846</span>
+</code></pre></div>
+    </div>
   </div>
   <div class="col-md-3 hidden-xs hidden-sm" id="pkgdown-sidebar">
     <nav id="toc" data-toggle="toc" class="sticky-top"><h2 data-toc-skip>Contents</h2>

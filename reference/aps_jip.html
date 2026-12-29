@@ -17,7 +17,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">agriPlantStress</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.0.0</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.1.0</span>
       </span>
     </div>
 
@@ -118,7 +118,7 @@
 
     <div id="ref-usage">
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">aps_jip</span><span class="op">(</span><span class="va">x</span>, method <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"strasser2004"</span><span class="op">)</span>,</span>
-<span>  extraction <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"nearest"</span>, <span class="st">"linear_log"</span><span class="op">)</span>, <span class="va">...</span><span class="op">)</span></span>
+<span>  extraction <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"nearest"</span>, <span class="st">"linear_log"</span><span class="op">)</span>, area_unit <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"ms"</span>, <span class="st">"us"</span><span class="op">)</span>, <span class="va">...</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu">aps_pi_abs</span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></code></pre></div>
     </div>
@@ -136,6 +136,9 @@
 <dt id="arg-extraction">extraction<a class="anchor" aria-label="anchor" href="#arg-extraction"></a></dt>
 <dd><p>OJIP step extraction method.</p></dd>
 
+<dt id="arg-area-unit">area_unit<a class="anchor" aria-label="anchor" href="#arg-area-unit"></a></dt>
+<dd><p>Unit of summary <code>Area</code>: ms (default, JIP convention) or us. Sm is reported in ms.</p></dd>
+
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
 <dd><p>Arguments passed to aps_ojip_steps().</p></dd>
 
@@ -146,9 +149,34 @@
     </div>
     <div id="details">
     <h2>Details</h2>
-    <p>Mo is based on F300/K: 4*(F300-Fo)/(Fm-Fo). Parameters requiring F300 are returned unavailable rather than guessed when the required information is missing.</p>
+    <p>Mo is the initial slope per ms, (F300-Fo)/(Fm-Fo) divided by the O-to-K interval in ms (classic factor 4 when O/K times are not supplied). Fv/Fm outside [0,1] is flagged in <code>jip_valid</code>. Parameters requiring F300 are returned unavailable rather than guessed when the required information is missing.</p>
     </div>
 
+    <div id="ref-examples">
+    <h2>Examples</h2>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">s</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="aps_demo_data.html">aps_demo_data</a></span><span class="op">(</span><span class="st">"ojip_summary"</span><span class="op">)</span>, <span class="fl">3</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">j</span> <span class="op">&lt;-</span> <span class="fu">aps_jip</span><span class="op">(</span><span class="va">s</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">j</span><span class="op">@</span><span class="va">parameters</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   sample_id treatment       Fv     Fv_Fm        Vj        Vi       Mo    psi_Eo</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1      O001   control 1983.226 0.8186935 0.4372351 0.6835679 1.116105 0.5627649</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2      O002   control 1954.111 0.8134083 0.4478413 0.6948821 1.149084 0.5521587</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3      O003   control 1957.496 0.8121528 0.4581025 0.6928558 1.136547 0.5418975</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      phi_Eo  delta_Ro    phi_Ro   ABS_RC   TRo_RC   ETo_RC    DIo_RC    REo_RC</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 0.4607319 0.5622813 0.2590609 3.117946 2.552642 1.436537 0.5653039 0.8077379</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 0.4491305 0.5525910 0.2481855 3.154417 2.565829 1.416745 0.5885880 0.7828804</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3 0.4401036 0.5667940 0.2494480 3.054829 2.480988 1.344441 0.5738410 0.7620211</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      RC_ABS   PI_abs PI_total       Sm Sm_unit         N     Vk_Vj       W_K</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 0.3207240 1.864023 2.394472 43.23283      ms 110.35792 0.7147397 0.7147397</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 0.3170158 1.703872 2.104438 41.23833      ms 105.81051 0.7184321 0.7184321</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3 0.3273506 1.674174 2.190440 39.54167      ms  98.10241 0.6946766 0.6946766</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         V_K    phi_Do Mo_factor Fv_Fm_outside_0_1 jip_valid</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 0.3125093 0.1813065  3.571429             FALSE      TRUE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 0.3217436 0.1865917  3.571429             FALSE      TRUE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3 0.3182331 0.1878472  3.571429             FALSE      TRUE</span>
+<span class="r-in"><span><span class="fu">aps_pi_abs</span><span class="op">(</span><span class="va">j</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 1.864023 1.703872 1.674174</span>
+</code></pre></div>
+    </div>
   </div>
   <div class="col-md-3 hidden-xs hidden-sm" id="pkgdown-sidebar">
     <nav id="toc" data-toggle="toc" class="sticky-top"><h2 data-toc-skip>Contents</h2>

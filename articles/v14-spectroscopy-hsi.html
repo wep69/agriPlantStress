@@ -32,7 +32,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">agriPlantStress</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.0.0</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.1.0</span>
       </span>
     </div>
 
@@ -135,7 +135,7 @@
 crop-stress phenotyping</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/wep69/agriPlantStress/blob/main/vignettes/v14-spectroscopy-hsi.Rmd" class="external-link"><code>vignettes/v14-spectroscopy-hsi.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/wep69/agriPlantStress/blob/HEAD/vignettes/v14-spectroscopy-hsi.Rmd" class="external-link"><code>vignettes/v14-spectroscopy-hsi.Rmd</code></a></small>
       <div class="hidden name"><code>v14-spectroscopy-hsi.Rmd</code></div>
 
     </div>
@@ -168,7 +168,7 @@ features without training a classifier.</p>
 <span><span class="co">#&gt;  ..  ..$ : chr [1:90] "S001" "S002" "S003" "S004" ...</span></span>
 <span><span class="co">#&gt;  ..  ..$ : chr [1:121] "400" "405" "410" "415" ...</span></span>
 <span><span class="co">#&gt;  @ wavelengths    : num [1:121] 400 405 410 415 420 425 430 435 440 445 ...</span></span>
-<span><span class="co">#&gt;  @ sample_data    :'data.frame': 90 obs. of  3 variables:</span></span>
+<span><span class="co">#&gt;  @ sample_data    : 'data.frame':    90 obs. of  3 variables:</span></span>
 <span><span class="co">#&gt;  .. $ sample_id: chr  "S001" "S002" "S003" "S004" ...</span></span>
 <span><span class="co">#&gt;  .. $ treatment: chr  "control" "control" "control" "control" ...</span></span>
 <span><span class="co">#&gt;  .. $ replicate: int  1 2 3 4 5 6 7 8 9 10 ...</span></span>
@@ -177,14 +177,14 @@ features without training a classifier.</p>
 <span><span class="co">#&gt;  @ instrument     : NULL</span></span>
 <span><span class="co">#&gt;  @ protocol       : NULL</span></span>
 <span><span class="co">#&gt;  @ preprocessing  : list()</span></span>
-<span><span class="co">#&gt;  @ provenance     :List of 5</span></span>
+<span><span class="co">#&gt;  @ provenance     : List of 5</span></span>
 <span><span class="co">#&gt;  .. $ source         : chr "spectrum"</span></span>
-<span><span class="co">#&gt;  .. $ created_at     : chr "2026-09-19T14:12:00+0000"</span></span>
-<span><span class="co">#&gt;  .. $ package_version: chr "1.0.0"</span></span>
-<span><span class="co">#&gt;  .. $ r_version      : chr "4.6.1"</span></span>
+<span><span class="co">#&gt;  .. $ created_at     : chr "2026-12-29T16:19:47+0000"</span></span>
+<span><span class="co">#&gt;  .. $ package_version: chr "1.1.0"</span></span>
+<span><span class="co">#&gt;  .. $ r_version      : chr "4.6.2"</span></span>
 <span><span class="co">#&gt;  .. $ details        : list()</span></span>
-<span><span class="co">#&gt;  @ metadata       :List of 1</span></span>
-<span><span class="co">#&gt;  .. $ created_at: chr "2026-09-19T14:12:00+0000"</span></span></code></pre></div>
+<span><span class="co">#&gt;  @ metadata       : List of 1</span></span>
+<span><span class="co">#&gt;  .. $ created_at: chr "2026-12-29T16:19:47+0000"</span></span></code></pre></div>
 <p>Each spectrum has one row in <code>sp@spectra</code>; wavelengths are
 columns and <code>sp@sample_data</code> retains treatment/replicate
 metadata.</p>
@@ -208,7 +208,7 @@ automatically clipped.</p>
 <h2 id="snv-and-msc">SNV and MSC<a class="anchor" aria-label="anchor" href="#snv-and-msc"></a>
 </h2>
 <p>For a spectrum x, standard normal variate is</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>N</mi><mi>V</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><msub><mi>x</mi><mi>j</mi></msub><mo>−</mo><mover><mi>x</mi><mo accent="true">‾</mo></mover></mrow><msub><mi>s</mi><mi>x</mi></msub></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>S</mi><mi>N</mi><mi>V</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><msub><mi>x</mi><mi>j</mi></msub><mo>−</mo><mover><mi>x</mi><mo accent="true">‾</mo></mover></mrow><msub><mi>s</mi><mi>x</mi></msub></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
 SNV(x_j)=\frac{x_j-\bar{x}}{s_x}.
 </annotation></semantics></math></p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
@@ -232,12 +232,12 @@ whose current CRAN release is recorded in the release metadata.</p>
 <code class="sourceCode R"><span><span class="va">idx</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/aps_indices.html">aps_indices</a></span><span class="op">(</span><span class="va">sp</span>,<span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"NDVI"</span>,<span class="st">"NDRE"</span>,<span class="st">"PRI"</span>,<span class="st">"WBI"</span>,<span class="st">"PSRI"</span>,<span class="st">"CRI1"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">idx</span><span class="op">)</span></span>
 <span><span class="co">#&gt;   sample_id treatment replicate      NDVI      NDRE          PRI       WBI</span></span>
-<span><span class="co">#&gt; 1      S001   control         1 0.8079372 0.4003382  0.005550422 0.9990657</span></span>
-<span><span class="co">#&gt; 2      S002   control         2 0.7979349 0.3941143 -0.002893528 1.0023739</span></span>
-<span><span class="co">#&gt; 3      S003   control         3 0.8155856 0.3900168  0.002135262 0.9965879</span></span>
-<span><span class="co">#&gt; 4      S004   control         4 0.7926787 0.4100332 -0.013818400 1.0146759</span></span>
-<span><span class="co">#&gt; 5      S005   control         5 0.7859709 0.3942709 -0.013419848 1.0082819</span></span>
-<span><span class="co">#&gt; 6      S006   control         6 0.7862033 0.3963881 -0.019590527 1.0001092</span></span>
+<span><span class="co">#&gt; 1      S001   control         1 0.8079372 0.4003382  0.005824583 0.9990657</span></span>
+<span><span class="co">#&gt; 2      S002   control         2 0.7979349 0.3941143  0.003477987 1.0023739</span></span>
+<span><span class="co">#&gt; 3      S003   control         3 0.8155856 0.3900168  0.004994397 0.9965879</span></span>
+<span><span class="co">#&gt; 4      S004   control         4 0.7926787 0.4100332 -0.014468938 1.0146759</span></span>
+<span><span class="co">#&gt; 5      S005   control         5 0.7859709 0.3942709 -0.010269319 1.0082819</span></span>
+<span><span class="co">#&gt; 6      S006   control         6 0.7862033 0.3963881 -0.010341216 1.0001092</span></span>
 <span><span class="co">#&gt;          PSRI     CRI1</span></span>
 <span><span class="co">#&gt; 1 -0.07463912 2.913834</span></span>
 <span><span class="co">#&gt; 2 -0.05004824 2.416118</span></span>
@@ -246,11 +246,11 @@ whose current CRAN release is recorded in the release metadata.</p>
 <span><span class="co">#&gt; 5 -0.06604708 2.004570</span></span>
 <span><span class="co">#&gt; 6 -0.03615154 2.398920</span></span></code></pre></div>
 <p>For example,</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mi>D</mi><mi>V</mi><mi>I</mi><mo>=</mo><mfrac><mrow><msub><mi>R</mi><mn>800</mn></msub><mo>−</mo><msub><mi>R</mi><mn>670</mn></msub></mrow><mrow><msub><mi>R</mi><mn>800</mn></msub><mo>+</mo><msub><mi>R</mi><mn>670</mn></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>N</mi><mi>D</mi><mi>V</mi><mi>I</mi><mo>=</mo><mfrac><mrow><msub><mi>R</mi><mn>800</mn></msub><mo>−</mo><msub><mi>R</mi><mn>670</mn></msub></mrow><mrow><msub><mi>R</mi><mn>800</mn></msub><mo>+</mo><msub><mi>R</mi><mn>670</mn></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">
 NDVI=\frac{R_{800}-R_{670}}{R_{800}+R_{670}}
 </annotation></semantics></math></p>
 <p>and</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi>R</mi><mi>I</mi><mo>=</mo><mfrac><mrow><msub><mi>R</mi><mn>531</mn></msub><mo>−</mo><msub><mi>R</mi><mn>570</mn></msub></mrow><mrow><msub><mi>R</mi><mn>531</mn></msub><mo>+</mo><msub><mi>R</mi><mn>570</mn></msub></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mi>R</mi><mi>I</mi><mo>=</mo><mfrac><mrow><msub><mi>R</mi><mn>531</mn></msub><mo>−</mo><msub><mi>R</mi><mn>570</mn></msub></mrow><mrow><msub><mi>R</mi><mn>531</mn></msub><mo>+</mo><msub><mi>R</mi><mn>570</mn></msub></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
 PRI=\frac{R_{531}-R_{570}}{R_{531}+R_{570}}.
 </annotation></semantics></math></p>
 <p>The nearest actual band is used only when it lies inside

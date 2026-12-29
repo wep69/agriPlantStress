@@ -32,7 +32,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">agriPlantStress</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.0.0</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.1.0</span>
       </span>
     </div>
 
@@ -135,7 +135,7 @@
 ilr, norms and CND-r2</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/wep69/agriPlantStress/blob/main/vignettes/v12-cnd-coda.Rmd" class="external-link"><code>vignettes/v12-cnd-coda.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/wep69/agriPlantStress/blob/HEAD/vignettes/v12-cnd-coda.Rmd" class="external-link"><code>vignettes/v12-cnd-coda.Rmd</code></a></small>
       <div class="hidden name"><code>v12-cnd-coda.Rmd</code></div>
 
     </div>
@@ -151,8 +151,8 @@ composition. Aitchison’s compositional framework treats ratios among
 parts as the information of interest rather than applying unconstrained
 Euclidean methods directly to raw percentages <span class="citation">(Aitchison 1986)</span>.</p>
 <p>Parent and Dafir formalized Compositional Nutrient Diagnosis (CND)
-for plant nutrition <span class="citation">(Parent and Dafir
-1992)</span>.</p>
+for plant nutrition <span class="citation">(L. ’eon.-. ’Etienne. Parent
+and Dafir 1992)</span>.</p>
 </div>
 <div class="section level2">
 <h2 id="closing-the-composition">Closing the composition<a class="anchor" aria-label="anchor" href="#closing-the-composition"></a>
@@ -179,7 +179,7 @@ for plant nutrition <span class="citation">(Parent and Dafir
 <span><span class="co">#&gt; [5,] 2.386256 0.4122569 2.575140 1.658935 0.5297979 0.2333939 92.20422</span></span>
 <span><span class="co">#&gt; [6,] 3.158735 0.3945660 1.908936 1.521230 0.4474985 0.2688637 92.30017</span></span></code></pre></div>
 <p>For percent dry matter,</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mn>100</mn><mo>−</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>p</mi></munderover><msub><mi>X</mi><mi>j</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>R</mi><mo>=</mo><mn>100</mn><mo>−</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>p</mi></munderover><msub><mi>X</mi><mi>j</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
 R = 100-\sum_{j=1}^{p}X_j.
 </annotation></semantics></math></p>
 <p>The residual <code>R</code> closes the measured nutrient vector to
@@ -219,16 +219,16 @@ would be meaningless.</p>
 <h2 id="clr-transformation">CLR transformation<a class="anchor" aria-label="anchor" href="#clr-transformation"></a>
 </h2>
 <p>For composition</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝐱</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>x</mi><mi>D</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="bold">𝐱</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>x</mi><mi>D</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">
 \mathbf{x}=(x_1,\ldots,x_D),
 </annotation></semantics></math></p>
 <p>the geometric mean is</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>𝐱</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><munderover><mo>∏</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>D</mi></munderover><msub><mi>x</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mn>1</mn><mi>/</mi><mi>D</mi></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="bold">𝐱</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><munderover><mo>∏</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>D</mi></munderover><msub><mi>x</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mn>1</mn><mi>/</mi><mi>D</mi></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
 g(\mathbf{x})=
 \left(\prod_{j=1}^{D}x_j\right)^{1/D}.
 </annotation></semantics></math></p>
 <p>The centered log-ratio coordinate is</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mi>l</mi><msub><mi>r</mi><mi>i</mi></msub><mo>=</mo><mrow><mi mathvariant="normal">ln</mi><mo>⁡</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><msub><mi>x</mi><mi>i</mi></msub><mrow><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>𝐱</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>c</mi><mi>l</mi><msub><mi>r</mi><mi>i</mi></msub><mo>=</mo><mrow><mi mathvariant="normal">ln</mi><mo>⁡</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><msub><mi>x</mi><mi>i</mi></msub><mrow><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="bold">𝐱</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
 clr_i=
 \ln\left(\frac{x_i}{g(\mathbf{x})}\right).
 </annotation></semantics></math></p>
@@ -245,11 +245,11 @@ clr_i=
 <span><span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">abs</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/colSums.html" class="external-link">rowSums</a></span><span class="op">(</span><span class="va">clr</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 7.771561e-16</span></span></code></pre></div>
 <p>A defining invariant is:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>∑</mo><mi>i</mi></munder><mi>c</mi><mi>l</mi><msub><mi>r</mi><mi>i</mi></msub><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mo>∑</mo><mi>i</mi></munder><mi>c</mi><mi>l</mi><msub><mi>r</mi><mi>i</mi></msub><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
 \sum_i clr_i=0.
 </annotation></semantics></math></p>
 <p>This means the
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>
 clr coordinates are singular/redundant.</p>
 </div>
 <div class="section level2">
@@ -272,26 +272,19 @@ denominator and is not isometric.</p>
 </h2>
 <p>Egozcue et al. developed isometric log-ratio coordinates that
 represent a D-part composition in
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">D-1</annotation></semantics></math>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>D</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">D-1</annotation></semantics></math>
 orthonormal coordinates <span class="citation">(Egozcue et al.
 2003)</span>.</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">B</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/aps_cnd_clr.html">aps_cnd_basis</a></span><span class="op">(</span><span class="va">comp</span>,<span class="st">"helmert"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/crossprod.html" class="external-link">crossprod</a></span><span class="op">(</span><span class="va">B</span><span class="op">)</span></span>
-<span><span class="co">#&gt;               ilr1          ilr2          ilr3          ilr4          ilr5</span></span>
-<span><span class="co">#&gt; ilr1  1.000000e+00  2.451427e-17 -8.898096e-18 -5.656781e-18  6.682356e-18</span></span>
-<span><span class="co">#&gt; ilr2  2.451427e-17  1.000000e+00 -1.109716e-17 -5.741345e-18 -4.568482e-18</span></span>
-<span><span class="co">#&gt; ilr3 -8.898096e-18 -1.109716e-17  1.000000e+00  2.597384e-17  4.147995e-18</span></span>
-<span><span class="co">#&gt; ilr4 -5.656781e-18 -5.741345e-18  2.597384e-17  1.000000e+00 -4.417059e-19</span></span>
-<span><span class="co">#&gt; ilr5  6.682356e-18 -4.568482e-18  4.147995e-18 -4.417059e-19  1.000000e+00</span></span>
-<span><span class="co">#&gt; ilr6 -1.390858e-18 -1.055781e-17  2.239746e-17  2.723056e-18 -1.891618e-17</span></span>
-<span><span class="co">#&gt;               ilr6</span></span>
-<span><span class="co">#&gt; ilr1 -1.390858e-18</span></span>
-<span><span class="co">#&gt; ilr2 -1.055781e-17</span></span>
-<span><span class="co">#&gt; ilr3  2.239746e-17</span></span>
-<span><span class="co">#&gt; ilr4  2.723056e-18</span></span>
-<span><span class="co">#&gt; ilr5 -1.891618e-17</span></span>
-<span><span class="co">#&gt; ilr6  1.000000e+00</span></span>
+<span><span class="co">#&gt;      ilr1 ilr2         ilr3 ilr4          ilr5          ilr6</span></span>
+<span><span class="co">#&gt; ilr1    1    0 0.000000e+00    0  0.000000e+00  0.000000e+00</span></span>
+<span><span class="co">#&gt; ilr2    0    1 0.000000e+00    0  0.000000e+00  0.000000e+00</span></span>
+<span><span class="co">#&gt; ilr3    0    0 1.000000e+00    0  2.775558e-17  0.000000e+00</span></span>
+<span><span class="co">#&gt; ilr4    0    0 0.000000e+00    1  0.000000e+00  0.000000e+00</span></span>
+<span><span class="co">#&gt; ilr5    0    0 2.775558e-17    0  1.000000e+00 -2.775558e-17</span></span>
+<span><span class="co">#&gt; ilr6    0    0 0.000000e+00    0 -2.775558e-17  1.000000e+00</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/colSums.html" class="external-link">colSums</a></span><span class="op">(</span><span class="va">B</span><span class="op">)</span></span>
 <span><span class="co">#&gt;          ilr1          ilr2          ilr3          ilr4          ilr5 </span></span>
 <span><span class="co">#&gt;  0.000000e+00  0.000000e+00 -5.551115e-17  0.000000e+00  1.110223e-16 </span></span>
@@ -345,13 +338,13 @@ separated from its definition.</p>
 <span><span class="co">#&gt; 6    S -1.7859368 0.08010196 120</span></span>
 <span><span class="co">#&gt; 7    R  3.9468177 0.03586782 120</span></span></code></pre></div>
 <p>For each compositional part
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>,
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>,
 the reference population provides</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>V</mi><mo accent="true">‾</mo></mover><mi>i</mi></msub><annotation encoding="application/x-tex">
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><msub><mover><mi>V</mi><mo accent="true">‾</mo></mover><mi>i</mi></msub><annotation encoding="application/x-tex">
 \bar V_i
 </annotation></semantics></math></p>
 <p>and</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><msub><mi>D</mi><mi>i</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>S</mi><msub><mi>D</mi><mi>i</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
 SD_i.
 </annotation></semantics></math></p>
 </div>
@@ -359,8 +352,8 @@ SD_i.
 <h2 id="cnd-nutrient-indices">CND nutrient indices<a class="anchor" aria-label="anchor" href="#cnd-nutrient-indices"></a>
 </h2>
 <p>For specimen coordinate
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mi>i</mi></msub><annotation encoding="application/x-tex">V_i</annotation></semantics></math>,</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>i</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>V</mi><mi>i</mi></msub><mo>−</mo><msub><mover><mi>V</mi><mo accent="true">‾</mo></mover><mi>i</mi></msub></mrow><mrow><mi>S</mi><msub><mi>D</mi><mi>i</mi></msub></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>V</mi><mi>i</mi></msub><annotation encoding="application/x-tex">V_i</annotation></semantics></math>,</p>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>I</mi><mi>i</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>V</mi><mi>i</mi></msub><mo>−</mo><msub><mover><mi>V</mi><mo accent="true">‾</mo></mover><mi>i</mi></msub></mrow><mrow><mi>S</mi><msub><mi>D</mi><mi>i</mi></msub></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
 I_i=
 \frac{V_i-\bar V_i}{SD_i}.
 </annotation></semantics></math></p>
@@ -389,7 +382,7 @@ fertilizer-response experiment.</p>
 <h2 id="cnd-r2">CND-r2<a class="anchor" aria-label="anchor" href="#cnd-r2"></a>
 </h2>
 <p>Following the classical CND framework,</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mi>N</mi><mi>D</mi><mo>−</mo><msup><mi>r</mi><mn>2</mn></msup><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msubsup><mi>I</mi><mi>i</mi><mn>2</mn></msubsup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>C</mi><mi>N</mi><mi>D</mi><mo>−</mo><msup><mi>r</mi><mn>2</mn></msup><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msubsup><mi>I</mi><mi>i</mi><mn>2</mn></msubsup><mi>.</mi></mrow><annotation encoding="application/x-tex">
 CND-r^2=
 \sum_i I_i^2.
 </annotation></semantics></math></p>
@@ -410,11 +403,11 @@ direct implementation of the closed CND system.</p>
 <h2 id="mahalanobis-d2">Mahalanobis D2<a class="anchor" aria-label="anchor" href="#mahalanobis-d2"></a>
 </h2>
 <p>Parent, Natale and Ziadi compared CND-r2 with Mahalanobis distance as
-a nutrient imbalance index <span class="citation">(Parent et al.
+a nutrient imbalance index <span class="citation">(L.-É. Parent et al.
 2009)</span>.</p>
 <p>Because clr covariance is singular, <code>agriPlantStress</code>
 computes D2 using the D-1-dimensional ilr coordinates:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>D</mi><mn>2</mn></msup><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>𝐳</mi><mo>−</mo><mi>𝛍</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>⊤</mi></msup><msup><mi mathvariant="normal">Σ</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo stretchy="false" form="prefix">(</mo><mi>𝐳</mi><mo>−</mo><mi>𝛍</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>D</mi><mn>2</mn></msup><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi mathvariant="bold">𝐳</mi><mo>−</mo><mi mathvariant="bold-italic">𝝁</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>⊤</mi></msup><msup><mi mathvariant="normal">Σ</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo stretchy="false" form="prefix">(</mo><mi mathvariant="bold">𝐳</mi><mo>−</mo><mi mathvariant="bold-italic">𝝁</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
 D^2=
 (\mathbf{z}-\boldsymbol{\mu})^\top
 \Sigma^{-1}
@@ -463,10 +456,9 @@ through the stored basis for interpretation.</p>
 <code class="sourceCode R"><span><span class="va">z0</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/aps_demo_data.html">aps_demo_data</a></span><span class="op">(</span><span class="st">"cnd_zeros"</span><span class="op">)</span></span></code></pre></div>
 <p>The default is to stop, not to hide the problem.</p>
 <p>Explicit options are:</p>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">zero_method</span><span class="op">=</span><span class="st">"pseudocount"</span></span>
+<pre class="text"><code><span><span class="va">zero_method</span><span class="op">=</span><span class="st">"pseudocount"</span></span>
 <span><span class="va">zero_method</span><span class="op">=</span><span class="st">"multiplicative"</span></span>
-<span><span class="va">zero_method</span><span class="op">=</span><span class="st">"zCompositions"</span></span></code></pre></div>
+<span><span class="va">zero_method</span><span class="op">=</span><span class="st">"zCompositions"</span></span></code></pre>
 <p>For censored compositional data, <code>zCompositions</code> offers
 published methods <span class="citation">(Palarea-Albaladejo and
 Martín-Fernández 2015)</span>. The chosen replacement must be part of
@@ -476,10 +468,14 @@ the methods section.</p>
 <h2 id="differential-validation">Differential validation<a class="anchor" aria-label="anchor" href="#differential-validation"></a>
 </h2>
 <p>When package <code>compositions</code> is installed:</p>
+<blockquote>
+<p>Executed only when the optional <code>compositions</code> package is
+installed.</p>
+</blockquote>
 <div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/aps_cnd_validate.html">aps_compare_compositions</a></span><span class="op">(</span><span class="va">comp</span><span class="op">)</span></span></code></pre></div>
 <p>The internal clr is compared numerically with
-<code><a href="https://rdrr.io/pkg/compositions/man/clr.html" class="external-link">compositions::clr()</a></code>.</p>
+<code>compositions::clr()</code>.</p>
 </div>
 <div class="section level2">
 <h2 id="exercises">Exercises<a class="anchor" aria-label="anchor" href="#exercises"></a>
@@ -509,11 +505,11 @@ for Compositional Data Analysis.”</span> <em>Mathematical Geology</em>
 <div id="ref-Palarea2015" class="csl-entry">
 Palarea-Albaladejo, Javier, and Josep Antoni Martín-Fernández. 2015.
 <span>“zCompositions — r Package for Multivariate Imputation of
-Left-Censored Data Under a Compositional Approach.”</span>
+Left-Censored Data under a Compositional Approach.”</span>
 <em>Chemometrics and Intelligent Laboratory Systems</em> 143: 85–96. <a href="https://doi.org/10.1016/j.chemolab.2015.02.019" class="external-link">https://doi.org/10.1016/j.chemolab.2015.02.019</a>.
 </div>
 <div id="ref-ParentDafir1992" class="csl-entry">
-Parent, L ’eon- ’Etienne, and M. Dafir. 1992. <span>“A Theoretical
+Parent, L. ’eon-. ’Etienne, and M. Dafir. 1992. <span>“A Theoretical
 Concept of Compositional Nutrient Diagnosis.”</span> <em>Journal of the
 American Society for Horticultural Science</em> 117 (2): 239–42. <a href="https://doi.org/10.21273/JASHS.117.2.239" class="external-link">https://doi.org/10.21273/JASHS.117.2.239</a>.
 </div>

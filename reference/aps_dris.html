@@ -17,7 +17,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">agriPlantStress</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.0.0</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.1.0</span>
       </span>
     </div>
 
@@ -161,6 +161,69 @@
     <p>Negative indices are relative imbalances within the selected DRIS system; they do not by themselves demonstrate fertilizer response.</p>
     </div>
 
+    <div id="ref-examples">
+    <h2>Examples</h2>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>sample_id <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">40</span>, yield <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">40</span>, <span class="fl">5</span>, <span class="fl">1</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>                N <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">40</span>, <span class="fl">3</span>, <span class="fl">0.3</span><span class="op">)</span>, P <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">40</span>, <span class="fl">0.3</span>, <span class="fl">0.05</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>                K <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">40</span>, <span class="fl">2</span>, <span class="fl">0.3</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">norms</span> <span class="op">&lt;-</span> <span class="fu"><a href="aps_dris_norms.html">aps_dris_norms</a></span><span class="op">(</span><span class="va">d</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"N"</span>, <span class="st">"P"</span>, <span class="st">"K"</span><span class="op">)</span>, yield <span class="op">=</span> <span class="st">"yield"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">z</span> <span class="op">&lt;-</span> <span class="fu">aps_dris</span><span class="op">(</span><span class="va">d</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">3</span>, <span class="op">]</span>, <span class="va">norms</span>, id <span class="op">=</span> <span class="st">"sample_id"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">z</span><span class="op">@</span><span class="va">indices</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   sample_id nutrient       index n_functions</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1         1        N -0.14405093           2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2         1        P  0.08747106           2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3         1        K  0.05657988           2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4         2        N -0.83517025           2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5         2        P -0.06513234           2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6         2        K  0.90030259           2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7         3        N -0.56308471           2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8         3        P  1.17169040           2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9         3        K -0.60860568           2</span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu">aps_dris_functions</span><span class="op">(</span><span class="va">d</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">3</span>, <span class="op">]</span>, <span class="va">norms</span>, id <span class="op">=</span> <span class="st">"sample_id"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   sample_id numerator denominator      ratio norm_mean    norm_sd   cv_pct</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1         1         N           P 10.8652659 11.225020 1.94832984 17.35703</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2         1         N           K  1.5964844  1.639017 0.41112471 25.08361</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3         1         P           K  0.1469347  0.147251 0.03258815 22.13103</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4         2         N           P  9.9712892 11.225020 1.94832984 17.35703</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5         2         N           K  1.2168535  1.639017 0.41112471 25.08361</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6         2         P           K  0.1220357  0.147251 0.03258815 22.13103</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   function_value method</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1   -0.184647431  jones</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2   -0.103454438  jones</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3   -0.009705317  jones</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4   -0.643490037  jones</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5   -1.026850468  jones</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6   -0.773754721  jones</span>
+<span class="r-in"><span><span class="fu">aps_dris_nbi</span><span class="op">(</span><span class="va">z</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   sample_id       NBI       NBIm     index_sum</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1         1 0.2881019 0.09603396 -1.387779e-17</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2         2 1.8006052 0.60020173 -5.551115e-17</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3         3 2.3433808 0.78112693  0.000000e+00</span>
+<span class="r-in"><span><span class="fu">aps_dris_rank</span><span class="op">(</span><span class="va">z</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   sample_id nutrient       index n_functions rank</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1         1        N -0.14405093           2    1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2         1        K  0.05657988           2    2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3         1        P  0.08747106           2    3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4         2        N -0.83517025           2    1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5         2        P -0.06513234           2    2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6         2        K  0.90030259           2    3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7         3        K -0.60860568           2    1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8         3        N -0.56308471           2    2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9         3        P  1.17169040           2    3</span>
+<span class="r-in"><span><span class="fu">aps_dris_status</span><span class="op">(</span><span class="va">z</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   sample_id nutrient       index n_functions              status</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1         1        N -0.14405093           2 relative_deficiency</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2         1        P  0.08747106           2     relative_excess</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3         1        K  0.05657988           2     relative_excess</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4         2        N -0.83517025           2 relative_deficiency</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5         2        P -0.06513234           2 relative_deficiency</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6         2        K  0.90030259           2     relative_excess</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7         3        N -0.56308471           2 relative_deficiency</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8         3        P  1.17169040           2     relative_excess</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9         3        K -0.60860568           2 relative_deficiency</span>
+</code></pre></div>
+    </div>
   </div>
   <div class="col-md-3 hidden-xs hidden-sm" id="pkgdown-sidebar">
     <nav id="toc" data-toggle="toc" class="sticky-top"><h2 data-toc-skip>Contents</h2>

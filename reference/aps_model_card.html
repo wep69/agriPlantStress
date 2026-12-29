@@ -17,7 +17,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">agriPlantStress</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.0.0</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.1.0</span>
       </span>
     </div>
 
@@ -157,6 +157,43 @@
     <p>AgriModelCard or path.</p>
     </div>
 
+    <div id="ref-examples">
+    <h2>Examples</h2>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">30</span><span class="op">)</span>, x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">30</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">m</span> <span class="op">&lt;-</span> <span class="fu"><a href="aps_train.html">aps_train</a></span><span class="op">(</span><span class="va">d</span>, <span class="st">"y"</span>, <span class="st">"x"</span>, task <span class="op">=</span> <span class="st">"regression"</span>, engine <span class="op">=</span> <span class="st">"lm"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">card</span> <span class="op">&lt;-</span> <span class="fu">aps_model_card</span><span class="op">(</span><span class="va">m</span>, intended_use <span class="op">=</span> <span class="st">"research and teaching"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">card</span><span class="op">@</span><span class="va">table</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                                 field</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> package_version       package_version</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> task                             task</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> engine                         engine</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> outcome                       outcome</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> predictors                 predictors</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> intended_use             intended_use</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> training_data           training_data</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> split_strategy         split_strategy</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> evaluation                 evaluation</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> limitations               limitations</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> scientific_warning scientific_warning</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                                                                                                                                                                                     value</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> package_version                                                                                                                                                                     1.1.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> task                                                                                                                                                                           regression</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> engine                                                                                                                                                                                 lm</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> outcome                                                                                                                                                                                 y</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> predictors                                                                                                                                                                              x</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> intended_use                                                                                                                                                        research and teaching</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> training_data                                                                                                                                                               user supplied</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> split_strategy                                                                                                                                                               not recorded</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> evaluation                                                                                                                                                                   not supplied</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> limitations                                                                                                                                                                              </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> scientific_warning Predictive discrimination does not establish stress mechanism, nutrient causality or fertilizer response. External/site/time validation is required before deployment.</span>
+<span class="r-in"><span><span class="va">f</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempfile</a></span><span class="op">(</span>fileext <span class="op">=</span> <span class="st">".md"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">aps_write_model_card</span><span class="op">(</span><span class="va">card</span>, <span class="va">f</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/files.html" class="external-link">file.exists</a></span><span class="op">(</span><span class="va">f</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] TRUE</span>
+</code></pre></div>
+    </div>
   </div>
   <div class="col-md-3 hidden-xs hidden-sm" id="pkgdown-sidebar">
     <nav id="toc" data-toggle="toc" class="sticky-top"><h2 data-toc-skip>Contents</h2>

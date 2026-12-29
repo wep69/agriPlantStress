@@ -3,14 +3,7 @@
 <url><loc>https://wep69.github.io/agriPlantStress/API_LIFECYCLE.html</loc></url>
 <url><loc>https://wep69.github.io/agriPlantStress/ARCHITECTURE.html</loc></url>
 <url><loc>https://wep69.github.io/agriPlantStress/CONTRIBUTING.html</loc></url>
-<url><loc>https://wep69.github.io/agriPlantStress/FREEZE_MANIFEST_1.0.0.html</loc></url>
 <url><loc>https://wep69.github.io/agriPlantStress/LICENSE-text.html</loc></url>
-<url><loc>https://wep69.github.io/agriPlantStress/MIGRATION_0.x_TO_1.0.0.html</loc></url>
-<url><loc>https://wep69.github.io/agriPlantStress/VALIDATION_STATUS_0.9.0.html</loc></url>
-<url><loc>https://wep69.github.io/agriPlantStress/VALIDATION_STATUS_1.0.0.html</loc></url>
-<url><loc>https://wep69.github.io/agriPlantStress/VERSION_0.9.0_SCOPE.html</loc></url>
-<url><loc>https://wep69.github.io/agriPlantStress/VERSION_1.0.0_SCOPE.html</loc></url>
-<url><loc>https://wep69.github.io/agriPlantStress/WINDOWS_LOCAL_VALIDATION_1.0.0.html</loc></url>
 <url><loc>https://wep69.github.io/agriPlantStress/articles/index.html</loc></url>
 <url><loc>https://wep69.github.io/agriPlantStress/articles/v00-consolidated-scientific-workflow.html</loc></url>
 <url><loc>https://wep69.github.io/agriPlantStress/articles/v01-design-provenance.html</loc></url>
@@ -65,6 +58,7 @@
 <url><loc>https://wep69.github.io/agriPlantStress/reference/aps_dris_norms.html</loc></url>
 <url><loc>https://wep69.github.io/agriPlantStress/reference/aps_early_warning.html</loc></url>
 <url><loc>https://wep69.github.io/agriPlantStress/reference/aps_explain.html</loc></url>
+<url><loc>https://wep69.github.io/agriPlantStress/reference/aps_graphics.html</loc></url>
 <url><loc>https://wep69.github.io/agriPlantStress/reference/aps_hsi.html</loc></url>
 <url><loc>https://wep69.github.io/agriPlantStress/reference/aps_import.html</loc></url>
 <url><loc>https://wep69.github.io/agriPlantStress/reference/aps_indices.html</loc></url>
@@ -87,6 +81,7 @@
 <url><loc>https://wep69.github.io/agriPlantStress/reference/aps_ojip_wave_ready.html</loc></url>
 <url><loc>https://wep69.github.io/agriPlantStress/reference/aps_pam.html</loc></url>
 <url><loc>https://wep69.github.io/agriPlantStress/reference/aps_pam_qc.html</loc></url>
+<url><loc>https://wep69.github.io/agriPlantStress/reference/aps_phase4.html</loc></url>
 <url><loc>https://wep69.github.io/agriPlantStress/reference/aps_plan.html</loc></url>
 <url><loc>https://wep69.github.io/agriPlantStress/reference/aps_porometer.html</loc></url>
 <url><loc>https://wep69.github.io/agriPlantStress/reference/aps_pressure_chamber.html</loc></url>
@@ -105,6 +100,7 @@
 <url><loc>https://wep69.github.io/agriPlantStress/reference/aps_split.html</loc></url>
 <url><loc>https://wep69.github.io/agriPlantStress/reference/aps_stress_fingerprint.html</loc></url>
 <url><loc>https://wep69.github.io/agriPlantStress/reference/aps_sufficiency.html</loc></url>
+<url><loc>https://wep69.github.io/agriPlantStress/reference/aps_table.html</loc></url>
 <url><loc>https://wep69.github.io/agriPlantStress/reference/aps_thermal.html</loc></url>
 <url><loc>https://wep69.github.io/agriPlantStress/reference/aps_thermal_qc.html</loc></url>
 <url><loc>https://wep69.github.io/agriPlantStress/reference/aps_train.html</loc></url>
@@ -113,23 +109,5 @@
 <url><loc>https://wep69.github.io/agriPlantStress/reference/aps_water_status.html</loc></url>
 <url><loc>https://wep69.github.io/agriPlantStress/reference/aps_wave_spectrum.html</loc></url>
 <url><loc>https://wep69.github.io/agriPlantStress/reference/index.html</loc></url>
-<url><loc>https://wep69.github.io/agriPlantStress/tutorials/01-fundamentos.html</loc></url>
-<url><loc>https://wep69.github.io/agriPlantStress/tutorials/02-clorofila.html</loc></url>
-<url><loc>https://wep69.github.io/agriPlantStress/tutorials/03-pam.html</loc></url>
-<url><loc>https://wep69.github.io/agriPlantStress/tutorials/04-ojip.html</loc></url>
-<url><loc>https://wep69.github.io/agriPlantStress/tutorials/05-irga-agua.html</loc></url>
-<url><loc>https://wep69.github.io/agriPlantStress/tutorials/06-termico-rgb.html</loc></url>
-<url><loc>https://wep69.github.io/agriPlantStress/tutorials/07-nutricao-sal.html</loc></url>
-<url><loc>https://wep69.github.io/agriPlantStress/tutorials/08-dris.html</loc></url>
-<url><loc>https://wep69.github.io/agriPlantStress/tutorials/09-cnd.html</loc></url>
-<url><loc>https://wep69.github.io/agriPlantStress/tutorials/10-espectros.html</loc></url>
-<url><loc>https://wep69.github.io/agriPlantStress/tutorials/11-wavelet-fusao.html</loc></url>
-<url><loc>https://wep69.github.io/agriPlantStress/tutorials/12-validacao-ml.html</loc></url>
-<url><loc>https://wep69.github.io/agriPlantStress/tutorials/13-calibracao-xai.html</loc></url>
-<url><loc>https://wep69.github.io/agriPlantStress/tutorials/14-classes-s3.html</loc></url>
-<url><loc>https://wep69.github.io/agriPlantStress/tutorials/99-cobertura-auditoria.html</loc></url>
-<url><loc>https://wep69.github.io/agriPlantStress/tutorials/ANEXO-A-tecnica.html</loc></url>
-<url><loc>https://wep69.github.io/agriPlantStress/tutorials/index.html</loc></url>
-<url><loc>https://wep69.github.io/agriPlantStress/tutorials/tutorial-completo.html</loc></url>
 </urlset>
 

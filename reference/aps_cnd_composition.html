@@ -17,7 +17,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">agriPlantStress</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.0.0</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.1.0</span>
       </span>
     </div>
 
@@ -167,6 +167,49 @@
     <p>Zeros are never silently replaced. zCompositions is optional.</p>
     </div>
 
+    <div id="ref-examples">
+    <h2>Examples</h2>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>N <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">3</span>, <span class="fl">0</span><span class="op">)</span>, P <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.3</span>, <span class="fl">0.25</span><span class="op">)</span>, K <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">1.8</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">comp</span> <span class="op">&lt;-</span> <span class="fu">aps_cnd_composition</span><span class="op">(</span><span class="va">d</span>, nutrients <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"N"</span>, <span class="st">"P"</span>, <span class="st">"K"</span><span class="op">)</span>, units <span class="op">=</span> <span class="st">"%"</span>,</span></span>
+<span class="r-in"><span>                            zero_method <span class="op">=</span> <span class="st">"multiplicative"</span>, delta <span class="op">=</span> <span class="fl">0.01</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">comp</span><span class="op">@</span><span class="va">composition</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         N        P       K        R</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] 3.00 0.300000 2.00000 94.70000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [2,] 0.01 0.249975 1.79982 97.94021</span>
+<span class="r-in"><span><span class="fu">aps_coda_zero_replace</span><span class="op">(</span><span class="va">comp</span>, method <span class="op">=</span> <span class="st">"multiplicative"</span>, delta <span class="op">=</span> <span class="fl">0.01</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;agriPlantStress::AgriComposition&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  @ composition   : num [1:2, 1:4] 3 0.01 0.3 0.25 2 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. - attr(*, "dimnames")=List of 2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  ..  ..$ : NULL</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  ..  ..$ : chr [1:4] "N" "P" "K" "R"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  @ source_data   : 'data.frame':	2 obs. of  3 variables:</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ N: num  3 0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ P: num  0.3 0.25</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ K: num  2 1.8</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  @ nutrients     : chr [1:3] "N" "P" "K"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  @ parts         : chr [1:4] "N" "P" "K" "R"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  @ residual_name : chr "R"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  @ total         : num 100</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  @ zero_method   : chr "multiplicative"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  @ units_original: List of 3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ N: chr "%"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ P: chr "%"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ K: chr "%"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  @ metadata      : List of 8</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ created_at             : chr "2026-12-29T16:16:40+0000"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ common_basis           : chr "mass percent dry matter"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ closure_formula        : chr "R = 100 - sum(measured nutrient percent)"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ warning                : chr "CND residual is a closure component, not a chemically measured nutrient. Zero replacement changes log-ratios an"| __truncated__</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ zero_replaced_at       : chr "2026-12-29T16:16:40+0000"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ zero_replacement_method: chr "multiplicative"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ delta                  : num 0.01</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ pseudocount            : NULL</span>
+<span class="r-in"><span><span class="co">## Optional zCompositions backend (Suggests):</span></span></span>
+<span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"zCompositions"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span></span>
+<span class="r-in"><span>  <span class="fu">aps_coda_zero_replace</span><span class="op">(</span><span class="va">comp</span>, method <span class="op">=</span> <span class="st">"zCompositions"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="op">}</span></span></span>
+</code></pre></div>
+    </div>
   </div>
   <div class="col-md-3 hidden-xs hidden-sm" id="pkgdown-sidebar">
     <nav id="toc" data-toggle="toc" class="sticky-top"><h2 data-toc-skip>Contents</h2>
