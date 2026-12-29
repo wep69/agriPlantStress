@@ -392,6 +392,22 @@ evidence.</p>
 designed around plants, plots, fields, dates and sites.</p>
 </div>
 <div class="section level2">
+<h2 id="cwt-spa-background-1-1-0">CWT-SPA background (1.1.0)<a class="anchor" aria-label="anchor" href="#cwt-spa-background-1-1-0"></a>
+</h2>
+<p>Version 1.1.0 adds continuous wavelet transform power
+(<code><a href="../reference/aps_phase4.html">aps_cwt()</a></code>), Successive Projections Algorithm selection
+(<code><a href="../reference/aps_phase4.html">aps_wavelet_select_spa()</a></code>) and fold-internal selection
+(<code><a href="../reference/aps_phase4.html">aps_cwt_spa_cv()</a></code>), motivated by CWT applications to rice
+Fv/Fm <span class="citation">(Wen et al. 2022)</span>, winter-wheat
+nitrogen with CWT-SPA <span class="citation">(Chen et al. 2023)</span>,
+wheat chlorophyll under CO2 stress with fractional-order differentiation
+and CWT <span class="citation">(Zhang et al. 2024)</span>, and citrus
+relative water content with CWT-SPA <span class="citation">(Qi et al.
+2026)</span>. Selection and scaling are repeated inside each validation
+fold to avoid leakage. Solar-induced fluorescence is background for
+future sensor work, not an implemented 1.1.0 module <span class="citation">(Cui et al. 2026)</span>.</p>
+</div>
+<div class="section level2">
 <h2 id="exercises">Exercises<a class="anchor" aria-label="anchor" href="#exercises"></a>
 </h2>
 <ol style="list-style-type: decimal">
@@ -404,9 +420,39 @@ designed around plants, plots, fields, dates and sites.</p>
 data is optimistic.</li>
 </ol>
 <div id="refs" class="references csl-bib-body hanging-indent">
+<div id="ref-Chen2023CWTSPA" class="csl-entry">
+Chen, Xiaokai, Fenling Li, and Qingrui Chang. 2023. <span>“Combination
+of Continuous Wavelet Transform and Successive Projection Algorithm for
+the Estimation of Winter Wheat Plant Nitrogen Concentration.”</span>
+<em>Remote Sensing</em> 15 (4): 997. <a href="https://doi.org/10.3390/rs15040997" class="external-link">https://doi.org/10.3390/rs15040997</a>.
+</div>
+<div id="ref-Cui2026SIF" class="csl-entry">
+Cui, Aofan, Yunfei Wang, Qiting Zuo, et al. 2026. <span>“The Role of
+Solar-Induced Chlorophyll Fluorescence (SIF) in the Mechanistic
+Simulation of Eco-Hydrological Processes.”</span> <em>Remote
+Sensing</em> 18 (9): 1364. <a href="https://doi.org/10.3390/rs18091364" class="external-link">https://doi.org/10.3390/rs18091364</a>.
+</div>
 <div id="ref-PercivalWalden2000" class="csl-entry">
 Percival, Donald B., and Andrew T. Walden. 2000. <em>Wavelet Methods for
 Time Series Analysis</em>. Cambridge University Press. <a href="https://doi.org/10.1017/CBO9780511841040" class="external-link">https://doi.org/10.1017/CBO9780511841040</a>.
+</div>
+<div id="ref-Qi2026CWTSPA" class="csl-entry">
+Qi, Xiangqian, Yanfang Li, Shiqing Dou, Wei Li, Yanqing Yang, and
+Mingchao Wei. 2026. <span>“Estimation of Citrus Leaf Relative Water
+Content Using CWT Combined with Chlorophyll-Sensitive Bands.”</span>
+<em>Sensors</em> 26 (2): 467. <a href="https://doi.org/10.3390/s26020467" class="external-link">https://doi.org/10.3390/s26020467</a>.
+</div>
+<div id="ref-Wen2022CWT" class="csl-entry">
+Wen, Shuangya, Nan Shi, Junwei Lu, et al. 2022. <span>“Continuous
+Wavelet Transform and Back Propagation Neural Network for Condition
+Monitoring Chlorophyll Fluorescence Parameters Fv/Fm of Rice
+Leaves.”</span> <em>Agriculture</em> 12 (8): 1197. <a href="https://doi.org/10.3390/agriculture12081197" class="external-link">https://doi.org/10.3390/agriculture12081197</a>.
+</div>
+<div id="ref-Zhang2024FODCWT" class="csl-entry">
+Zhang, Liuya, Debao Yuan, Yuqing Fan, et al. 2024. <span>“Hyperspectral
+Estimation of Chlorophyll Content in Wheat under CO2 Stress Based on
+Fractional Order Differentiation and Continuous Wavelet
+Transforms.”</span> <em>Remote Sensing</em> 16 (17): 3341. <a href="https://doi.org/10.3390/rs16173341" class="external-link">https://doi.org/10.3390/rs16173341</a>.
 </div>
 </div>
 </div>
