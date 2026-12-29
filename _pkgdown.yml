@@ -253,10 +253,27 @@ reference:
   - aps_model_card
   - aps_write_model_card
 
+- title: "Tables, graphics and presentation"
+  desc: >
+    tidy/glance generics for all result classes, publication tables
+    (tinytable), Q1 ggplot2 graphics, themes and palettes.
+  contents:
+  - aps_table
+  - aps_graphics
+
+- title: "Bayesian CND, grouped conformal and CWT-SPA"
+  desc: >
+    Bayesian CND in ILR coordinates with declared priors, Mondrian
+    (grouped) conformal prediction with coverage audit, and continuous
+    wavelet transform with successive projections algorithm selection
+    inside cross-validation folds.
+  contents:
+  - aps_phase4
+
 - title: "S7 classes"
   desc: >
-    Stable S7 class constructors exposed by agriPlantStress 1.0.0.
-    All 47 classes are part of the frozen 1.0.0 API.
+    Stable S7 class constructors exposed by agriPlantStress 1.1.0.
+    All 50 classes are part of the 1.x API.
   contents:
   - AgriPlantDesign
   - AgriInstrument
@@ -305,6 +322,10 @@ reference:
   - AgriConformal
   - AgriExplanation
   - AgriModelCard
+  - AgriCNDBayes
+  - AgriCWT
+  - AgriSPASelection
+  - agriPlantStress-classes
 
 - title: "S3 compatibility"
   desc: S3 methods for S7 classes.
