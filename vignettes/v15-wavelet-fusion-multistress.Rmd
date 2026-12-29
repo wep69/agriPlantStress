@@ -170,6 +170,18 @@ Version 0.8.0 does not contain:
 Those belong to 0.9.0, where leakage-resistant validation can be designed around
 plants, plots, fields, dates and sites.
 
+# CWT-SPA background (1.1.0)
+
+Version 1.1.0 adds continuous wavelet transform power (`aps_cwt()`),
+Successive Projections Algorithm selection (`aps_wavelet_select_spa()`) and
+fold-internal selection (`aps_cwt_spa_cv()`), motivated by CWT applications
+to rice Fv/Fm [@Wen2022CWT], winter-wheat nitrogen with CWT-SPA
+[@Chen2023CWTSPA], wheat chlorophyll under CO2 stress with fractional-order
+differentiation and CWT [@Zhang2024FODCWT], and citrus relative water content
+with CWT-SPA [@Qi2026CWTSPA]. Selection and scaling are repeated inside each
+validation fold to avoid leakage. Solar-induced fluorescence is background
+for future sensor work, not an implemented 1.1.0 module [@Cui2026SIF].
+
 # Exercises
 
 1. Verify Haar energy conservation by hand on a four-value signal.

@@ -20,7 +20,10 @@ of interest rather than applying unconstrained Euclidean methods directly to
 raw percentages [@Aitchison1986].
 
 Parent and Dafir formalized Compositional Nutrient Diagnosis (CND) for plant
-nutrition [@ParentDafir1992].
+nutrition [@ParentDafir1992]. A recent CND-ilr application to potato
+nutritional diagnosis is @Passos2024CND; the Bayesian CND-ILR layer added in
+1.1.0 (`aps_cnd_bayes()`) uses declared priors and named balances rather than
+copying that article's formulas.
 
 # Closing the composition
 

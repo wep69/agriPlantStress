@@ -68,6 +68,35 @@ fold and declared ridge penalty.}
 }
 \value{S7 result objects (\code{AgriCNDBayes}, \code{AgriCWT},
 \code{AgriSPASelection}) or data frames, as documented per function.}
+\references{
+Wen, S. et al. (2022). Continuous Wavelet Transform and Back Propagation
+Neural Network for Condition Monitoring Chlorophyll Fluorescence Parameters
+Fv/Fm of Rice Leaves. \emph{Agriculture}, 12(8), 1197.
+\doi{10.3390/agriculture12081197}
+
+Passos, D. d. R. C. et al. (2024). Nutritional Diagnosis of Potato Crops
+Using the Multivariate Method. \emph{Agronomy}, 14(7), 1500.
+\doi{10.3390/agronomy14071500}
+
+Chen, X., Li, F. & Chang, Q. (2023). Combination of Continuous Wavelet
+Transform and Successive Projection Algorithm for the Estimation of Winter
+Wheat Plant Nitrogen Concentration. \emph{Remote Sensing}, 15(4), 997.
+\doi{10.3390/rs15040997}
+
+Zhang, L. et al. (2024). Hyperspectral Estimation of Chlorophyll Content in
+Wheat under CO2 Stress Based on Fractional Order Differentiation and
+Continuous Wavelet Transforms. \emph{Remote Sensing}, 16(17), 3341.
+\doi{10.3390/rs16173341}
+
+Cui, A. et al. (2026). The Role of Solar-Induced Chlorophyll Fluorescence
+(SIF) in the Mechanistic Simulation of Eco-Hydrological Processes.
+\emph{Remote Sensing}, 18(9), 1364. \doi{10.3390/rs18091364}
+(SIF background; no SIF sensor module is implemented in 1.1.0.)
+
+Qi, X. et al. (2026). Estimation of Citrus Leaf Relative Water Content Using
+CWT Combined with Chlorophyll-Sensitive Bands. \emph{Sensors}, 26(2), 467.
+\doi{10.3390/s26020467}
+}
 \examples{
 set.seed(1)
 d <- data.frame(yield = rnorm(40, 5, 1), N = rnorm(40, 3, 0.3),
