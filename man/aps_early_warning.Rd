@@ -20,4 +20,12 @@ aps_detection_time(x)
 }
 \value{AgriEarlyWarning or detection table.}
 \details{This is a transparent statistical rule, not a validated predictive alarm.}
+\examples{
+d <- aps_demo_data("early_warning")
+w <- aps_early_warning(d, feature = "SPAD", time = "day",
+                       group = "treatment", control = "control",
+                       threshold = 1.5, direction = "decrease")
+w@detection
+aps_detection_time(w)
+}
 \keyword{methods}

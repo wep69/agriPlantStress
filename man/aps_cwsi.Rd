@@ -13,4 +13,7 @@ aps_cwsi(Tcanopy, Twet, Tdry, clamp = FALSE)
 }
 \value{Numeric CWSI.}
 \details{Wet and dry references must be supplied explicitly; the package does not manufacture a non-water-stressed baseline.}
+\examples{
+aps_cwsi(Tcanopy = c(28, 31), Twet = 25, Tdry = 35)
+}
 \keyword{methods}

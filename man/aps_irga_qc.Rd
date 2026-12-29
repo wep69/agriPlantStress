@@ -12,4 +12,10 @@ aps_irga_qc(x, action = c("flag","error"), check_ci_ca = TRUE, check_environment
 \item{check_environment}{Screen environment.}
 }
 \value{aps_qc.}
+\examples{
+d <- head(aps_demo_data("irga_spot"), 5)
+x <- aps_irga(d, A = "A", gs = "gs", E = "E", Ci = "Ci", Ca = "Ca",
+              Tleaf = "Tleaf", VPD = "VPD", PPFD = "PPFD")
+aps_irga_qc(x)
+}
 \keyword{methods}

@@ -5,8 +5,8 @@
 \usage{
 aps_instrument_profiles()
 }
-\arguments{
-
-}
 \value{A data frame.}
+\examples{
+head(aps_instrument_profiles())
+}
 \keyword{methods}

@@ -14,4 +14,10 @@ aps_read_licor(path, model = c("auto","LI6800","LI6400"), backend = c("internal"
 \item{...}{Reader arguments.}
 }
 \value{AgriGasExchange.}
+\examples{
+f <- tempfile(fileext = ".csv")
+writeLines(c("A,gs,E,Ci,CO2_s", "10,0.2,3,280,400"), f)
+x <- aps_read_licor(f, model = "LI6800")
+x@data[, c("A", "E", "WUE")]
+}
 \keyword{methods}

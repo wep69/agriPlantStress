@@ -24,4 +24,11 @@ aps_nutrition_qc(x, action = c("flag","error"))
 }
 \value{AgriNutrition or aps_qc.}
 \details{Supported simple unit conversion is percent, g/kg and mg/kg/ppm.}
+\examples{
+d <- data.frame(N = c(3.0, 2.6), P = c(0.3, 0.25), K = c(2.0, 1.7),
+                Ca = c(0.8, 0.7), Mg = c(0.3, 0.28), S = c(0.2, 0.18))
+x <- aps_nutrition(d, units = "\%")
+aps_nutrition_qc(x)
+aps_nutrition_convert(x, target = "g/kg")@data
+}
 \keyword{methods}

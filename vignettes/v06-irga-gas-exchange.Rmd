@@ -64,6 +64,9 @@ measurements.
 
 For exported tables, use explicit mapping when needed:
 
+
+> Not executed: this chunk reads a file exported by the instrument; replace the path with your own export to run it.
+
 ```{r eval=FALSE}
 x <- aps_read_licor("export.csv",model="LI6800",backend="internal",
  mapping=c(A="A",gs="gsw",E="E",Ci="Ci",Ca="Ca",Tleaf="Tleaf",
@@ -73,6 +76,9 @@ x <- aps_read_licor("export.csv",model="LI6800",backend="internal",
 For native files, the preferred optional path is `gasanalyzer`
 [@Tholen2024], which already supports LI-6800 and LI-6400/6400XT imports and
 recalculation:
+
+
+> Not executed: this chunk reads a native instrument file through the optional `gasanalyzer` backend; replace the path with your own file to run it.
 
 ```{r eval=FALSE}
 x <- aps_read_licor("native_file",model="LI6800",
@@ -94,7 +100,10 @@ simulations**. Descriptive mode therefore leaves Vcmax/Jmax as `NA`.
 
 For actual biochemical fitting:
 
-```{r eval=FALSE}
+
+> Executed only when the optional `plantecophys` and `photosynthesis` backends are installed.
+
+```{r eval=requireNamespace("plantecophys",quietly=TRUE) && requireNamespace("photosynthesis",quietly=TRUE)}
 f1 <- aps_aci(ga,group="curve_id",backend="plantecophys")
 f2 <- aps_aci(ga,group="curve_id",backend="photosynthesis")
 ```

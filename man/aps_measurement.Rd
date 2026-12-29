@@ -17,4 +17,11 @@ aps_measurement(data, instrument, protocol, unit = NULL, timestamp = NULL,
 \item{provenance}{Optional provenance.}
 }
 \value{An \code{AgriMeasurement}.}
+\examples{
+inst <- aps_instrument("pam_fluorometer", profile = "generic_pam")
+prot <- aps_protocol(inst, protocol_id = "pam_01",
+                     settings = list(dark_adapt_min = 30))
+m <- aps_measurement(data.frame(FvFm = c(0.80, 0.72)), inst, prot)
+m@data
+}
 \keyword{methods}

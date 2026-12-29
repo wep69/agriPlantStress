@@ -18,4 +18,11 @@ aps_chl_relative(x, reference, column = NULL,
 \item{method}{Relative-index method.}
 }
 \value{A data frame.}
+\examples{
+d <- data.frame(SPAD = c(30, 32, 24, 26),
+                treatment = rep(c("control", "salinity"), each = 2))
+x <- aps_spad(d)
+aps_chl_summary(x, by = "treatment")
+aps_chl_relative(x, reference = 31)
+}
 \keyword{methods}

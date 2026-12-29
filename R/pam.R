@@ -55,6 +55,8 @@ aps_pam <- function(x, Fo = "Fo", Fm = "Fm", Fs = "Fs", Fmp = "Fmp",
 
   rename_one <- function(src, target) {
     if (!is.null(src) && src %in% names(d) && src != target) {
+      if (target %in% names(d))
+        cli::cli_abort("Renaming {.field {src}} to {.field {target}} would collide with an existing {.field {target}} column.")
       names(d)[names(d) == src] <<- target
     }
   }
@@ -88,6 +90,9 @@ aps_pam <- function(x, Fo = "Fo", Fm = "Fm", Fs = "Fs", Fmp = "Fmp",
   )
   if (isTRUE(derive)) {
     out@data$FvFm <- aps_fvfm(out)
+    bad <- is.finite(out@data$FvFm) & (out@data$FvFm < 0 | out@data$FvFm > 1)
+    if (any(bad))
+      cli::cli_warn("Fv/Fm outside [0, 1] for {sum(bad)} row(s); check Fo/Fm ordering, sign and dark adaptation.")
     if ("Fmp" %in% names(out@data)) {
       out@data$NPQ <- aps_npq(out)
     }
@@ -189,10 +194,19 @@ aps_etr <- function(x, PAR = NULL, absorptance = NULL, psii_fraction = NULL) {
   if (is.null(absorptance) || is.null(psii_fraction)) {
     cli::cli_abort(c(
       "ETR requires explicit {.arg absorptance} and {.arg psii_fraction}.",
-      "i" = "Version 0.2.0 does not silently assume 0.84 and 0.5."
+      "i" = "agriPlantStress does not silently assume 0.84 and 0.5."
     ))
   }
-  phi <- if ("PhiPSII" %in% names(d)) suppressWarnings(as.numeric(d$PhiPSII)) else aps_yii(d)
+  # Prefer recomputing PhiPSII from raw Fs/Fmp over a possibly stale column.
+  phi <- if (all(c("Fs","Fmp") %in% names(d))) {
+    raw <- aps_yii(d)
+    if ("PhiPSII" %in% names(d)) {
+      old <- suppressWarnings(as.numeric(d$PhiPSII))
+      if (any(is.finite(old) & is.finite(raw) & abs(old-raw) > 1e-6))
+        cli::cli_warn("Stored PhiPSII disagrees with Fs/Fmp; ETR uses the recomputed value.")
+    }
+    raw
+  } else if ("PhiPSII" %in% names(d)) suppressWarnings(as.numeric(d$PhiPSII)) else aps_yii(d)
   par <- if (is.null(PAR)) {
     if (!"PAR" %in% names(d)) cli::cli_abort("PAR is required for ETR.")
     suppressWarnings(as.numeric(d$PAR))
@@ -205,9 +219,12 @@ aps_etr <- function(x, PAR = NULL, absorptance = NULL, psii_fraction = NULL) {
   if (any(c(length(par),length(a),length(f)) != nrow(d))) {
     cli::cli_abort("PAR, absorptance, and psii_fraction must be scalar or one value per row.")
   }
-  if (any(a < 0 | a > 1,na.rm=TRUE) || any(f < 0 | f > 1,na.rm=TRUE)) {
-    cli::cli_abort("Absorptance and psii_fraction must lie in [0, 1].")
+  if (any(a <= 0 | a > 1,na.rm=TRUE) || any(f <= 0 | f > 1,na.rm=TRUE)) {
+    cli::cli_abort("Absorptance and psii_fraction must lie in (0, 1].")
   }
+  if (any(is.finite(par) & par < 0)) cli::cli_abort("PAR must be non-negative for ETR.")
+  if (any(is.finite(phi) & (phi < 0 | phi > 1)))
+    cli::cli_abort("PhiPSII outside [0, 1]; ETR would be physically meaningless. Check Fs/Fmp.")
   phi * par * a * f
 }
 

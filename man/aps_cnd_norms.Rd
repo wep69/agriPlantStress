@@ -17,4 +17,10 @@ aps_cnd_norms(x, yield = NULL, reference = NULL,
 }
 \value{AgriCNDNorms.}
 \details{The residual component is retained in the simplex.}
+\examples{
+d <- aps_demo_data("cnd_macro")[1:120, ]
+comp <- aps_cnd_composition(d, nutrients = c("N", "P", "K", "Ca", "Mg", "S"), units = "\%")
+norms <- aps_cnd_norms(comp, yield = "yield_t_ha")
+norms@nutrients
+}
 \keyword{methods}

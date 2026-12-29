@@ -12,4 +12,7 @@ aps_rwc(fresh, turgid, dry, percent = TRUE)
 \item{percent}{Return percent.}
 }
 \value{Numeric.}
+\examples{
+aps_rwc(fresh = c(10, 9), turgid = c(12, 11), dry = c(2, 2))
+}
 \keyword{methods}

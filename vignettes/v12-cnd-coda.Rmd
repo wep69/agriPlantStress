@@ -64,7 +64,7 @@ aps_cnd_validate(comp)
 Micronutrients often arrive in mg/kg while macronutrients arrive in percent.
 Version 0.7.0 first converts every selected nutrient to percent dry matter.
 
-```{r eval=FALSE}
+```{r}
 n <- aps_nutrition(
  aps_demo_data("nutrition_survey"),
  nutrients=c("N_pct","P_pct","K_pct","Ca_pct","Mg_pct","S_pct",
@@ -241,7 +241,7 @@ stored basis for interpretation.
 
 Log-ratios do not exist for zero components.
 
-```{r eval=FALSE}
+```{r}
 z0 <- aps_demo_data("cnd_zeros")
 ```
 
@@ -249,7 +249,7 @@ The default is to stop, not to hide the problem.
 
 Explicit options are:
 
-```{r eval=FALSE}
+```text
 zero_method="pseudocount"
 zero_method="multiplicative"
 zero_method="zCompositions"
@@ -262,7 +262,10 @@ For censored compositional data, `zCompositions` offers published methods
 
 When package `compositions` is installed:
 
-```{r eval=FALSE}
+
+> Executed only when the optional `compositions` package is installed.
+
+```{r eval=requireNamespace("compositions",quietly=TRUE)}
 aps_compare_compositions(comp)
 ```
 

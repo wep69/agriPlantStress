@@ -32,4 +32,12 @@ aps_wue(x, type = c("both","instantaneous","intrinsic"))
 }
 \value{AgriGasExchange/data.frame/numeric.}
 \details{WUE=A/E; iWUE=A/gs. Report units explicitly.}
+\examples{
+d <- head(aps_demo_data("irga_spot"), 3)
+x <- aps_irga(d, A = "A", gs = "gs", E = "E", Ci = "Ci", Ca = "Ca",
+              Tleaf = "Tleaf", VPD = "VPD", PPFD = "PPFD")
+x@data[, c("A", "WUE", "iWUE", "CiCa")]
+aps_wue(x)
+aps_gas_exchange(x)
+}
 \keyword{methods}

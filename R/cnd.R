@@ -333,6 +333,9 @@ aps_cnd_norms <- function(x,yield=NULL,reference=NULL,reference_quantile=.75,
     cli::cli_abort("At least one CND clr reference standard deviation is non-positive.")
   center<-colMeans(ilr[ref,,drop=FALSE])
   cv<-stats::cov(ilr[ref,,drop=FALSE])
+  kappa_cv<-tryCatch(kappa(cv),error=function(e)Inf)
+  if(is.finite(kappa_cv)&&kappa_cv>1e6)
+    cli::cli_warn("Reference ilr covariance is ill-conditioned (kappa={signif(kappa_cv,3)}); Mahalanobis distances may be unstable. Enlarge the reference population or reduce parts.")
   inv<-tryCatch(solve(cv),error=function(e)NULL)
   if(is.null(inv))
     cli::cli_abort("Reference ilr covariance matrix is singular; revise reference population/parts.")
@@ -368,6 +371,7 @@ aps_cnd_indices <- function(x,norms,id=NULL) {
   ids<-if(is.null(id))seq_len(nrow(clr)) else {
     .aps_has_cols(x@source_data,id);x@source_data[[id]]
   }
+  if(!is.null(id)).aps_check_unique_ids(ids)
   idx<-list();k<-0L
   means<-stats::setNames(norms@norms$clr_mean,norms@norms$part)
   sds<-stats::setNames(norms@norms$clr_sd,norms@norms$part)
@@ -388,7 +392,7 @@ aps_cnd_indices <- function(x,norms,id=NULL) {
   ind<-do.call(rbind,idx);rownames(ind)<-NULL
   sm<-list()
   for(i in seq_len(nrow(clr))) {
-    z<-ind[ind$sample_id==ids[i],,drop=FALSE]
+    z<-ind[((i-1L)*length(norms@parts)+1L):(i*length(norms@parts)),,drop=FALSE]
     allidx<-z$index
     nutidx<-z$index[!z$is_residual]
     di<-ilr[i,]-norms@ilr_center
@@ -399,8 +403,8 @@ aps_cnd_indices <- function(x,norms,id=NULL) {
       CND_r2_nutrients=sum(nutidx^2),
       CND_r_all=sqrt(sum(allidx^2)),
       mahalanobis_D2=D2,
-      most_negative=z$part[which.min(z$index)],
-      most_positive=z$part[which.max(z$index)],
+      most_negative=z$part[!z$is_residual][which.min(z$index[!z$is_residual])],
+      most_positive=z$part[!z$is_residual][which.max(z$index[!z$is_residual])],
       clr_sum=sum(clr[i,]),
       stringsAsFactors=FALSE
     )
@@ -539,14 +543,25 @@ aps_compare_compositions <- function(x,tolerance=1e-10) {
 #' @param B Bootstrap replicates.
 #' @param conf Confidence level.
 #' @param seed Seed.
+#' @param cluster Optional column name in the reference composition's
+#'   source data identifying clusters resampled whole; default
+#'   resamples rows i.i.d. (historical behaviour).
+#' @param strata Optional column name in the reference source data;
+#'   resampling is performed within strata.
+#' @param interval_method Interval method: percentile (default), basic
+#'   or BCa (jackknife over the declared resampling units, with a
+#'   declared percentile fallback when not estimable).
 #' @return AgriCNDBootstrap.
 #' @export
-aps_cnd_bootstrap <- function(norms,newdata,id=NULL,B=200L,conf=.95,seed=123) {
+aps_cnd_bootstrap <- function(norms,newdata,id=NULL,B=200L,conf=.95,seed=123,
+                              cluster=NULL,strata=NULL,
+                              interval_method=c("percentile","basic","bca")) {
+  interval_method<-match.arg(interval_method)
   S7::check_is_S7(norms,AgriCNDNorms,arg="norms")
   S7::check_is_S7(newdata,AgriComposition,arg="newdata")
   if(!identical(norms@parts,newdata@parts))
     cli::cli_abort("CND bootstrap requires identical parts/order.")
-  B<-as.integer(B)
+  B<-as.integer(B);.aps_check_conf(conf)
   if(B<2L)cli::cli_abort("{.arg B} must be at least 2.")
   refx<-norms@reference_composition
   refm<-refx@composition[norms@reference_mask,,drop=FALSE]
@@ -559,29 +574,58 @@ aps_cnd_bootstrap <- function(norms,newdata,id=NULL,B=200L,conf=.95,seed=123) {
     if(is.null(oldseed)){if(exists(".Random.seed",envir=.GlobalEnv,inherits=FALSE))rm(".Random.seed",envir=.GlobalEnv)}
     else assign(".Random.seed",oldseed,envir=.GlobalEnv)
   },add=TRUE)
-  set.seed(seed)
-  store<-list()
-  for(b in seq_len(B)) {
-    ii<-sample.int(nrow(refm),replace=TRUE)
+  refsrc<-refx@source_data[norms@reference_mask,,drop=FALSE]
+  if(!is.null(cluster)) .aps_has_cols(refsrc,cluster)
+  if(!is.null(strata)) .aps_has_cols(refsrc,strata)
+  design<-.aps_boot_design(nrow(refm),
+    cluster=if(is.null(cluster))NULL else refsrc[[cluster]],
+    strata=if(is.null(strata))NULL else refsrc[[strata]],
+    cluster_name=cluster,strata_name=strata)
+  replicate_idx<-function(ii){
     boot_comp<-.aps_comp_from_matrix(refm[ii,,drop=FALSE],refx,
                                      source_data=data.frame(.boot=seq_along(ii)))
     nb<-aps_cnd_norms(boot_comp,reference=rep(TRUE,length(ii)),
                       basis_method=norms@metadata$basis_method,min_reference=3L)
     z<-aps_cnd_indices(newdata,nb,id=id)
-    q<-z@indices;q$bootstrap<-b
+    q<-z@indices
     q$CND_r2_all<-z@summary$CND_r2_all[match(q$sample_id,z@summary$sample_id)]
     q$mahalanobis_D2<-z@summary$mahalanobis_D2[match(q$sample_id,z@summary$sample_id)]
-    store[[b]]<-q
+    q
   }
+  point<-aps_cnd_indices(newdata,norms,id=id)@indices
+  set.seed(seed)
+  store<-list();n_failed<-0L
+  for(b in seq_len(B)) {
+    q<-tryCatch(replicate_idx(.aps_boot_draw(design)),
+                error=function(e)NULL)
+    if(is.null(q)){n_failed<-n_failed+1L;next}
+    q$bootstrap<-b;store[[length(store)+1L]]<-q
+  }
+  if(!length(store))cli::cli_abort("All bootstrap replicates failed.")
+  if(n_failed)cli::cli_warn(paste0(n_failed," of ",B,
+    " bootstrap replicates failed and were excluded; see B_failed."))
   boot<-do.call(rbind,store);rownames(boot)<-NULL
   alpha<-(1-conf)/2
+  jack<-NULL
+  if(interval_method=="bca"){
+    jack<-do.call(rbind,lapply(.aps_boot_jackknife(design),function(ii)
+      tryCatch(replicate_idx(ii),error=function(e)NULL)))
+  }
   key<-interaction(boot$sample_id,boot$part,drop=TRUE,lex.order=TRUE)
   ints<-do.call(rbind,lapply(split(seq_len(nrow(boot)),key),function(ii){
     z<-boot[ii,,drop=FALSE];v<-z$index
+    est<-point$index[point$sample_id==z$sample_id[1] &
+                     point$part==z$part[1]]
+    est<-if(length(est))est[1] else NA_real_
+    jv<-if(is.null(jack))NULL else
+      jack$index[jack$sample_id==z$sample_id[1] & jack$part==z$part[1]]
+    iv<-.aps_interval(v,est,conf,interval_method,jack=jv)
     data.frame(sample_id=z$sample_id[1],part=z$part[1],
-               mean=mean(v,na.rm=TRUE),sd=stats::sd(v,na.rm=TRUE),
-               lower=unname(stats::quantile(v,alpha,na.rm=TRUE)),
-               upper=unname(stats::quantile(v,1-alpha,na.rm=TRUE)),
+               estimate=est,mean=mean(v,na.rm=TRUE),
+               sd=stats::sd(v,na.rm=TRUE),
+               mcse_mean=stats::sd(v,na.rm=TRUE)/sqrt(sum(is.finite(v))),
+               lower=iv$lower,upper=iv$upper,n_boot=sum(is.finite(v)),
+               interval_method=iv$method_used,
                stringsAsFactors=FALSE)
   }))
   rownames(ints)<-NULL
@@ -621,8 +665,9 @@ aps_cnd_bootstrap <- function(norms,newdata,id=NULL,B=200L,conf=.95,seed=123) {
   rownames(di)<-NULL
   AgriCNDBootstrap(
     intervals=ints,rank_probability=rp,distance_intervals=di,B=B,
-    metadata=list(created_at=.aps_timestamp(),conf=conf,seed=seed,
-      warning="Bootstrap quantifies reference-sample uncertainty, not all analytical or agronomic uncertainty.")
+    metadata=c(list(created_at=.aps_timestamp()),
+      .aps_boot_meta(design,interval_method,B,conf,seed,n_failed),
+      list(warning="Bootstrap quantifies reference-sample uncertainty, not all analytical or agronomic uncertainty."))
   )
 }
 

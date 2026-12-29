@@ -14,4 +14,10 @@ aps_read_clorofilog(path, model = c("CFL2060", "CFL1030"),
 }
 \value{An \code{AgriChlorophyll}.}
 \details{Supported semantic fields include total ICF, ICF-a, ICF-b, GPS coordinates, point identifiers and timestamps. The proprietary ICF algorithm is not reconstructed.}
+\examples{
+f <- tempfile(fileext = ".csv")
+writeLines(c("ID,TOTAL,CL A,CL B", "1,40,25,15", "2,41,26,15"), f)
+x <- aps_read_clorofilog(f)
+x@data
+}
 \keyword{methods}

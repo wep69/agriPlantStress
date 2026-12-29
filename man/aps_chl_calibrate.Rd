@@ -25,4 +25,11 @@ aps_chl_predict(calibration, newdata, column = NULL,
 }
 \value{An \code{AgriCalibrationModel} or predictions.}
 \details{Calibration is study-specific and must not be transferred across species, stages, instruments or protocols without external validation.}
+\examples{
+d <- data.frame(SPAD = c(20, 30, 40, 50), lab = c(1.2, 1.9, 2.6, 3.3))
+x <- aps_spad(d)
+cal <- aps_chl_calibrate(x, lab_chlorophyll = "lab",
+                         response_unit = "mg g-1")
+aps_chl_predict(cal, data.frame(SPAD = c(25, 45)))
+}
 \keyword{methods}

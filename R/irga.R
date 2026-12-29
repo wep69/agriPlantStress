@@ -38,6 +38,8 @@ aps_irga <- function(x,A="A",gs="gs",E="E",Ci="Ci",
   } else if(is.data.frame(x)) d<-x else
     cli::cli_abort("{.arg x} must be a data.frame or AgriMeasurement.")
   d<-as.data.frame(d,stringsAsFactors=FALSE)
+  if(length(setdiff(derive,c("WUE","iWUE","CiCa"))))
+    cli::cli_abort("Unknown {.arg derive} value(s): {paste(setdiff(derive,c('WUE','iWUE','CiCa')),collapse=', ')}.")
   d<-.aps_ge_copy_col(d,A,"A",TRUE);d<-.aps_ge_copy_col(d,gs,"gs",TRUE)
   d<-.aps_ge_copy_col(d,E,"E",TRUE);d<-.aps_ge_copy_col(d,Ci,"Ci",TRUE)
   for(z in c("Ca","Tleaf","VPD","PPFD","RH","Patm")) {
@@ -72,6 +74,8 @@ aps_irga <- function(x,A="A",gs="gs",E="E",Ci="Ci",
 #' Add transparent gas-exchange derived variables
 #' @export
 aps_gas_exchange <- function(x,derive=c("WUE","iWUE","CiCa")) {
+  if(length(setdiff(derive,c("WUE","iWUE","CiCa"))))
+    cli::cli_abort("Unknown {.arg derive} value(s).")
   d<-.aps_ge_df(x);out<-d
   if("WUE"%in%derive){out$WUE<-.aps_ge_num(out,"A")/.aps_ge_num(out,"E");out$WUE[!is.finite(out$WUE)]<-NA_real_}
   if("iWUE"%in%derive){out$iWUE<-.aps_ge_num(out,"A")/.aps_ge_num(out,"gs");out$iWUE[!is.finite(out$iWUE)]<-NA_real_}
@@ -109,16 +113,22 @@ aps_wue <- function(x,type=c("both","instantaneous","intrinsic")) {
     A=c("A","Photo","GasEx.A","PHOTO","Assim","A_net"),
     gs=c("gs","gsw","Cond","GasEx.gsw","GS"),
     E=c("E","Trmmol","Tr","GasEx.E","Trans"),
-    Ci=c("Ci","GasEx.Ci","CI"),Ca=c("Ca","CO2_r","GasEx.Ca","CO2R","CO2_s"),
+    Ci=c("Ci","GasEx.Ci","CI"),Ca=c("Ca","CO2_r","GasEx.Ca","CO2R"),
     Tleaf=c("Tleaf","TleafCnd","GasEx.Tleaf","T_leaf"),
-    VPD=c("VPD","VPDleaf","GasEx.VPDleaf"),
+    VPD=c("VPD","VPDleaf","VpdL","GasEx.VPDleaf"),
     PPFD=c("PPFD","PARi","Qin","LeafQ.Qin"),
-    RH=c("RH","RHcham","GasEx.RHcham"),Patm=c("Patm","Press","Meas.Press")
+    RH=c("RH","RHcham","RH_S","GasEx.RHcham"),Patm=c("Patm","Press","Meas.Press")
   )
 }
 .aps_pick_alias <- function(nms,aliases) {
-  normal<-function(z)tolower(gsub("[^a-z0-9]","",z));nn<-normal(nms)
-  for(a in aliases){i<-match(normal(a),nn);if(!is.na(i))return(nms[[i]])};NULL
+  nn<-.aps_norm_colname(nms)
+  for(a in aliases){
+    hit<-which(nn==.aps_norm_colname(a))
+    if(length(hit)>1L)
+      cli::cli_abort("Ambiguous LI-COR columns matching {.val {a}}: {paste(nms[hit],collapse=', ')}; supply mapping explicitly.")
+    if(length(hit)==1L)return(nms[[hit]])
+  }
+  NULL
 }
 
 #' Read LI-COR gas-exchange data
@@ -158,6 +168,9 @@ aps_read_licor <- function(path,model=c("auto","LI6800","LI6400"),
       map<-as.list(mapping)
     }
   }
+  srcs<-unname(unlist(map[!vapply(map,is.null,logical(1))]))
+  if(anyDuplicated(srcs))
+    cli::cli_abort("The same source column was assigned to more than one gas-exchange variable: {paste(unique(srcs[duplicated(srcs)]),collapse=', ')}.")
   required<-c("A","gs","E","Ci")
   missing<-required[vapply(required,function(nm)!nm%in%names(map)||is.null(map[[nm]]),logical(1))]
   if(length(missing))cli::cli_abort(c("Required gas-exchange columns were not recognized.","x"=paste(missing,collapse=", "),"i"="Supply mapping explicitly."))
@@ -269,7 +282,10 @@ aps_light_response <- function(x,group=NULL,backend=c("internal","photosynthesis
           upper=c(Amax=200,alpha=1,theta=0.999,Rd=50)),error=function(e)e)
         conv<-!inherits(fit,"error");if(conv)cf<-coef(fit)
       }
-      fits[[nm]]<-fit;pars[[k]]<-data.frame(group=nm,n=nrow(z),Amax=unname(cf["Amax"]),alpha=unname(cf["alpha"]),
+      fits[[nm]]<-fit;pars[[k]]<-data.frame(group=nm,n=nrow(z),Amax=unname(cf["Amax"]),
+                                            Amax_gross=unname(cf["Amax"]),
+                                            A_sat_net=unname(cf["Amax"]-cf["Rd"]),
+                                            alpha=unname(cf["alpha"]),
                                             theta=unname(cf["theta"]),Rd=unname(cf["Rd"]),converged=conv)
     } else {
       if(!requireNamespace("photosynthesis",quietly=TRUE))cli::cli_abort("Optional package {.pkg photosynthesis} is required.")
@@ -278,12 +294,17 @@ aps_light_response <- function(x,group=NULL,backend=c("internal","photosynthesis
       conv<-!inherits(fit,"error");fits[[nm]]<-fit
       pp<-if(conv&&length(fit)>=2L)tryCatch(as.data.frame(fit[[2]]),error=function(e)data.frame())else data.frame()
       gv<-function(nms){h<-intersect(nms,names(pp));if(length(h))as.numeric(pp[[h[[1L]]]][1])else NA_real_}
-      pars[[k]]<-data.frame(group=nm,n=nrow(z),Amax=gv(c("A_sat","Amax")),alpha=gv(c("phi_J","alpha")),
-                            theta=gv(c("theta_J","theta")),Rd=gv(c("Rd","R_d")),converged=conv)
+      asat<-gv(c("A_sat","Amax"));rd<-gv(c("Rd","R_d"))
+      pars[[k]]<-data.frame(group=nm,n=nrow(z),Amax=asat,
+                            Amax_gross=if(is.finite(asat)&&is.finite(rd))asat+rd else NA_real_,
+                            A_sat_net=asat,alpha=gv(c("phi_J","alpha")),
+                            theta=gv(c("theta_J","theta")),Rd=rd,converged=conv)
     }
   }
   par<-do.call(rbind,pars);rownames(par)<-NULL
   AgriLightResponse(parameters=par,fits=fits,backend=backend,group=if(is.null(group))character()else group,data=d,
     metadata=list(created_at=.aps_timestamp(),equation=if(backend=="internal")"non-rectangular hyperbola"else"photosynthesis::fit_aq_response2",
-                  warning="Analyse fitted curve parameters using the biological experimental unit."))
+                  warning=paste("Analyse fitted curve parameters using the biological experimental unit.",
+                    "Amax_gross is the gross asymptote; A_sat_net = Amax_gross - Rd.",
+                    "Legacy Amax is gross for the internal backend and net (A_sat) for photosynthesis; prefer the explicit columns.")))
 }

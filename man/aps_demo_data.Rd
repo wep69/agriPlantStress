@@ -22,4 +22,7 @@ aps_demo_data(name = c("integrated", "ojip", "ojip_summary", "ojip_golden",
 \item{name}{Dataset name.}
 }
 \value{A data frame.}
+\examples{
+head(aps_demo_data("integrated"))
+}
 \keyword{methods}

@@ -51,6 +51,13 @@ functions \code{aps_design()}, \code{aps_instrument()}, \code{aps_protocol()},
 \code{aps_calibration()}, \code{aps_measurement()}, \code{aps_data()}, and
 \code{aps_plan()}, which perform additional semantic validation.
 }
+\examples{
+d <- AgriPlantDesign(type = "RCBD", treatments = c("control", "salinity"),
+                     experimental_unit = "plant_id")
+d@type
+inst <- AgriInstrument(type = "pam_fluorometer", profile = "generic_pam")
+inst@profile
+}
 \keyword{classes}
 
 \alias{AgriSplit}

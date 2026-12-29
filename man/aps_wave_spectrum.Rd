@@ -32,4 +32,22 @@ aps_compare_waveslim(signal, levels = 3L, tolerance = 1e-8)
 }
 \value{AgriWaveletFeatures, feature table, comparison table, or validation result.}
 \details{Version 0.8.0 focuses on transparent Haar energy features; optional waveslim comparison is energy-based because coefficient ordering/sign conventions can differ.}
+\examples{
+d <- aps_demo_data("spectra")
+ids <- c(head(unique(d$sample_id[d$treatment == "control"]), 2),
+         head(unique(d$sample_id[d$treatment == "salinity"]), 2))
+d <- d[d$sample_id \%in\% ids, ]
+x <- aps_spectrum(d, id = "sample_id")
+w <- aps_wave_spectrum(x, levels = 4)
+aps_wave_features(w)
+aps_wave_time(data.frame(v = sin(1:32), t = 1:32), value = "v", time = "t")
+aps_wave_ojip(data.frame(fluorescence = seq(100, 1000, length.out = 64),
+                         trace_id = "a", time_s = seq_len(64) / 1e6))
+aps_wave_image(matrix(seq_len(64), 8, 8), levels = 2)
+head(aps_wave_compare(w, group = "treatment", reference = "control"))
+## Optional waveslim backend (Suggests):
+if (requireNamespace("waveslim", quietly = TRUE)) {
+  aps_compare_waveslim(sin(1:64), levels = 3)
+}
+}
 \keyword{methods}

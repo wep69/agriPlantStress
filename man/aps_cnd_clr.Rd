@@ -25,4 +25,13 @@ aps_cnd_inverse_ilr(z, basis, total = 100)
 }
 \value{Numeric matrix/basis.}
 \details{CLR rows sum to zero and are singular; ILR provides D-1 Euclidean coordinates.}
+\examples{
+d <- data.frame(N = c(3, 2.8), P = c(0.3, 0.25), K = c(2, 1.8))
+comp <- aps_cnd_composition(d, nutrients = c("N", "P", "K"), units = "\%")
+aps_cnd_clr(comp)
+aps_cnd_alr(comp)
+basis <- aps_cnd_basis(comp@parts)
+z <- aps_cnd_ilr(comp, basis = basis)
+aps_cnd_inverse_ilr(z, basis)
+}
 \keyword{methods}

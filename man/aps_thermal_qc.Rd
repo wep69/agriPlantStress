@@ -12,4 +12,9 @@ aps_thermal_qc(x, require_radiometry = TRUE, expected_range_C = c(-20,80), actio
 \item{action}{Flag/error.}
 }
 \value{aps_qc.}
+\examples{
+x <- aps_thermal(matrix(28, 4, 4), emissivity = 0.97,
+                 reflected_temp_C = 26)
+aps_thermal_qc(x)
+}
 \keyword{methods}

@@ -42,11 +42,19 @@ aps_train <- function(data,outcome,predictors,
   task<-match.arg(task)
   if(is.null(engine))engine<-if(task=="regression")"lm"else"glm"
   engine<-match.arg(engine,c("lm","glm","ranger","xgboost","torch"))
+  allowed_params<-switch(engine,
+    lm=character(),glm=character(),
+    ranger=c("num.trees","mtry","min.node.size"),
+    xgboost=c("nrounds","max_depth","eta"),
+    torch=c("hidden","epochs","lr","dropout"))
+  unknown<-setdiff(names(params),allowed_params)
+  if(length(unknown))
+    cli::cli_abort("Unknown parameter(s) for engine {.val {engine}}: {paste(unknown,collapse=', ')}.")
   d<-.aps_model_frame(data,outcome,predictors,task)
   prep<-if(isTRUE(standardize)).aps_standardize_fit(d,predictors)else list(center=NULL,scale=NULL)
   dd<-if(isTRUE(standardize)).aps_standardize_apply(d,predictors,prep)else d
   form<-stats::reformulate(predictors,response=outcome)
-  set.seed(seed);fit<-NULL;lev<-character()
+  .restore_rng<-.aps_seed_guard(seed);on.exit(.restore_rng(),add=TRUE);fit<-NULL;lev<-character()
 
   if(engine=="lm") {
     if(task!="regression")cli::cli_abort("Engine 'lm' supports regression only.")
@@ -199,11 +207,21 @@ aps_tune <- function(data,outcome,predictors,task=c("classification","regression
   if(!is.data.frame(grid)||!nrow(grid))cli::cli_abort("{.arg grid} must be a non-empty data.frame.")
   if(is.null(metric))metric<-if(task=="regression")"rmse"else"balanced_accuracy"
   if(is.null(folds))folds<-aps_folds(data,v=5,id_cols=id_cols,time_col=time_col,seed=seed)
+  if(!is.data.frame(folds)||!all(c("row","fold")%in%names(folds)))
+    cli::cli_abort("{.arg folds} must be a data.frame with row and fold columns.")
+  if(nrow(folds)!=nrow(data)||anyDuplicated(folds$row)||
+     !setequal(folds$row,seq_len(nrow(data))))
+    cli::cli_abort("{.arg folds} must assign each data row exactly once (row = 1..nrow(data)).")
+  folds<-folds[order(folds$row),,drop=FALSE]
+  if(length(setdiff(unique(folds$fold),0L))<2L)
+    cli::cli_abort("{.arg folds} must contain at least two validation folds.")
   results<-list();k<-0L
   for(g in seq_len(nrow(grid))) {
     vals<-numeric()
-    for(f in sort(unique(folds$fold))) {
-      tr<-data[folds$fold!=f,,drop=FALSE];va<-data[folds$fold==f,,drop=FALSE]
+    for(f in sort(setdiff(unique(folds$fold),0L))) {
+      # fold 0 = embargo/excluded: never in training or validation
+      tr<-data[folds$fold!=f&folds$fold!=0L,,drop=FALSE];va<-data[folds$fold==f,,drop=FALSE]
+      if(!nrow(tr)||!nrow(va))cli::cli_abort("Fold {f} has empty training or validation rows.")
       m<-aps_train(tr,outcome,predictors,task,engine,params=as.list(grid[g,,drop=FALSE]),seed=seed+g+f)
       p<-aps_predict(m,va,type=if(task=="classification")"class"else"response")
       vals<-c(vals,.aps_metric(va[[outcome]],p,task,metric))

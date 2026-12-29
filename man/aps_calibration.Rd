@@ -16,4 +16,9 @@ aps_calibration(instrument, date, method, reference = NULL,
 \item{metadata}{Additional metadata.}
 }
 \value{An \code{AgriCalibration}.}
+\examples{
+inst <- aps_instrument("pam_fluorometer", model = "demo")
+aps_calibration(inst, date = as.Date("2026-01-15"),
+                method = "factory reference", pass = TRUE)
+}
 \keyword{methods}

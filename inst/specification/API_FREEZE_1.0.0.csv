@@ -188,3 +188,33 @@ aps_explain,function,M19 Calibration/conformal/XAI,model-xai.R,0.9.0,stable,
 aps_model_card,function,M19 Calibration/conformal/XAI,model-xai.R,0.9.0,stable,
 aps_write_model_card,function,M19 Calibration/conformal/XAI,model-xai.R,0.9.0,stable,
 AgriProbabilityCalibration,S7 class,M19 Calibration/conformal/XAI,001-classes.R,0.9.0,stable,
+tidy,function,Phase 2 tables,tables.R,1.0.0.9004,experimental,Phase 2 presentation layer
+glance,function,Phase 2 tables,tables.R,1.0.0.9004,experimental,Phase 2 presentation layer
+as_tibble,function,Phase 2 tables,tables.R,1.0.0.9004,experimental,Phase 2 presentation layer
+aps_format_p,function,Phase 2 tables,tables.R,1.0.0.9004,experimental,Phase 2 presentation layer
+aps_interpret_table,function,Phase 2 tables,tables.R,1.0.0.9004,experimental,Phase 2 presentation layer
+aps_table,function,Phase 2 tables,tables.R,1.0.0.9004,experimental,Phase 2 presentation layer
+aps_table_diagnosis,function,Phase 2 tables,tables.R,1.0.0.9004,experimental,Phase 2 presentation layer
+aps_table_jip,function,Phase 2 tables,tables.R,1.0.0.9004,experimental,Phase 2 presentation layer
+aps_table_bootstrap,function,Phase 2 tables,tables.R,1.0.0.9004,experimental,Phase 2 presentation layer
+aps_table_model,function,Phase 2 tables,tables.R,1.0.0.9004,experimental,Phase 2 presentation layer
+autoplot,function,Phase 3 graphics,zz-graphics.R,1.0.0.9006,experimental,Phase 3 presentation layer
+theme_aps,function,Phase 3 graphics,zz-graphics.R,1.0.0.9006,experimental,Phase 3 presentation layer
+theme_aps_pub,function,Phase 3 graphics,zz-graphics.R,1.0.0.9006,experimental,Phase 3 presentation layer
+aps_palette,function,Phase 3 graphics,zz-graphics.R,1.0.0.9006,experimental,Phase 3 presentation layer
+scale_colour_aps,function,Phase 3 graphics,zz-graphics.R,1.0.0.9006,experimental,Phase 3 presentation layer
+scale_fill_aps,function,Phase 3 graphics,zz-graphics.R,1.0.0.9006,experimental,Phase 3 presentation layer
+AgriCNDBayes,S7 class,Phase 4 bayesian/conformal/CWT,001-classes.R,1.0.0.9008,experimental,Phase 4
+AgriCWT,S7 class,Phase 4 bayesian/conformal/CWT,001-classes.R,1.0.0.9008,experimental,Phase 4
+AgriSPASelection,S7 class,Phase 4 bayesian/conformal/CWT,001-classes.R,1.0.0.9008,experimental,Phase 4
+aps_cnd_basis_sbp,function,Phase 4 bayesian/conformal/CWT,zz-phase4.R,1.0.0.9008,experimental,Phase 4
+aps_composition_outliers,function,Phase 4 bayesian/conformal/CWT,zz-phase4.R,1.0.0.9008,experimental,Phase 4
+aps_cnd_bayes,function,Phase 4 bayesian/conformal/CWT,zz-phase4.R,1.0.0.9008,experimental,Phase 4
+aps_cnd_bayes_sensitivity,function,Phase 4 bayesian/conformal/CWT,zz-phase4.R,1.0.0.9008,experimental,Phase 4
+aps_cnd_bayes_prior_predictive,function,Phase 4 bayesian/conformal/CWT,zz-phase4.R,1.0.0.9008,experimental,Phase 4
+aps_cnd_bayes_brms,function,Phase 4 bayesian/conformal/CWT,zz-phase4.R,1.0.0.9008,experimental,Phase 4
+aps_conformal_audit,function,Phase 4 bayesian/conformal/CWT,zz-phase4.R,1.0.0.9008,experimental,Phase 4
+aps_conformal_coverage,function,Phase 4 bayesian/conformal/CWT,zz-phase4.R,1.0.0.9008,experimental,Phase 4
+aps_cwt,function,Phase 4 bayesian/conformal/CWT,zz-phase4.R,1.0.0.9008,experimental,Phase 4
+aps_wavelet_select_spa,function,Phase 4 bayesian/conformal/CWT,zz-phase4.R,1.0.0.9008,experimental,Phase 4
+aps_cwt_spa_cv,function,Phase 4 bayesian/conformal/CWT,zz-phase4.R,1.0.0.9008,experimental,Phase 4

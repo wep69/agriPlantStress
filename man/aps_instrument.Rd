@@ -17,4 +17,9 @@ aps_instrument(type, manufacturer = "", model = "", serial = "",
 \item{profile}{Optional profile override.}
 }
 \value{An \code{AgriInstrument}.}
+\examples{
+inst <- aps_instrument("pam_fluorometer", manufacturer = "demo",
+                       model = "PAM-1", profile = "generic_pam")
+inst@profile
+}
 \keyword{methods}

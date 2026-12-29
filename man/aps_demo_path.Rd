@@ -22,4 +22,9 @@ aps_demo_path(name = c("integrated", "ojip", "ojip_summary", "ojip_golden",
 \item{name}{Asset family.}
 }
 \value{A file or directory path.}
+\examples{
+p <- aps_demo_path("integrated")
+basename(p)
+file.exists(p)
+}
 \keyword{methods}

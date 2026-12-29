@@ -96,12 +96,27 @@ aps_read_flir <- function(path,metadata=NULL,mask=NULL,instrument=NULL,
       "Raw/proprietary FLIR radiometric image decoding is not implemented.",
       "i"="Export a radiometric temperature matrix or use a validated external decoder."
     ))
+  dots <- list(...)
+  if (is.null(dots$header)) {
+    # A headerless temperature matrix must not lose its first row: if every
+    # token on the first line is numeric, there is no header.
+    first <- tryCatch({
+      con <- if (grepl("\\.gz$",low)) gzfile(path) else file(path)
+      on.exit(close(con),add=TRUE); readLines(con,n=1L,warn=FALSE)
+    },error=function(e) character())
+    if (length(first)) {
+      toks <- trimws(strsplit(first, "[,;\t ]+")[[1]])
+      toks <- toks[nzchar(toks)]
+      if (length(toks) && all(!is.na(suppressWarnings(as.numeric(toks)))))
+        dots$header <- FALSE
+    }
+  }
   if (grepl("\\.csv\\.gz$",low)) {
-    d <- utils::read.csv(gzfile(path),check.names=FALSE,...)
+    d <- do.call(utils::read.csv,c(list(gzfile(path),check.names=FALSE),dots))
   } else {
     ext <- tolower(tools::file_ext(path))
-    d <- if (ext=="csv") utils::read.csv(path,check.names=FALSE,...)
-    else if (ext%in%c("tsv","txt")) utils::read.delim(path,check.names=FALSE,...)
+    d <- if (ext=="csv") do.call(utils::read.csv,c(list(path,check.names=FALSE),dots))
+    else if (ext%in%c("tsv","txt")) do.call(utils::read.delim,c(list(path,check.names=FALSE),dots))
     else if (ext=="rds") readRDS(path)
     else cli::cli_abort("Unsupported thermal export extension {.val {ext}}.")
   }

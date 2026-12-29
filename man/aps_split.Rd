@@ -12,7 +12,7 @@ aps_split(x, method = c("group","random","spatial","time","external"),
   seed = 123)
 aps_split_data(x, set = c("train","calibration","test"))
 aps_leakage_check(x, id_cols = NULL)
-aps_folds(data, v = 5, id_cols = NULL, time_col = NULL, seed = 123)
+aps_folds(data, v = 5, id_cols = NULL, time_col = NULL, seed = 123, embargo = 0L)
 }
 \arguments{
 \item{x}{Data/split object.}
@@ -29,7 +29,16 @@ aps_folds(data, v = 5, id_cols = NULL, time_col = NULL, seed = 123)
 \item{set}{Requested set.}
 \item{data}{Data frame.}
 \item{v}{Number of folds.}
+\item{embargo}{Unique-time periods after each temporal validation block marked fold 0 (excluded).}
 }
 \value{AgriSplit or data frame.}
-\details{Biological grouping IDs should be used whenever rows are repeated measures, spectra, pixels or technical replicates.}
+\details{Temporal folds are contiguous blocks over unique times. External labels are case-insensitive; unknown labels and empty sets error. Biological grouping IDs should be used whenever rows are repeated measures, spectra, pixels or technical replicates.}
+\examples{
+set.seed(1)
+d <- data.frame(id = rep(1:20, each = 2), y = rnorm(40), x = rnorm(40))
+s <- aps_split(d, method = "group", id_cols = "id", seed = 1)
+head(aps_split_data(s, "train"))
+aps_leakage_check(s)
+head(aps_folds(d, v = 4, id_cols = "id", seed = 1))
+}
 \keyword{methods}

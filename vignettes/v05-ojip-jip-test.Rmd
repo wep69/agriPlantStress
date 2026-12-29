@@ -336,7 +336,10 @@ replication.
 JIP-test quantities. It is therefore used as an optional differential-test
 backend rather than made a mandatory dependency.
 
-```{r eval=FALSE}
+
+> Executed only when the optional `fluorojip` backend is installed.
+
+```{r eval=requireNamespace("fluorojip",quietly=TRUE)}
 aps_compare_fluorojip(jip,tolerance=1e-7)
 ```
 

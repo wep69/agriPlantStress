@@ -52,7 +52,7 @@ site_id
 
 # Spatial and temporal validation
 
-```{r eval=FALSE}
+```{r}
 spatial <- aps_split(
  d,method="spatial",
  x_col="x_m",y_col="y_m"
@@ -124,7 +124,10 @@ The binary GLM is a reference classifier, not the final scientific model.
 
 Tree/boosting engines can be tuned while keeping groups together:
 
-```{r eval=FALSE}
+
+> Executed only when the optional `ranger` engine is installed.
+
+```{r eval=requireNamespace("ranger",quietly=TRUE)}
 grid <- expand.grid(
  num.trees=c(300,600),
  mtry=c(2,4),
@@ -193,7 +196,7 @@ detail.
 
 The strongest claim requires new domains:
 
-```{r eval=FALSE}
+```{r}
 external <- aps_split(
  d,
  method="external",

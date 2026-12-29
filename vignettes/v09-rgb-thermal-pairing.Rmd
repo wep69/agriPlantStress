@@ -23,9 +23,15 @@ Version 0.5.0 therefore uses transparent indices and threshold rules as
 
 # Read a paired synthetic scene
 
-```{r eval=FALSE}
+```{r}
 idx <- aps_demo_data("thermal_rgb_index")
 root <- aps_demo_path("thermal_rgb")
+idx
+```
+
+> The next chunk is executed only when the optional `png` package is installed.
+
+```{r eval=requireNamespace("png",quietly=TRUE)}
 rgb <- aps_read_rgb(file.path(root,idx$rgb_file[1]))
 ```
 
@@ -52,7 +58,7 @@ VARI=\frac{G-R}{G+R-B}
 NGRDI=\frac{G-R}{G+R}.
 \]
 
-```{r eval=FALSE}
+```{r eval=requireNamespace("png",quietly=TRUE)}
 z <- aps_rgb_indices(rgb)
 ```
 
@@ -61,7 +67,7 @@ spectral vegetation indices equivalent to NIR-based NDVI.
 
 # Segmentation
 
-```{r eval=FALSE}
+```{r eval=requireNamespace("png",quietly=TRUE)}
 mask <- aps_rgb_segment(rgb,method="ExG",threshold=.05)
 rgb@mask <- mask
 aps_rgb_traits(rgb)
@@ -74,7 +80,7 @@ physiological/nutritional evidence is available.
 
 # RGB QC
 
-```{r eval=FALSE}
+```{r eval=requireNamespace("png",quietly=TRUE)}
 aps_rgb_qc(rgb)
 ```
 
@@ -86,7 +92,7 @@ targets and model cards will remain explicit.
 
 When two rasters are already geometrically aligned and have equal dimensions:
 
-```{r eval=FALSE}
+```{r}
 T <- as.matrix(read.csv(gzfile(file.path(root,idx$thermal_file[1])),
                         check.names=FALSE))
 M <- as.matrix(read.csv(gzfile(file.path(root,idx$mask_file[1])),
@@ -98,12 +104,18 @@ th <- aps_thermal(T,mask=M,
                   relative_humidity_pct=idx$relative_humidity_pct[1],
                   distance_m=idx$distance_m[1])
 
+th
+```
+
+> The pairing chunk is executed only when the optional `png` package is installed, because it needs the RGB object read above.
+
+```{r eval=requireNamespace("png",quietly=TRUE)}
 pair <- aps_coregister(th,rgb,method="identity")
 ```
 
 For external manual registration, a 3 x 3 transform can be stored:
 
-```{r eval=FALSE}
+```{r eval=requireNamespace("png",quietly=TRUE)}
 H <- diag(3)
 pair2 <- aps_coregister(th,rgb,method="manual",transform=H,
                         note="Transform estimated externally from control points")

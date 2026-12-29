@@ -40,9 +40,13 @@ Relative detail energies and wavelet entropy are also returned.
 
 The same feature contract applies to OJIP traces and longitudinal sensor data:
 
-```{r eval=FALSE}
-wo <- aps_wave_ojip(ojip,signal="Ft",group="trace_id",time="time_s")
-wt <- aps_wave_time(data,value="SPAD",time="day",group="plant_id")
+```{r}
+ojip <- aps_demo_data("ojip")
+wo <- aps_wave_ojip(ojip,signal="fluorescence_a.u.",group="sample_id",time="time_us")
+head(wo@features)
+ew_demo <- aps_demo_data("early_warning")
+wt <- aps_wave_time(ew_demo,value="SPAD",time="day",group="treatment")
+head(wt@features)
 ```
 
 This does not replace the physiologically defined OJIP/JIP parameters from
@@ -108,7 +112,7 @@ aps_stress_fingerprint_distance(fp)
 A severity score is only produced when the researcher supplies the expected
 stress direction and feature weights:
 
-```{r eval=FALSE}
+```{r}
 sev <- aps_stress_severity(
  z,
  features=c("SPAD","FvFm","A","Tleaf"),

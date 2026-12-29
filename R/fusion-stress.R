@@ -11,30 +11,41 @@
 #' Align and fuse multiple sensor blocks by biological identifiers
 #' @export
 aps_sensor_fusion <- function(blocks,by,method=c("early","block_scaled"),
-                              scaling=c("zscore","center","none"),require_complete=TRUE) {
+                              scaling=c("zscore","center","none"),require_complete=TRUE,
+                              exclude=NULL) {
   method<-match.arg(method);scaling<-match.arg(scaling)
   if(!is.list(blocks)||length(blocks)<2L||is.null(names(blocks)))cli::cli_abort("{.arg blocks} must be a named list of at least two data frames.")
   by<-as.character(by);proc<-list();weights<-list();map<-list();k<-0L
   for(nm in names(blocks)){
     d<-blocks[[nm]];if(!is.data.frame(d))cli::cli_abort("Every fusion block must be a data.frame.");.aps_has_cols(d,by)
     if(!.aps_is_unique_key(d,by))cli::cli_abort("Fusion key is not unique in block {.val {nm}}.")
-    feats<-.aps_numeric_features(d,by);if(!length(feats))cli::cli_abort("Block {.val {nm}} has no numeric features.")
+    feats<-setdiff(.aps_numeric_features(d,by),exclude)
+    if(!length(feats))cli::cli_abort("Block {.val {nm}} has no numeric features (after {.arg exclude}).")
     m<-as.matrix(d[feats]);sc<-.aps_scale_block(m,if(method=="early")"none" else scaling)
     if(method=="block_scaled"){fro<-sqrt(sum(sc$x^2,na.rm=TRUE));w<-if(is.finite(fro)&&fro>0)1/fro else 1;sc$x<-sc$x*w}else w<-1
     z<-d[by];for(j in seq_along(feats)){new<-paste0(nm,"__",feats[j]);z[[new]]<-sc$x[,j];k<-k+1L;map[[k]]<-data.frame(block=nm,source_feature=feats[j],fused_feature=new,stringsAsFactors=FALSE)}
     proc[[nm]]<-z;weights[[nm]]<-list(center=sc$center,scale=sc$scale,block_weight=w,features=feats)
   }
+  if(require_complete) {
+    keysets<-lapply(blocks,function(d).aps_comp_key(d,by))
+    ref<-keysets[[1]]
+    for(nm in names(keysets)) {
+      if(!setequal(keysets[[nm]],ref))
+        cli::cli_abort(c("Fusion keys differ between blocks (block {.val {nm}}).",
+                         "i"="require_complete=TRUE requires identical keys in every block; align explicitly or set require_complete=FALSE."))
+    }
+  }
   out<-proc[[1]]
   for(i in 2:length(proc))out<-merge(out,proc[[i]],by=by,all=!require_complete,sort=FALSE)
   if(require_complete && anyNA(out))cli::cli_abort("Aligned fusion contains missing values; set require_complete=FALSE or repair upstream.")
-  AgriSensorFusion(data=out,block_map=do.call(rbind,map),by=by,method=method,scaling=scaling,weights=weights,
+  AgriSensorFusion(data=out,block_map=do.call(rbind,map),by=by,method=method,scaling=if(method=="early")"none" else scaling,weights=weights,
     metadata=list(created_at=.aps_timestamp(),n_blocks=length(blocks),warning="Rows are biological keys; pixels, bands and repeated readings must be summarized or modeled before fusion."))
 }
 
 #' Alias for block-scaled multi-block fusion
 #' @export
-aps_multiblock <- function(blocks,by,scaling=c("zscore","center","none"),require_complete=TRUE) {
-  aps_sensor_fusion(blocks,by=by,method="block_scaled",scaling=match.arg(scaling),require_complete=require_complete)
+aps_multiblock <- function(blocks,by,scaling=c("zscore","center","none"),require_complete=TRUE,exclude=NULL) {
+  aps_sensor_fusion(blocks,by=by,method="block_scaled",scaling=match.arg(scaling),require_complete=require_complete,exclude=exclude)
 }
 
 #' Construct multistress combination labels from logical stress indicators

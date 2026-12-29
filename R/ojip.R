@@ -14,15 +14,26 @@
   sum(diff(x)*(head(y,-1L)+tail(y,-1L))/2)
 }
 
-.aps_interp_nearest <- function(t,f,target,method=c("nearest","linear_log")) {
+.aps_interp_nearest <- function(t,f,target,method=c("nearest","linear_log"),
+                                max_log10_distance=0.5) {
   method <- match.arg(method)
+  if (length(max_log10_distance)!=1L || !is.finite(max_log10_distance) ||
+      max_log10_distance<0)
+    cli::cli_abort("{.arg max_log10_distance} must be a non-negative scalar.")
   ok <- is.finite(t)&is.finite(f)&t>0
   t<-t[ok]; f<-f[ok]
-  if (!length(t)) return(NA_real_)
+  if (!length(t)) return(list(value=NA_real_, time_used_us=NA_real_))
   ord<-order(t); t<-t[ord]; f<-f[ord]
-  if (method=="nearest") return(f[which.min(abs(log(t)-log(target)))])
-  if (target<min(t) || target>max(t)) return(NA_real_)
-  as.numeric(stats::approx(log(t),f,xout=log(target),ties="ordered")$y)
+  if (method=="nearest") {
+    i<-which.min(abs(log10(t)-log10(target)))
+    if (abs(log10(t[i])-log10(target))>max_log10_distance)
+      return(list(value=NA_real_, time_used_us=NA_real_))
+    return(list(value=f[i], time_used_us=t[i]))
+  }
+  if (target<min(t) || target>max(t))
+    return(list(value=NA_real_, time_used_us=NA_real_))
+  list(value=as.numeric(stats::approx(log(t),f,xout=log(target),ties="ordered")$y),
+       time_used_us=target)
 }
 
 .aps_trace_hash <- function(d,id,time,fluorescence) {
@@ -121,12 +132,18 @@ aps_ojip <- function(x, time="time_us", fluorescence="fluorescence",
 #' @param area Calculate complementary area between the transient and Fm up to P.
 #' @return A summary data frame with one row per trace.
 #' @export
-aps_ojip_steps <- function(x,O_us=20,K_us=300,J_us=2000,I_us=30000,
+aps_ojip_steps <- function(x,O_us=NULL,K_us=NULL,J_us=NULL,I_us=NULL,
                            P="maximum",
                            method=c("nearest","linear_log"),
-                           area=TRUE) {
+                           area=TRUE,max_log10_distance=0.5) {
   S7::check_is_S7(x,AgriOJIP,arg="x")
   method <- match.arg(method)
+  sd0 <- x@step_definition
+  if (is.null(O_us)) O_us <- if (!is.null(sd0$O_us)) sd0$O_us else 20
+  if (is.null(K_us)) K_us <- if (!is.null(sd0$K_us)) sd0$K_us else 300
+  if (is.null(J_us)) J_us <- if (!is.null(sd0$J_us)) sd0$J_us else 2000
+  if (is.null(I_us)) I_us <- if (!is.null(sd0$I_us)) sd0$I_us else 30000
+  if (is.null(P) || (length(P)==1L && is.na(P))) P <- "maximum"
   d<-x@data
   ids<-unique(as.character(d[[x@id]]))
   out<-vector("list",length(ids))
@@ -139,29 +156,35 @@ aps_ojip_steps <- function(x,O_us=20,K_us=300,J_us=2000,I_us=30000,
     ok<-is.finite(t)&is.finite(f)&t>0
     t<-t[ok]; f<-f[ok]
     ord<-order(t); t<-t[ord]; f<-f[ord]
-    Fo<-.aps_interp_nearest(t,f,O_us,method)
-    F300<-.aps_interp_nearest(t,f,K_us,method)
-    Fj<-.aps_interp_nearest(t,f,J_us,method)
-    Fi<-.aps_interp_nearest(t,f,I_us,method)
+    eFo<-.aps_interp_nearest(t,f,O_us,method,max_log10_distance)
+    eF300<-.aps_interp_nearest(t,f,K_us,method,max_log10_distance)
+    eFj<-.aps_interp_nearest(t,f,J_us,method,max_log10_distance)
+    eFi<-.aps_interp_nearest(t,f,I_us,method,max_log10_distance)
+    Fo<-eFo$value; F300<-eF300$value; Fj<-eFj$value; Fi<-eFi$value
     if (is.character(P) && identical(P,"maximum")) {
       if (length(f)) {
         im<-which.max(f); Fm<-f[im]; tFm<-t[im]
       } else {Fm<-NA_real_; tFm<-NA_real_}
     } else {
       pt<-as.numeric(P)
-      Fm<-.aps_interp_nearest(t,f,pt,method)
-      tFm<-pt
+      eFm<-.aps_interp_nearest(t,f,pt,method,max_log10_distance)
+      Fm<-eFm$value
+      tFm<-if (is.finite(Fm)) pt else NA_real_
     }
     ar<-NA_real_
     if (isTRUE(area) && is.finite(Fm) && is.finite(tFm)) {
       keep<-t>=O_us & t<=tFm
-      if (sum(keep)>=2L) ar<-.aps_trapz(t[keep],pmax(Fm-f[keep],0))
+      # Complementary area in ms * fluorescence units (JIP convention),
+      # so Sm is in ms and N is dimensionless on the literature scale.
+      if (sum(keep)>=2L) ar<-.aps_trapz(t[keep]/1000,pmax(Fm-f[keep],0))
     }
     base<-data.frame(
       sample_id=sid,
       Fo=Fo,F300=F300,Fj=Fj,Fi=Fi,Fm=Fm,
-      tFm_us=tFm,Area=ar,
+      tFm_us=tFm,tFm_ms=tFm/1000,Area=ar,Area_unit="ms*fluorescence",
       O_us=O_us,K_us=K_us,J_us=J_us,I_us=I_us,
+      O_time_used_us=eFo$time_used_us,K_time_used_us=eF300$time_used_us,
+      J_time_used_us=eFj$time_used_us,I_time_used_us=eFi$time_used_us,
       extraction_method=method,
       stringsAsFactors=FALSE
     )
@@ -176,13 +199,20 @@ aps_ojip_steps <- function(x,O_us=20,K_us=300,J_us=2000,I_us=30000,
   ans
 }
 
-.aps_jip_from_summary <- function(s) {
+.aps_jip_from_summary <- function(s, area_unit=c("ms","us")) {
+  area_unit<-match.arg(area_unit)
   req<-c("Fo","Fm","Fj","Fi")
   .aps_has_cols(s,req,"summary")
   Fo<-as.numeric(s$Fo); Fm<-as.numeric(s$Fm)
   Fj<-as.numeric(s$Fj); Fi<-as.numeric(s$Fi)
   F300<-if("F300"%in%names(s))as.numeric(s$F300) else rep(NA_real_,nrow(s))
   Area<-if("Area"%in%names(s))as.numeric(s$Area) else rep(NA_real_,nrow(s))
+  if ("Area_unit" %in% names(s)) {
+    au <- unique(as.character(s$Area_unit)); au <- au[!is.na(au)]
+    if (length(au)==1L && grepl("^us", au)) area_unit <- "us"
+    if (length(au)==1L && grepl("^ms", au)) area_unit <- "ms"
+  }
+  if (identical(area_unit,"us")) Area <- Area/1000  # to ms*fluorescence
   Fv<-Fm-Fo
   valid_fv<-is.finite(Fv)&Fv>0
   Vj<-Vi<-phiPo<-psiEo<-phiEo<-deltaRo<-phiRo<-rep(NA_real_,nrow(s))
@@ -194,18 +224,29 @@ aps_ojip_steps <- function(x,O_us=20,K_us=300,J_us=2000,I_us=30000,
   okd<-is.finite(Vj)&is.finite(Vi)&abs(1-Vj)>sqrt(.Machine$double.eps)
   deltaRo[okd]<-(1-Vi[okd])/(1-Vj[okd])
   phiRo<-phiEo*deltaRo
+  phiRo[!(is.finite(deltaRo)&deltaRo>0&deltaRo<1)]<-NA_real_
 
+  # Mo = (dV/dt) at O, per ms. The classic factor 4 assumes Fo at 50 us
+  # and K at 300 us (delta = 0.25 ms); when the summary carries the actual
+  # O/K target times, derive the factor from them instead.
+  mo_factor<-rep(4,nrow(s))
+  if (all(c("O_us","K_us") %in% names(s))) {
+    dt_ms<-(as.numeric(s$K_us)-as.numeric(s$O_us))/1000
+    okdt<-is.finite(dt_ms)&dt_ms>0
+    mo_factor[okdt]<-1/dt_ms[okdt]
+  }
   M0<-rep(NA_real_,nrow(s))
   okm<-valid_fv&is.finite(F300)
-  M0[okm]<-4*(F300[okm]-Fo[okm])/Fv[okm]
+  M0[okm]<-mo_factor[okm]*(F300[okm]-Fo[okm])/Fv[okm]
 
   TR0_RC<-ET0_RC<-ABS_RC<-DI0_RC<-RE0_RC<-RC_ABS<-rep(NA_real_,nrow(s))
-  okrc<-is.finite(M0)&is.finite(Vj)&Vj!=0&is.finite(phiPo)&phiPo!=0
+  okrc<-is.finite(M0)&M0>0&is.finite(Vj)&Vj>0&Vj<1&is.finite(phiPo)&phiPo>0&phiPo<1
   TR0_RC[okrc]<-M0[okrc]/Vj[okrc]
   ABS_RC[okrc]<-TR0_RC[okrc]/phiPo[okrc]
   ET0_RC[okrc]<-TR0_RC[okrc]*psiEo[okrc]
   DI0_RC[okrc]<-ABS_RC[okrc]-TR0_RC[okrc]
-  RE0_RC[okrc]<-ET0_RC[okrc]*deltaRo[okrc]
+  okre<-okrc&is.finite(deltaRo)&deltaRo>0&deltaRo<1
+  RE0_RC[okre]<-ET0_RC[okre]*deltaRo[okre]
   RC_ABS[okrc]<-1/ABS_RC[okrc]
 
   PIabs<-rep(NA_real_,nrow(s))
@@ -221,7 +262,7 @@ aps_ojip_steps <- function(x,O_us=20,K_us=300,J_us=2000,I_us=30000,
   Sm<-N<-rep(NA_real_,nrow(s))
   oka<-is.finite(Area)&valid_fv
   Sm[oka]<-Area[oka]/Fv[oka]
-  okn<-oka&is.finite(M0)&is.finite(Vj)&Vj!=0
+  okn<-oka&is.finite(M0)&M0>0&is.finite(Vj)&Vj>0&Vj<1
   N[okn]<-Sm[okn]*M0[okn]/Vj[okn]
 
   Vk_Vj<-rep(NA_real_,nrow(s))
@@ -247,8 +288,15 @@ aps_ojip_steps <- function(x,O_us=20,K_us=300,J_us=2000,I_us=30000,
     PI_abs=PIabs,
     PI_total=PItotal,
     Sm=Sm,
+    Sm_unit="ms",
     N=N,
     Vk_Vj=Vk_Vj,
+    W_K=Vk_Vj,
+    V_K=ifelse(valid_fv&is.finite(F300),(F300-Fo)/Fv,NA_real_),
+    phi_Do=1-phiPo,
+    Mo_factor=mo_factor,
+    Fv_Fm_outside_0_1=is.finite(phiPo)&(phiPo<0|phiPo>1),
+    jip_valid=valid_fv&is.finite(phiPo)&phiPo>=0&phiPo<=1,
     stringsAsFactors=FALSE
   )
 }
@@ -262,7 +310,8 @@ aps_ojip_steps <- function(x,O_us=20,K_us=300,J_us=2000,I_us=30000,
 #' @param ... Passed to `aps_ojip_steps()`.
 #' @return An `AgriJIP`.
 #' @export
-aps_jip <- function(x,method=c("strasser2004"),extraction=c("nearest","linear_log"),...) {
+aps_jip <- function(x,method=c("strasser2004"),extraction=c("nearest","linear_log"),area_unit=c("ms","us"),...) {
+  area_unit<-match.arg(area_unit)
   method<-match.arg(method)
   extraction<-match.arg(extraction)
   if (S7::S7_inherits(x,AgriOJIP)) {
@@ -275,15 +324,16 @@ aps_jip <- function(x,method=c("strasser2004"),extraction=c("nearest","linear_lo
     )
   } else if (is.data.frame(x)) {
     s<-x
-    source_hash<-.aps_trace_hash(
-      data.frame(id=seq_len(nrow(s)),time=seq_len(nrow(s)),f=s$Fo),
-      "id","time","f"
-    )
+    tf<-tempfile();on.exit(unlink(tf),add=TRUE)
+    writeBin(serialize(s,NULL,version=2),tf)
+    source_hash<-unname(tools::md5sum(tf))
     stepdef<-list(input="summary")
   } else {
     cli::cli_abort("{.arg x} must be an AgriOJIP or summary data.frame.")
   }
-  pars<-.aps_jip_from_summary(s)
+  pars<-.aps_jip_from_summary(s,area_unit=area_unit)
+  if (any(pars$Fv_Fm_outside_0_1))
+    cli::cli_warn("Fv/Fm outside [0, 1] for {sum(pars$Fv_Fm_outside_0_1)} row(s); check Fo/Fm ordering and coverage (see jip_valid).")
   idcols<-intersect(c("sample_id","treatment"),names(s))
   pars<-cbind(s[idcols],pars)
   AgriJIP(
@@ -298,6 +348,7 @@ aps_jip <- function(x,method=c("strasser2004"),extraction=c("nearest","linear_lo
         "Strasser, Tsimilli-Michael & Srivastava (2004)",
         "Stirbet & Govindjee (2011)"
       ),
+      area_unit="ms*fluorescence (Sm in ms; summary Area in us must use area_unit='us')",
       missing_rule=paste(
         "Mo, RC-based fluxes, N and PI_abs are not guessed when",
         "F300/K information required by their formulas is unavailable."
@@ -385,10 +436,15 @@ aps_ojip_qc <- function(x,require_k=TRUE,require_i=TRUE,
     flags$time_not_strictly_increasing[i]<-length(tt)>1L && any(diff(tt)<=0)
     tr<-range(tt[tt>0],na.rm=TRUE)
     if (!all(is.finite(tr))) tr<-c(Inf,-Inf)
-    flags$insufficient_O_coverage[i]<-tr[1]>20
-    flags$insufficient_K_coverage[i]<-isTRUE(require_k) && (tr[1]>300 || tr[2]<300)
-    flags$insufficient_J_coverage[i]<-tr[1]>2000 || tr[2]<2000
-    flags$insufficient_I_coverage[i]<-isTRUE(require_i) && (tr[1]>30000 || tr[2]<30000)
+    sd0<-x@step_definition
+    o_us<-if(!is.null(sd0$O_us))sd0$O_us else 20
+    k_us<-if(!is.null(sd0$K_us))sd0$K_us else 300
+    j_us<-if(!is.null(sd0$J_us))sd0$J_us else 2000
+    i_us<-if(!is.null(sd0$I_us))sd0$I_us else 30000
+    flags$insufficient_O_coverage[i]<-tr[1]>o_us*10^0.5
+    flags$insufficient_K_coverage[i]<-isTRUE(require_k) && (tr[1]>k_us*10^0.5 || tr[2]<k_us/10^0.5)
+    flags$insufficient_J_coverage[i]<-tr[1]>j_us*10^0.5 || tr[2]<j_us/10^0.5
+    flags$insufficient_I_coverage[i]<-isTRUE(require_i) && (tr[1]>i_us*10^0.5 || tr[2]<i_us/10^0.5)
     r<-st[st$sample_id==sid,,drop=FALSE]
     if (nrow(r)) {
       flags$Fm_not_above_Fo[i]<-is.finite(r$Fm)&is.finite(r$Fo)&r$Fm<=r$Fo
@@ -522,7 +578,9 @@ aps_compare_fluorojip <- function(x,tolerance=1e-6) {
     ABS_RC=c("ABS_RC","ABS.RC"),
     TRo_RC=c("TRo_RC","TR0_RC","TRo.RC"),
     ETo_RC=c("ETo_RC","ET0_RC","ETo.RC"),
-    DIo_RC=c("DIo_RC","DI0_RC","DIo.RC")
+    DIo_RC=c("DIo_RC","DI0_RC","DIo.RC"),
+    Sm=c("Sm","S_m"),
+    N=c("N","N_turnover")
   )
   rows<-list(); krow<-0L
   for (nm in names(aliases)) {
@@ -544,10 +602,12 @@ aps_compare_fluorojip <- function(x,tolerance=1e-6) {
     )
   }
   tab<-if(length(rows))do.call(rbind,rows) else data.frame()
+  compared<-nrow(tab)>0 && any(tab$n_compared>0)
   bad<-nrow(tab)>0 && any(tab$within_tolerance %in% FALSE,na.rm=TRUE)
   .aps_new_validation(
-    valid=!bad,
-    issues=if(bad)"At least one overlapping fluorojip parameter exceeded tolerance." else character(),
+    valid=compared && !bad,
+    issues=c(if(bad)"At least one overlapping fluorojip parameter exceeded tolerance.",
+             if(!compared)"No fluorojip parameter could actually be compared (no overlapping finite values)."),
     warnings=if(!nrow(tab))"No overlapping parameter names were found for comparison." else character(),
     context=tab
   )

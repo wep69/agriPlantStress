@@ -91,8 +91,14 @@ aps_read_envi <- function(hdr,data_file=NULL,mask=NULL,instrument=NULL,protocol=
     hit<-candidates[file.exists(candidates)];if(!length(hit))cli::cli_abort("Could not locate ENVI binary data file.");data_file<-hit[1]
   }
   if(!file.exists(data_file))cli::cli_abort("ENVI data file does not exist.")
-  spec<-switch(as.character(dtype),"4"=list(what="numeric",size=4,signed=TRUE),"5"=list(what="numeric",size=8,signed=TRUE),"12"=list(what="integer",size=2,signed=FALSE),NULL)
-  if(is.null(spec))cli::cli_abort("Version 0.8.0 supports ENVI data types 4, 5 and 12 only.")
+  spec<-switch(as.character(dtype),
+    "1"=list(what="integer",size=1,signed=FALSE),
+    "2"=list(what="integer",size=2,signed=TRUE),
+    "3"=list(what="integer",size=4,signed=TRUE),
+    "4"=list(what="numeric",size=4,signed=TRUE),
+    "5"=list(what="numeric",size=8,signed=TRUE),
+    "12"=list(what="integer",size=2,signed=FALSE),NULL)
+  if(is.null(spec))cli::cli_abort("Unsupported ENVI data type {.val {dtype}} (supported: 1, 2, 3, 4, 5, 12).")
   con<-file(data_file,"rb");on.exit(close(con),add=TRUE);if(is.finite(offset)&&offset>0)seek(con,where=offset,origin="start")
   v<-readBin(con,what=spec$what,n=samples*lines*bands,size=spec$size,signed=spec$signed,endian=if(bo==1)"big" else "little")
   if(length(v)!=samples*lines*bands)cli::cli_abort("ENVI binary file ended before expected cube size.")
@@ -101,6 +107,15 @@ aps_read_envi <- function(hdr,data_file=NULL,mask=NULL,instrument=NULL,protocol=
     bip=aperm(array(v,dim=c(bands,samples,lines)),c(3,2,1)),
     bsq=aperm(array(v,dim=c(samples,lines,bands)),c(2,1,3)),
     cli::cli_abort("Unsupported ENVI interleave {.val {interleave}}."))
+  # Reflectance scale factor and wavelength units are part of the contract:
+  # DN / scale factor, and micrometres converted to nm.
+  scale_factor<-suppressWarnings(as.numeric(.aps_envi_value(txt,"reflectance scale factor")))
+  if(length(scale_factor)==1L&&is.finite(scale_factor)&&scale_factor>0&&scale_factor!=1)
+    cube<-cube/scale_factor
+  wl_units<-tolower(trimws(.aps_envi_value(txt,"wavelength units") %||% ""))
+  if(grepl("micro|um|\u00b5m",wl_units)) wl<-wl*1000
+  bbl<-suppressWarnings(as.numeric(.aps_envi_list(txt,"bbl")))
+  if(length(bbl)==bands&&any(bbl==0)) cube[,,bbl==0]<-NA_real_
   if(is.null(instrument))instrument<-aps_instrument("hyperspectral",manufacturer="generic",model="ENVI export",profile="envi_hsi")
   aps_hsi(cube,wl,mask=mask,instrument=instrument,protocol=protocol,
     spatial=list(lines=lines,samples=samples,interleave=interleave),
@@ -130,7 +145,7 @@ aps_spectral_preprocess <- function(x,method=c("snv","msc","center","scale","sgo
     trim<-(length(wl)-ncol(m))/2;if(trim>0)wl<-wl[(1+trim):(length(wl)-trim)]
   }
   AgriSpectrum(spectra=m,wavelengths=as.double(wl),sample_data=x@sample_data,
-    value_type=x@value_type,wavelength_unit=x@wavelength_unit,instrument=x@instrument,protocol=x@protocol,
+    value_type=paste0(method,"_",x@value_type),wavelength_unit=x@wavelength_unit,instrument=x@instrument,protocol=x@protocol,
     preprocessing=c(x@preprocessing,list(list(method=method,deriv=deriv,poly_order=poly_order,window=window))),
     provenance=x@provenance,metadata=c(x@metadata,list(last_preprocess=.aps_timestamp())))
 }
@@ -146,11 +161,20 @@ aps_spectral_resample <- function(x,wavelengths) {
     preprocessing=c(x@preprocessing,list(list(method="linear_resample"))),provenance=x@provenance,metadata=x@metadata)
 }
 
-.aps_band_nearest <- function(wl,target,tolerance_nm) {
-  i<-which.min(abs(wl-target));if(abs(wl[i]-target)>tolerance_nm)cli::cli_abort("No wavelength within {tolerance_nm} nm of {target} nm.");i
+.aps_band_values <- function(getplane,wl,target,tolerance_nm) {
+  if(target<min(wl)||target>max(wl))
+    cli::cli_abort("Target wavelength {target} nm is outside the spectral range [{min(wl)}, {max(wl)}] nm.")
+  nearest<-min(abs(wl-target))
+  if(nearest>tolerance_nm)
+    cli::cli_abort("No wavelength within {tolerance_nm} nm of {target} nm (nearest is {round(nearest,2)} nm away).")
+  hit<-match(target,wl)
+  if(!is.na(hit))return(getplane(hit))
+  hi<-which(wl>target)[1]; lo<-hi-1L
+  w<-(target-wl[lo])/(wl[hi]-wl[lo])
+  getplane(lo)*(1-w)+getplane(hi)*w
 }
-.aps_index_formula <- function(getband,name,wl,tol) {
-  b<-function(z)getband(.aps_band_nearest(wl,z,tol))
+.aps_index_formula <- function(getplane,name,wl,tol) {
+  b<-function(z).aps_band_values(getplane,wl,z,tol)
   z<-switch(name,
     NDVI={n<-b(800);r<-b(670);(n-r)/(n+r)},
     NDRE={n<-b(750);re<-b(705);(n-re)/(n+re)},
@@ -161,19 +185,31 @@ aps_spectral_resample <- function(x,wavelengths) {
     cli::cli_abort("Unknown spectral index {.val {name}}."))
   z[!is.finite(z)]<-NA_real_;z
 }
+.aps_index_targets <- list(NDVI=c(800,670),NDRE=c(750,705),PRI=c(531,570),
+                           WBI=c(900,970),PSRI=c(680,500,750),CRI1=c(510,550))
 
 #' Calculate transparent spectral indices
 #' @export
-aps_indices <- function(x,indices=c("NDVI","NDRE","PRI","WBI","PSRI","CRI1"),tolerance_nm=12) {
+aps_indices <- function(x,indices=c("NDVI","NDRE","PRI","WBI","PSRI","CRI1"),
+                        tolerance_nm=12,allow_transformed=FALSE) {
   indices<-unique(as.character(indices))
+  unknown<-setdiff(indices,names(.aps_index_targets))
+  if(length(unknown))cli::cli_abort("Unknown spectral index: {paste(unknown,collapse=', ')}.")
   if(S7::S7_inherits(x,AgriSpectrum)) {
+    if(!identical(x@value_type,"reflectance")&&!isTRUE(allow_transformed))
+      cli::cli_abort(c("Spectral indices require reflectance, but value_type is {.val {x@value_type}}.",
+                       "i"="Indices on SNV/MSC/derivative spectra are not comparable; set allow_transformed=TRUE only for a declared sensitivity check."))
     out<-x@sample_data
     for(nm in indices)out[[nm]]<-.aps_index_formula(function(i)x@spectra[,i],nm,x@wavelengths,tolerance_nm)
+    attr(out,"wavelengths_target_nm")<-.aps_index_targets[indices]
+    attr(out,"band_method")<-"linear interpolation to target wavelength"
     return(out)
   }
   if(S7::S7_inherits(x,AgriHSI)) {
     out<-list()
     for(nm in indices)out[[nm]]<-.aps_index_formula(function(i)x@cube[,,i],nm,x@wavelengths,tolerance_nm)
+    attr(out,"wavelengths_target_nm")<-.aps_index_targets[indices]
+    attr(out,"band_method")<-"linear interpolation to target wavelength"
     return(out)
   }
   cli::cli_abort("{.arg x} must be AgriSpectrum or AgriHSI.")

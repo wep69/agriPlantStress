@@ -37,4 +37,16 @@ aps_multitask(data, stress_outcome, severity_outcome, predictors,
 \item{severity_params}{Severity params.}
 }
 \value{AgriModel, AgriMultiTask, predictions, or evaluation table.}
+\examples{
+set.seed(1)
+d <- data.frame(y = rnorm(40), x = rnorm(40),
+                stress = factor(rep(c("no", "yes"), each = 20)))
+d$y <- 1 + 2 * d$x + rnorm(40, sd = 0.3)
+m <- aps_train(d, "y", "x", task = "regression", engine = "lm")
+head(aps_predict(m, d))
+aps_evaluate(m, d)
+mt <- aps_multitask(d, stress_outcome = "stress", severity_outcome = "y",
+                    predictors = "x")
+mt@shared_predictors
+}
 \keyword{methods}

@@ -22,4 +22,12 @@ aps_ojip(x, time = "time_us", fluorescence = "fluorescence",
 }
 \value{An \code{AgriOJIP}.}
 \details{Original times and fluorescence values are preserved. A canonical microsecond time column is added internally.}
+\examples{
+d <- aps_demo_data("ojip")
+d <- d[d$sample_id == d$sample_id[1], ]
+names(d)[names(d) == "fluorescence_a.u."] <- "fluorescence"
+x <- aps_ojip(d, time = "time_us", fluorescence = "fluorescence",
+              id = "sample_id", treatment = "treatment")
+head(x@data)
+}
 \keyword{methods}

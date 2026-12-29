@@ -30,4 +30,12 @@ aps_read_flir(path, metadata = NULL, mask = NULL, instrument = NULL,
 }
 \value{AgriThermal.}
 \details{Raw proprietary FLIR radiometric JPEG counts are not decoded by this release.}
+\examples{
+x <- aps_thermal(matrix(c(27, 28, 29, 30), 2, 2), emissivity = 0.97,
+                 reflected_temp_C = 26)
+x@temperature
+f <- tempfile(fileext = ".csv")
+writeLines(c("20,21", "22,23"), f)
+aps_read_flir(f)@temperature
+}
 \keyword{methods}

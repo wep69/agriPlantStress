@@ -120,7 +120,7 @@ object.
 
 # CND bootstrap
 
-```{r eval=FALSE}
+```{r}
 bt <- aps_cnd_bootstrap(
  cn,
  small,

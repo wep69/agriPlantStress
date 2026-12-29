@@ -12,4 +12,12 @@ aps_light_response(x, group = NULL, backend = c("internal","photosynthesis"), ..
 \item{...}{Backend arguments.}
 }
 \value{AgriLightResponse.}
+\examples{
+d <- aps_demo_data("light_curve")
+d <- d[d$curve_id == d$curve_id[1], ]
+x <- aps_irga(d, A = "A", gs = "gs", E = "E", Ci = "Ci", Ca = "Ca",
+              Tleaf = "Tleaf", PPFD = "PPFD")
+fit <- aps_light_response(x)
+fit@parameters
+}
 \keyword{methods}

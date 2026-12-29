@@ -25,4 +25,15 @@ aps_coda_zero_replace(x,
 }
 \value{AgriComposition.}
 \details{Zeros are never silently replaced. zCompositions is optional.}
+\examples{
+d <- data.frame(N = c(3, 0), P = c(0.3, 0.25), K = c(2, 1.8))
+comp <- aps_cnd_composition(d, nutrients = c("N", "P", "K"), units = "\%",
+                            zero_method = "multiplicative", delta = 0.01)
+comp@composition
+aps_coda_zero_replace(comp, method = "multiplicative", delta = 0.01)
+## Optional zCompositions backend (Suggests):
+if (requireNamespace("zCompositions", quietly = TRUE)) {
+  aps_coda_zero_replace(comp, method = "zCompositions")
+}
+}
 \keyword{methods}

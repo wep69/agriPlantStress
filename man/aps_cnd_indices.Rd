@@ -19,4 +19,13 @@ aps_cnd_status(x, balanced_band = 0, include_residual = FALSE)
 }
 \value{AgriCND or data frame.}
 \details{CND-r2-all sums squared indices including the residual. Mahalanobis D2 is computed in ilr space.}
+\examples{
+d <- aps_demo_data("cnd_macro")[1:120, ]
+comp <- aps_cnd_composition(d, nutrients = c("N", "P", "K", "Ca", "Mg", "S"), units = "\%")
+norms <- aps_cnd_norms(comp, yield = "yield_t_ha")
+idx <- aps_cnd_indices(comp, norms, id = "sample_id")
+head(idx@indices)
+head(aps_cnd_distance(idx))
+head(aps_cnd_status(idx))
+}
 \keyword{methods}

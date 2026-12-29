@@ -21,4 +21,10 @@ aps_thermal_summary(x, probs = c(.05,.25,.5,.75,.95))
 \item{Tair}{Air/reference temperature.}
 }
 \value{Numeric or data frame.}
+\examples{
+x <- aps_thermal(matrix(c(27, 28, 29, 30), 2, 2))
+aps_leaf_temperature(x)
+aps_delta_t(Tleaf = c(28, 30), Tair = 27)
+aps_thermal_summary(x)
+}
 \keyword{methods}

@@ -36,4 +36,16 @@ aps_salinity_summary(x, response = NULL, group = NULL)
 \item{group}{Grouping columns.}
 }
 \value{AgriSalinity, numeric/factor, aps_qc or data frame.}
+\examples{
+d <- data.frame(EC = c(1, 4, 8), Na = c(0.1, 0.5, 1.0),
+                K = c(2, 1.8, 1.5), Cl = c(0.2, 0.8, 1.6),
+                biomass = c(10, 8, 5),
+                treatment = c("control", "salinity", "salinity"))
+x <- aps_salinity(d, EC = "EC", Na = "Na", K = "K", Cl = "Cl")
+aps_na_k(Na = d$Na, K = d$K)
+aps_salinity_classify(x, breaks = c(0, 2, 6, Inf),
+                      labels = c("low", "moderate", "high"))
+aps_salinity_qc(x)
+aps_salinity_summary(x, response = "biomass", group = "treatment")
+}
 \keyword{methods}

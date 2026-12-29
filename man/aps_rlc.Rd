@@ -17,4 +17,10 @@ aps_rlc(x, PAR = "PAR", ETR = "ETR", group = NULL,
 \item{psii_fraction}{Explicit PSII allocation if ETR is calculated.}
 }
 \value{An \code{AgriLightCurve}.}
+\examples{
+d <- data.frame(PAR = c(0, 100, 200, 400, 800),
+                ETR = c(0, 25, 45, 70, 90))
+fit <- aps_rlc(d, model = "webb")
+fit@fits
+}
 \keyword{methods}

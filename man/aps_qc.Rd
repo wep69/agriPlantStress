@@ -12,4 +12,9 @@ aps_qc(x, rules = NULL, action = c("flag", "error", "repair"), audit = TRUE)
 \item{audit}{Record QC audit metadata.}
 }
 \value{An object of class \code{aps_qc}.}
+\examples{
+f <- tempfile(fileext = ".csv")
+write.csv(data.frame(SPAD = c(30, 35)), f, row.names = FALSE)
+aps_qc(aps_import(f, profile = "generic_spad"))
+}
 \keyword{methods}

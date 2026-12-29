@@ -13,4 +13,8 @@ aps_jip_summary(x, by = "treatment",
 \item{parameters}{Parameters to summarise.}
 }
 \value{A long descriptive data frame.}
+\examples{
+s <- aps_demo_data("ojip_summary")
+aps_jip_summary(aps_jip(s), by = "treatment")
+}
 \keyword{methods}

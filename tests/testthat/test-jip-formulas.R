@@ -26,7 +26,7 @@ test_that("F300-dependent parameters are not guessed", {
 
 test_that("frozen OJIP golden parameters satisfy numerical invariants", {
   g <- aps_demo_data("ojip_golden")
-  s <- g[c("sample_id","treatment","Fo","F300","Fj","Fi","Fm","Area")]
+  s <- g[c("sample_id","treatment","Fo","F300","Fj","Fi","Fm","Area","O_us","K_us","Area_unit")]
   j <- aps_jip(s)
   for (nm in c("Fv","Fv_Fm","Vj","Vi","Mo","psi_Eo","phi_Eo",
                "delta_Ro","phi_Ro","ABS_RC","TRo_RC","ETo_RC",

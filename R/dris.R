@@ -74,6 +74,10 @@ aps_dris_norms <- function(x,nutrients=NULL,yield=NULL,reference=NULL,
     selected<-ratios[c("numerator","denominator")]
     if(any(!selected$numerator%in%nutrients)|any(!selected$denominator%in%nutrients))
       cli::cli_abort("Explicit ratios contain nutrients outside {.arg nutrients}.")
+    if(any(selected$numerator==selected$denominator))
+      cli::cli_abort("Explicit DRIS ratios must not be self-ratios (numerator == denominator).")
+    if(anyDuplicated(paste(selected$numerator,selected$denominator,sep="/")))
+      cli::cli_abort("Explicit DRIS ratios contain duplicates, which would double-count functions.")
     selected$selection_metric<-NA_real_
   } else {
     sel<-list()
@@ -158,7 +162,15 @@ aps_dris_functions <- function(x,norms,id=NULL,
                                k=1) {
   method<-match.arg(method);S7::check_is_S7(norms,AgriDRISNorms,arg="norms")
   d<-.aps_dris_df(x);.aps_has_cols(d,norms@nutrients)
+  # Unit contract: when both sides declare units they must agree.
+  xu<-.aps_dris_units(x,norms@nutrients); nu<-norms@units
+  for(nm in norms@nutrients) {
+    a<-xu[[nm]]; b<-nu[[nm]]
+    if(!is.null(a)&&!is.null(b)&&!is.na(a)&&!is.na(b)&&a!=b)
+      cli::cli_abort("Unit mismatch for {.val {nm}}: diagnostic data use {.val {a}} but DRIS norms use {.val {b}}.")
+  }
   ids<-if(is.null(id))seq_len(nrow(d)) else {.aps_has_cols(d,id);d[[id]]}
+  if(!is.null(id)).aps_check_unique_ids(ids)
   out<-list();kk<-0L
   for(i in seq_len(nrow(d))) {
     for(j in seq_len(nrow(norms@norms))) {
@@ -285,13 +297,24 @@ aps_dris_status <- function(x,balanced_band=0) {
 #' @param B Bootstrap replicates.
 #' @param conf Confidence level.
 #' @param seed Random seed.
+#' @param cluster Optional column name in the reference data identifying
+#'   clusters (plots/blocks/plants) resampled whole; default resamples
+#'   rows i.i.d. (historical behaviour).
+#' @param strata Optional column name in the reference data; resampling
+#'   is performed within strata (clusters must be nested in strata).
+#' @param interval_method Interval method: percentile (default), basic
+#'   or BCa (jackknife over the declared resampling units, with a
+#'   declared percentile fallback when not estimable).
 #' @return AgriDRISBootstrap.
 #' @export
 aps_dris_bootstrap <- function(norms,newdata,id=NULL,
                                method=c("jones","beaufils","elwali_gascho"),
-                               B=200L,conf=.95,seed=123) {
+                               B=200L,conf=.95,seed=123,
+                               cluster=NULL,strata=NULL,
+                               interval_method=c("percentile","basic","bca")) {
   S7::check_is_S7(norms,AgriDRISNorms,arg="norms");method<-match.arg(method)
-  B<-as.integer(B)
+  interval_method<-match.arg(interval_method)
+  B<-as.integer(B);.aps_check_conf(conf)
   if(B<2L)cli::cli_abort("{.arg B} must be at least 2.")
   refdata<-norms@reference_data[norms@reference_mask,,drop=FALSE]
   if(nrow(refdata)<3L)cli::cli_abort("Reference population too small for bootstrap.")
@@ -302,29 +325,58 @@ aps_dris_bootstrap <- function(norms,newdata,id=NULL,
     if(is.null(oldseed)){if(exists(".Random.seed",envir=.GlobalEnv,inherits=FALSE))rm(".Random.seed",envir=.GlobalEnv)}
     else assign(".Random.seed",oldseed,envir=.GlobalEnv)
   },add=TRUE)
-  set.seed(seed)
-  all<-list()
-  for(b in seq_len(B)) {
-    ii<-sample.int(nrow(refdata),replace=TRUE)
+  if(!is.null(cluster)) .aps_has_cols(refdata,cluster)
+  if(!is.null(strata)) .aps_has_cols(refdata,strata)
+  design<-.aps_boot_design(nrow(refdata),
+    cluster=if(is.null(cluster))NULL else refdata[[cluster]],
+    strata=if(is.null(strata))NULL else refdata[[strata]],
+    cluster_name=cluster,strata_name=strata)
+  replicate_idx<-function(ii){
     nb<-aps_dris_norms(
       refdata[ii,,drop=FALSE],nutrients=norms@nutrients,
       reference=rep(TRUE,length(ii)),ratio_selection="explicit",
       ratios=norms@norms[c("numerator","denominator")],
       min_reference=3L
     )
-    db<-aps_dris(nd,nb,id=id,method=method)
-    z<-db@indices;z$bootstrap<-b;all[[b]]<-z
+    aps_dris(nd,nb,id=id,method=method)@indices
   }
+  point<-aps_dris(nd,norms,id=id,method=method)@indices
+  set.seed(seed)
+  all<-list();n_failed<-0L
+  for(b in seq_len(B)) {
+    z<-tryCatch(replicate_idx(.aps_boot_draw(design)),
+                error=function(e)NULL)
+    if(is.null(z)){n_failed<-n_failed+1L;next}
+    z$bootstrap<-b;all[[length(all)+1L]]<-z
+  }
+  if(!length(all))cli::cli_abort("All bootstrap replicates failed.")
+  if(n_failed)cli::cli_warn(paste0(n_failed," of ",B,
+    " bootstrap replicates failed and were excluded; see B_failed."))
   boot<-do.call(rbind,all);rownames(boot)<-NULL
-  alpha<-(1-conf)/2
+  jack<-NULL
+  if(interval_method=="bca"){
+    jack<-do.call(rbind,lapply(.aps_boot_jackknife(design),function(ii){
+      z<-tryCatch(replicate_idx(ii),error=function(e)NULL)
+      if(is.null(z))return(NULL)
+      z$jack<-1L;z
+    }))
+  }
   key<-interaction(boot$sample_id,boot$nutrient,drop=TRUE,lex.order=TRUE)
   sp<-split(seq_len(nrow(boot)),key)
   ints<-lapply(sp,function(ii){
     z<-boot[ii,,drop=FALSE];v<-z$index
+    est<-point$index[point$sample_id==z$sample_id[1] &
+                     point$nutrient==z$nutrient[1]]
+    est<-if(length(est))est[1] else NA_real_
+    jv<-if(is.null(jack))NULL else
+      jack$index[jack$sample_id==z$sample_id[1] &
+                 jack$nutrient==z$nutrient[1]]
+    iv<-.aps_interval(v,est,conf,interval_method,jack=jv)
     data.frame(sample_id=z$sample_id[1],nutrient=z$nutrient[1],
-      mean=mean(v,na.rm=TRUE),sd=stats::sd(v,na.rm=TRUE),
-      lower=unname(stats::quantile(v,alpha,na.rm=TRUE)),
-      upper=unname(stats::quantile(v,1-alpha,na.rm=TRUE)),
+      estimate=est,mean=mean(v,na.rm=TRUE),sd=stats::sd(v,na.rm=TRUE),
+      mcse_mean=stats::sd(v,na.rm=TRUE)/sqrt(sum(is.finite(v))),
+      lower=iv$lower,upper=iv$upper,n_boot=sum(is.finite(v)),
+      interval_method=iv$method_used,
       stringsAsFactors=FALSE)
   })
   ints<-do.call(rbind,ints);rownames(ints)<-NULL
@@ -360,7 +412,8 @@ aps_dris_bootstrap <- function(norms,newdata,id=NULL,
   rp<-do.call(rbind,rp);rownames(rp)<-NULL
   AgriDRISBootstrap(
     intervals=ints,rank_probability=rp,B=B,method=method,
-    metadata=list(created_at=.aps_timestamp(),conf=conf,seed=seed,
-      warning="Bootstrap reflects reference-sample uncertainty, not all sources of agronomic uncertainty.")
+    metadata=c(list(created_at=.aps_timestamp()),
+      .aps_boot_meta(design,interval_method,B,conf,seed,n_failed),
+      list(warning="Bootstrap reflects reference-sample uncertainty, not all sources of agronomic uncertainty."))
   )
 }

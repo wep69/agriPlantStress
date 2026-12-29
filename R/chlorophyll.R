@@ -128,6 +128,10 @@ aps_clorofilog <- function(x, total = "ICF_total", chlorophyll_a = NULL,
       c("falker_clorofilog_cfl1030","falker_clorofilog_cfl2060")) {
     cli::cli_abort("{.arg instrument} is not registered as a Falker clorofiLOG profile.")
   }
+  profile_model <- if (identical(instrument@profile, "falker_clorofilog_cfl1030")) "CFL1030" else "CFL2060"
+  if (!identical(profile_model, model)) {
+    cli::cli_abort("Instrument profile {.val {instrument@profile}} does not match {.arg model} {.val {model}}.")
+  }
   values <- total
   indices <- "ICF_total"
   if (!is.null(chlorophyll_a)) {
@@ -150,16 +154,18 @@ aps_clorofilog <- function(x, total = "ICF_total", chlorophyll_a = NULL,
   out
 }
 
-.aps_detect_column <- function(nms, aliases) {
-  norm <- function(z) {
-    z <- iconv(z, from = "", to = "ASCII//TRANSLIT")
-    tolower(gsub("[^a-z0-9]+", "", z))
-  }
-  nn <- norm(nms)
-  aa <- norm(aliases)
-  hit <- match(aa, nn, nomatch = 0L)
-  hit <- hit[hit > 0L]
+.aps_detect_column <- function(nms, aliases, field = "column") {
+  nn <- .aps_norm_colname(nms)
+  aa <- unique(.aps_norm_colname(aliases))
+  aa <- aa[nzchar(aa)]
+  hit <- which(nn %in% aa)
   if (!length(hit)) return(NULL)
+  if (length(hit) > 1L) {
+    cli::cli_abort(c(
+      "Ambiguous columns for {.field {field}}: {paste(nms[hit], collapse = ', ')}.",
+      "i" = "Supply {.arg mapping} explicitly to choose the source column."
+    ))
+  }
   nms[hit[[1L]]]
 }
 
@@ -195,8 +201,15 @@ aps_read_clorofilog <- function(path, model = c("CFL2060", "CFL1030"),
     if (length(miss)) {
       cli::cli_abort("Mapped source columns are missing: {paste(miss, collapse = ', ')}.")
     }
+    if (anyDuplicated(unname(mapping))) {
+      cli::cli_abort("Each source column may be mapped to only one canonical field.")
+    }
     for (nm in names(mapping)) {
-      names(d)[names(d) == mapping[[nm]]] <- nm
+      src <- mapping[[nm]]
+      if (src != nm && nm %in% names(d)) {
+        cli::cli_abort("Renaming {.field {src}} to {.field {nm}} would collide with an existing column.")
+      }
+      names(d)[names(d) == src] <- nm
     }
   } else {
     aliases <- list(
@@ -209,8 +222,13 @@ aps_read_clorofilog <- function(path, model = c("CFL2060", "CFL1030"),
       timestamp = c("timestamp","date time","data hora","DateTime")
     )
     for (nm in names(aliases)) {
-      src <- .aps_detect_column(names(d), aliases[[nm]])
-      if (!is.null(src) && src != nm) names(d)[names(d) == src] <- nm
+      src <- .aps_detect_column(names(d), aliases[[nm]], field = nm)
+      if (!is.null(src) && src != nm) {
+        if (nm %in% names(d)) {
+          cli::cli_abort("Detected {.field {src}} for {.field {nm}}, but {.field {nm}} already exists; supply {.arg mapping}.")
+        }
+        names(d)[names(d) == src] <- nm
+      }
     }
   }
 

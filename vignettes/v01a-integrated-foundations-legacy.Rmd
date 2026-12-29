@@ -358,6 +358,9 @@ The generic importer is intentionally conservative. It handles common tabular
 formats, applies explicit column mappings, records an MD5 hash, and returns an
 instrument-linked measurement.
 
+
+> Not executed: this chunk reads a file exported by the instrument; replace the path with your own export to run it.
+
 ```{r import-example, eval=FALSE}
 imported <- aps_import(
   "spad_export.csv",

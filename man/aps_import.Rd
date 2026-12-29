@@ -13,4 +13,10 @@ aps_import(path, profile, instrument = NULL, mapping = NULL, ...)
 \item{...}{Reader arguments.}
 }
 \value{An \code{AgriMeasurement}.}
+\examples{
+f <- tempfile(fileext = ".csv")
+write.csv(data.frame(SPAD = c(30, 35)), f, row.names = FALSE)
+x <- aps_import(f, profile = "generic_spad")
+x@data
+}
 \keyword{methods}

@@ -31,4 +31,11 @@ aps_clorofilog(x, total = "ICF_total", chlorophyll_a = NULL,
 }
 \value{An \code{AgriChlorophyll}.}
 \details{ICF and SPAD are dimensionless optical indices. They must not be interpreted as absolute pigment or nutrient concentration without study-specific calibration.}
+\examples{
+aps_spad(data.frame(SPAD = c(30, 35)))
+aps_clorofilog(data.frame(ICF_total = c(40, 41), ICF_a = c(25, 26),
+                          ICF_b = c(15, 15)))
+aps_chlorophyll(data.frame(index = c(0.5, 0.6)), value = "index",
+                index = "custom")
+}
 \keyword{methods}

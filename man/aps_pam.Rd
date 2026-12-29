@@ -36,4 +36,15 @@ aps_etr(x, PAR = NULL, absorptance = NULL, psii_fraction = NULL)
 }
 \value{An \code{AgriPAM} or numeric parameter vector.}
 \details{ETR never silently assumes absorptance or a 0.5 PSII fraction. qP and qL are retained as distinct quantities.}
+\examples{
+d <- head(aps_demo_data("pam"), 3)
+x <- aps_pam(d, PAR = "PAR", absorptance = 0.84, psii_fraction = 0.5)
+x@data[, c("FvFm", "PhiPSII", "NPQ", "ETR")]
+aps_fvfm(x)
+aps_yii(x)
+aps_npq(x)
+aps_qp(x)
+aps_ql(x)
+aps_etr(x)
+}
 \keyword{methods}

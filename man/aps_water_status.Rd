@@ -19,4 +19,11 @@ aps_water_qc(x, action = c("flag","error"))
 \item{action}{Flag/error.}
 }
 \value{AgriWaterStatus or aps_qc.}
+\examples{
+w <- aps_water_status(psi = c(-0.4, -1.2), rwc = c(92, 78),
+                      gs = c(0.25, 0.08), E = c(4, 1.5),
+                      VPD = c(1.2, 2.0), Tleaf = c(27, 31))
+w@data
+aps_water_qc(w)
+}
 \keyword{methods}

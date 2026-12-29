@@ -15,4 +15,10 @@ aps_protocol(instrument, protocol_id, settings = list(), adaptation = NULL,
 \item{metadata}{Additional metadata.}
 }
 \value{An \code{AgriProtocol}.}
+\examples{
+inst <- aps_instrument("pam_fluorometer", profile = "generic_pam")
+prot <- aps_protocol(inst, protocol_id = "pam_01",
+                     settings = list(dark_adapt_min = 30))
+prot@settings
+}
 \keyword{methods}

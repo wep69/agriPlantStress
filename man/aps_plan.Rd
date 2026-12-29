@@ -16,4 +16,13 @@ aps_plan(question, outcomes, predictors = character(), design,
 \item{notes}{Optional notes.}
 }
 \value{An \code{AgriPlantPlan}.}
+\examples{
+design <- aps_design("RCBD", c("control", "salinity"),
+                     blocks = "block", subjects = "plant_id",
+                     experimental_unit = "plant_id")
+plan <- aps_plan(question = "Does salinity reduce PSII efficiency?",
+                 outcomes = "FvFm", predictors = "treatment",
+                 design = design)
+plan@question
+}
 \keyword{methods}

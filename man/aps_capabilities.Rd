@@ -5,8 +5,8 @@
 \usage{
 aps_capabilities()
 }
-\arguments{
-
-}
 \value{A data frame.}
+\examples{
+head(aps_capabilities())
+}
 \keyword{methods}

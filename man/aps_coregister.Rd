@@ -14,4 +14,10 @@ aps_coregister(thermal, rgb, method = c("identity","manual"), transform = NULL, 
 }
 \value{AgriThermalRGB.}
 \details{Automatic computer-vision registration is deliberately deferred. Manual transforms are stored but not silently applied.}
+\examples{
+thermal <- aps_thermal(matrix(28, 10, 12))
+rgb <- aps_rgb(array(0.5, dim = c(10, 12, 3)))
+pair <- aps_coregister(thermal, rgb, method = "identity")
+pair@registration
+}
 \keyword{methods}

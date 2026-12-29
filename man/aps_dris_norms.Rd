@@ -20,4 +20,11 @@ aps_dris_norms(x, nutrients = NULL, yield = NULL, reference = NULL,
 }
 \value{AgriDRISNorms.}
 \details{Norm validity is local to crop, tissue, stage, analytical method and reference population; external validation is mandatory for advisory use.}
+\examples{
+set.seed(1)
+d <- data.frame(yield = rnorm(40, 5, 1), N = rnorm(40, 3, 0.3),
+                P = rnorm(40, 0.3, 0.05), K = rnorm(40, 2, 0.3))
+norms <- aps_dris_norms(d, c("N", "P", "K"), yield = "yield")
+norms@norms
+}
 \keyword{methods}

@@ -2,7 +2,7 @@
 
 .aps_pkg_version <- function() {
   tryCatch(as.character(utils::packageVersion("agriPlantStress")),
-           error = function(e) "0.1.0")
+           error = function(e) "unknown")
 }
 
 .aps_scalar_chr <- function(x, arg, allow_empty = FALSE) {
@@ -166,4 +166,46 @@
     cli::cli_abort("{.arg {arg}} must be a column name or have one value per row.")
   }
   x
+}
+
+# Seed locally without disturbing the caller's RNG stream. Returns a restore
+# function; callers register it with on.exit().
+.aps_seed_guard <- function(seed) {
+  had <- exists(".Random.seed", envir = .GlobalEnv, inherits = FALSE)
+  old <- if (had) get(".Random.seed", envir = .GlobalEnv) else NULL
+  set.seed(seed)
+  function() {
+    if (had) {
+      assign(".Random.seed", old, envir = .GlobalEnv)
+    } else if (exists(".Random.seed", envir = .GlobalEnv, inherits = FALSE)) {
+      rm(".Random.seed", envir = .GlobalEnv)
+    }
+    invisible(NULL)
+  }
+}
+
+.aps_check_conf <- function(conf) {
+  if (length(conf) != 1L || !is.finite(conf) || conf <= 0 || conf >= 1) {
+    cli::cli_abort("{.arg conf} must be a single number in (0, 1).")
+  }
+  invisible(conf)
+}
+
+.aps_check_unique_ids <- function(ids, arg = "id") {
+  if (anyNA(ids)) cli::cli_abort("{.arg {arg}} must not contain missing values.")
+  if (anyDuplicated(ids)) {
+    cli::cli_abort(c(
+      "{.arg {arg}} must identify one row per sample; duplicated identifiers would merge distinct samples.",
+      "i" = "Make identifiers unique (e.g. include block/date) before diagnosis."
+    ))
+  }
+  invisible(TRUE)
+}
+
+# Case-insensitive column-name normalization: lowercase BEFORE stripping
+# non-alphanumerics, so "TOTAL"/"E"/"VPD" do not collapse to "".
+.aps_norm_colname <- function(z) {
+  z <- iconv(z, from = "", to = "ASCII//TRANSLIT")
+  z[is.na(z)] <- ""
+  gsub("[^a-z0-9]+", "", tolower(z))
 }

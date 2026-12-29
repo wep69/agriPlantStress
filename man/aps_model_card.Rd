@@ -20,4 +20,14 @@ aps_write_model_card(x, path)
 \item{path}{Markdown path.}
 }
 \value{AgriModelCard or path.}
+\examples{
+set.seed(1)
+d <- data.frame(y = rnorm(30), x = rnorm(30))
+m <- aps_train(d, "y", "x", task = "regression", engine = "lm")
+card <- aps_model_card(m, intended_use = "research and teaching")
+card@table
+f <- tempfile(fileext = ".md")
+aps_write_model_card(card, f)
+file.exists(f)
+}
 \keyword{methods}

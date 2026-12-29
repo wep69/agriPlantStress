@@ -185,7 +185,7 @@ The package does not prescribe a universal cutoff.
 A single reference sample can produce deceptively deterministic rankings.
 Version 0.6.0 can bootstrap the reference population:
 
-```{r eval=FALSE}
+```{r}
 bt <- aps_dris_bootstrap(
   norms,
   d[1:5,],

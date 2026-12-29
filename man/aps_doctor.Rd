@@ -11,4 +11,7 @@ aps_doctor(backends = TRUE, instruments = TRUE, optional = TRUE)
 \item{optional}{Check optional packages.}
 }
 \value{An object of class \code{aps_doctor}.}
+\examples{
+aps_doctor(backends = FALSE, instruments = TRUE, optional = FALSE)
+}
 \keyword{methods}

@@ -36,4 +36,19 @@ aps_as_hyperSpec(x)
 }
 \value{AgriSpectrum, aps_qc, or hyperSpec.}
 \details{Savitzky-Golay requires optional prospectr; hyperSpec conversion requires optional hyperSpec.}
+\examples{
+d <- aps_demo_data("spectra")
+d <- d[d$sample_id \%in\% unique(d$sample_id)[1:2], ]
+x <- aps_spectrum(d, id = "sample_id")
+dim(x@spectra)
+aps_spectral_qc(x)
+snv <- aps_spectral_preprocess(x, method = "snv")
+dim(snv@spectra)
+rs <- aps_spectral_resample(x, wavelengths = seq(450, 900, by = 50))
+rs@wavelengths
+## Optional hyperSpec backend (Suggests):
+if (requireNamespace("hyperSpec", quietly = TRUE)) {
+  aps_as_hyperSpec(x)
+}
+}
 \keyword{methods}

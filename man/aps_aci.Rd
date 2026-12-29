@@ -14,4 +14,12 @@ aps_aci(x, group = NULL, backend = c("descriptive","plantecophys","photosynthesi
 }
 \value{AgriACi.}
 \details{Descriptive slopes are never relabelled Vcmax/Jmax.}
+\examples{
+d <- aps_demo_data("aci")
+d <- d[d$curve_id == d$curve_id[1], ]
+x <- aps_irga(d, A = "A", gs = "gs", E = "E", Ci = "Ci", Ca = "Ca",
+              Tleaf = "Tleaf", PPFD = "PPFD")
+fit <- aps_aci(x)
+fit@parameters
+}
 \keyword{methods}

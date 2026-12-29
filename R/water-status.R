@@ -3,7 +3,8 @@
 #' Construct porometer measurements
 #' @export
 aps_porometer <- function(x,gs="gs",E=NULL,VPD=NULL,Tleaf=NULL,instrument=NULL,protocol=NULL,
-                          units="mol H2O m-2 s-1") {
+                          units=c("mol H2O m-2 s-1","mmol H2O m-2 s-1")) {
+  units<-match.arg(units)
   if(S7::S7_inherits(x,AgriMeasurement)){d<-x@data;if(is.null(instrument))instrument<-x@instrument;if(is.null(protocol))protocol<-x@protocol}
   else if(is.data.frame(x))d<-x else cli::cli_abort("{.arg x} must be data.frame or AgriMeasurement.")
   d<-as.data.frame(d,stringsAsFactors=FALSE)
@@ -11,7 +12,8 @@ aps_porometer <- function(x,gs="gs",E=NULL,VPD=NULL,Tleaf=NULL,instrument=NULL,p
   for(nm in c("E","VPD","Tleaf")){z<-get(nm);if(!is.null(z)){if(is.character(z)&&length(z)==1L&&z%in%names(d))d[[nm]]<-as.numeric(d[[z]])else if(length(z)==1L)d[[nm]]<-rep(as.numeric(z),nrow(d))else if(length(z)==nrow(d))d[[nm]]<-as.numeric(z)else cli::cli_abort("Invalid {.field {nm}} input.")}}
   if(!is.null(instrument)){S7::check_is_S7(instrument,AgriInstrument,arg="instrument");if(instrument@type!="porometer")cli::cli_abort("{.arg instrument} must be a porometer.")}
   if(!is.null(protocol))S7::check_is_S7(protocol,AgriProtocol,arg="protocol")
-  AgriPorometry(data=d,instrument=instrument,protocol=protocol,conductance_column="gs",units=units,
+  if(identical(units,"mmol H2O m-2 s-1"))d$gs<-d$gs/1000
+  AgriPorometry(data=d,instrument=instrument,protocol=protocol,conductance_column="gs",units="mol H2O m-2 s-1",
                 provenance=.aps_provenance(source="porometry"),
                 metadata=list(created_at=.aps_timestamp(),caution="Conductance depends on leaf/environment/protocol and stomatal kinetics."))
 }
@@ -20,13 +22,17 @@ aps_porometer <- function(x,gs="gs",E=NULL,VPD=NULL,Tleaf=NULL,instrument=NULL,p
 #' @export
 aps_pressure_chamber <- function(x,psi,tissue=c("leaf","stem"),
                                  input=c("negative_water_potential","positive_balancing_pressure"),
+                                 unit=c("MPa","bar","kPa"),
                                  bagged=NULL,excision_delay_s=NULL,instrument=NULL,protocol=NULL) {
-  tissue<-match.arg(tissue);input<-match.arg(input)
+  tissue<-match.arg(tissue);input<-match.arg(input);unit<-match.arg(unit)
   if(S7::S7_inherits(x,AgriMeasurement)){d<-x@data;if(is.null(instrument))instrument<-x@instrument;if(is.null(protocol))protocol<-x@protocol}
   else if(is.data.frame(x))d<-x else cli::cli_abort("{.arg x} must be data.frame or AgriMeasurement.")
   d<-as.data.frame(d,stringsAsFactors=FALSE)
   val<-if(is.character(psi)&&length(psi)==1L&&psi%in%names(d))as.numeric(d[[psi]])else as.numeric(psi)
   if(length(val)==1L)val<-rep(val,nrow(d));if(length(val)!=nrow(d))cli::cli_abort("{.arg psi} must be scalar, column, or one value per row.")
+  val<-val*switch(unit,MPa=1,bar=0.1,kPa=0.001)
+  if(input=="positive_balancing_pressure"&&any(val<0,na.rm=TRUE))
+    cli::cli_warn("Negative values supplied as positive balancing pressure; sign was corrected with abs().")
   d$psi_MPa<-if(input=="positive_balancing_pressure")-abs(val)else val
   if(input=="negative_water_potential"&&any(d$psi_MPa>0,na.rm=TRUE))cli::cli_warn("Positive values were supplied under the negative-water-potential convention.")
   if(!is.null(bagged)){if(length(bagged)==1L)bagged<-rep(as.logical(bagged),nrow(d));if(length(bagged)!=nrow(d))cli::cli_abort("{.arg bagged} length mismatch.");d$bagged<-as.logical(bagged)}
@@ -43,7 +49,10 @@ aps_pressure_chamber <- function(x,psi,tissue=c("leaf","stem"),
 #' @export
 aps_rwc <- function(fresh,turgid,dry,percent=TRUE) {
   fresh<-as.numeric(fresh);turgid<-as.numeric(turgid);dry<-as.numeric(dry)
-  n<-max(length(fresh),length(turgid),length(dry));fresh<-rep(fresh,length.out=n);turgid<-rep(turgid,length.out=n);dry<-rep(dry,length.out=n)
+  lens<-c(length(fresh),length(turgid),length(dry));n<-max(lens)
+  if(any(lens!=1L&lens!=n))
+    cli::cli_abort("fresh, turgid and dry must be scalars or have a common length; recycling is not performed.")
+  fresh<-rep(fresh,length.out=n);turgid<-rep(turgid,length.out=n);dry<-rep(dry,length.out=n)
   den<-turgid-dry;bad<-!is.finite(den)|den<=0;out<-(fresh-dry)/den;out[bad]<-NA_real_
   if(any(fresh>turgid,na.rm=TRUE))cli::cli_warn("Some fresh masses exceed turgid masses.")
   if(any(fresh<dry,na.rm=TRUE))cli::cli_warn("Some fresh masses are below dry masses.")

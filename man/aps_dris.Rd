@@ -26,4 +26,17 @@ aps_dris_status(x, balanced_band = 0)
 }
 \value{AgriDRIS or data frame.}
 \details{Negative indices are relative imbalances within the selected DRIS system; they do not by themselves demonstrate fertilizer response.}
+\examples{
+set.seed(1)
+d <- data.frame(sample_id = 1:40, yield = rnorm(40, 5, 1),
+                N = rnorm(40, 3, 0.3), P = rnorm(40, 0.3, 0.05),
+                K = rnorm(40, 2, 0.3))
+norms <- aps_dris_norms(d, c("N", "P", "K"), yield = "yield")
+z <- aps_dris(d[1:3, ], norms, id = "sample_id")
+z@indices
+head(aps_dris_functions(d[1:3, ], norms, id = "sample_id"))
+aps_dris_nbi(z)
+aps_dris_rank(z)
+aps_dris_status(z)
+}
 \keyword{methods}

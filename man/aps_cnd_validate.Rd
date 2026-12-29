@@ -18,4 +18,15 @@ aps_compare_compositions(x, tolerance = 1e-10)
 \item{scale.}{PCA scaling.}
 }
 \value{aps_qc, aps_cnd_pca list, or validation data frame.}
+\examples{
+d <- data.frame(N = c(3, 2.8, 3.2), P = c(0.3, 0.25, 0.35),
+                K = c(2, 1.8, 2.2))
+comp <- aps_cnd_composition(d, nutrients = c("N", "P", "K"), units = "\%")
+aps_cnd_validate(comp)
+aps_cnd_pca(comp)
+## Optional compositions backend (Suggests):
+if (requireNamespace("compositions", quietly = TRUE)) {
+  aps_compare_compositions(comp)
+}
+}
 \keyword{methods}

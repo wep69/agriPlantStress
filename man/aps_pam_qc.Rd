@@ -13,4 +13,9 @@ aps_pam_qc(x, dark_adapt_min = NULL, check_ranges = TRUE,
 \item{action}{Flag or stop.}
 }
 \value{An \code{aps_qc}.}
+\examples{
+d <- head(aps_demo_data("pam"), 5)
+x <- aps_pam(d, PAR = "PAR", absorptance = 0.84, psii_fraction = 0.5)
+aps_pam_qc(x, dark_adapt_min = 30)
+}
 \keyword{methods}

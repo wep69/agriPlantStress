@@ -1,7 +1,7 @@
 Package: agriPlantStress
 Type: Package
 Title: Integrated Physiological, Nutritional and Sensor-Based Diagnosis of Crop Stress
-Version: 1.0.0
+Version: 1.1.0
 Authors@R: c(
     person("Walter Esfrain", "Pereira",
            email = "walterufpb@yahoo.com.br",
@@ -36,8 +36,12 @@ Depends:
 Imports:
     S7 (>= 0.2.2),
     cli (>= 3.6.0),
-    methods
+    ggplot2 (>= 4.0.5),
+    methods,
+    tibble,
+    tinytable
 Suggests:
+    brms,
     yardstick,
     DALEX,
     torch,
@@ -58,7 +62,6 @@ Suggests:
     testthat (>= 3.2.0),
     readxl,
     units,
-    tibble,
     waldo,
     covr
 VignetteBuilder: knitr

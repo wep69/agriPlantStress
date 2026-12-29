@@ -134,6 +134,9 @@ aps_qc(m)
 Export layouts can differ by model, software generation and locale. The importer
 therefore uses conservative aliases and supports an explicit mapping.
 
+
+> Not executed: this chunk reads a file exported by the instrument; replace the path with your own export to run it.
+
 ```{r, eval=FALSE}
 real <- aps_read_clorofilog(
   "Falker_export.csv",

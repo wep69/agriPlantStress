@@ -1,11 +1,12 @@
 test_that("OJIP QC detects incomplete timing and impossible step order", {
-  d <- data.frame(sample_id=rep("x",4),
-                  time_us=c(100,300,2000,30000),
-                  fluorescence=c(500,450,700,900))
+  d <- data.frame(sample_id=rep(c("late","bad"),each=4),
+                  time_us=rep(c(1000,300,2000,30000),2),
+                  fluorescence=c(500,450,700,900, 500,450,700,900))
+  d$time_us[d$sample_id=="bad"] <- c(20,300,2000,30000)
   x <- aps_ojip(d)
   q <- aps_ojip_qc(x)
-  expect_true(q$flags$insufficient_O_coverage)
-  expect_true(q$flags$step_order_violation)
+  expect_true(q$flags$insufficient_O_coverage[q$flags$sample_id=="late"])
+  expect_true(q$flags$step_order_violation[q$flags$sample_id=="bad"])
 })
 
 test_that("wave-ready representation uses a common log-time grid", {

@@ -129,8 +129,8 @@ card@table
 A model card records task, engine, predictors, split strategy, intended use and
 limitations.
 
-```{r eval=FALSE}
-aps_write_model_card(card,"MODEL_CARD.md")
+```{r}
+aps_write_model_card(card,file.path(tempdir(),"MODEL_CARD.md"))
 ```
 
 # What 0.9.0 does not claim

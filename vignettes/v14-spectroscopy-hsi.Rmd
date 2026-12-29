@@ -94,7 +94,7 @@ hidx <- aps_demo_data("hsi_index")
 hidx
 ```
 
-```{r eval=FALSE}
+```{r}
 root <- aps_demo_path("hsi")
 i <- 1
 mask <- as.matrix(read.csv(gzfile(file.path(root,hidx$mask_file[i])),
@@ -111,7 +111,7 @@ well-defined ENVI numeric types. Proprietary camera raw files are not decoded.
 
 # ROI mean spectrum
 
-```{r eval=FALSE}
+```{r}
 roi <- aps_hsi_spectrum(hsi)
 ```
 
@@ -120,7 +120,7 @@ pixels inside a mask before treatment-level inference.
 
 # HSI index maps
 
-```{r eval=FALSE}
+```{r}
 maps <- aps_indices(hsi,c("NDVI","NDRE","PRI"))
 ```
 

@@ -15,4 +15,8 @@ aps_data(data, design = NULL, instruments = NULL, units = NULL,
 \item{key}{Columns forming a unique observation key.}
 }
 \value{An \code{AgriPlantData}.}
+\examples{
+x <- aps_data(data.frame(id = 1:3, SPAD = c(30, 32, 28)), key = "id")
+x@data
+}
 \keyword{methods}

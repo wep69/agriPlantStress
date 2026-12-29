@@ -13,4 +13,12 @@ aps_ojip_qc(x, require_k = TRUE, require_i = TRUE,
 \item{action}{Flag or stop.}
 }
 \value{An \code{aps_qc}.}
+\examples{
+d <- aps_demo_data("ojip")
+d <- d[d$sample_id == d$sample_id[1], ]
+names(d)[names(d) == "fluorescence_a.u."] <- "fluorescence"
+x <- aps_ojip(d, time = "time_us", fluorescence = "fluorescence",
+              id = "sample_id")
+aps_ojip_qc(x)
+}
 \keyword{methods}

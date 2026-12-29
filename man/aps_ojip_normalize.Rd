@@ -12,4 +12,12 @@ aps_ojip_normalize(x, basis = c("OP", "OJ", "OI", "JP"),
 \item{extraction}{Step extraction method.}
 }
 \value{A long data frame.}
+\examples{
+d <- aps_demo_data("ojip")
+d <- d[d$sample_id == d$sample_id[1], ]
+names(d)[names(d) == "fluorescence_a.u."] <- "fluorescence"
+x <- aps_ojip(d, time = "time_us", fluorescence = "fluorescence",
+              id = "sample_id")
+head(aps_ojip_normalize(x, basis = "OP"))
+}
 \keyword{methods}

@@ -1048,6 +1048,7 @@ AgriConformal <- S7::new_class(
     scores = S7::class_double,
     quantile = S7::class_double,
     classes = S7::class_character,
+    group_quantiles = S7::new_property(S7::class_any, default = NULL),
     metadata = S7::class_list
   ),
   validator = function(self) {
@@ -1107,3 +1108,41 @@ AgriMultiTask <- S7::new_class(
     if (length(issues)) issues else NULL
   }
 )
+
+
+AgriCNDBayes <- S7::new_class(
+  "AgriCNDBayes", package = "agriPlantStress",
+  properties = list(summary = S7::class_any, diagnostics = S7::class_any,
+                    rank_probability = S7::class_any,
+                    metadata = S7::class_list),
+  validator = function(self) {
+    issues <- character()
+    if (!is.data.frame(self@summary)) issues <- c(issues, "@summary must be a data.frame")
+    if (!is.data.frame(self@diagnostics)) issues <- c(issues, "@diagnostics must be a data.frame")
+    if (!is.data.frame(self@rank_probability)) issues <- c(issues, "@rank_probability must be a data.frame")
+    if (length(issues)) issues else NULL
+  })
+
+AgriCWT <- S7::new_class(
+  "AgriCWT", package = "agriPlantStress",
+  properties = list(power = S7::class_any, features = S7::class_any,
+                    wavelengths = S7::class_double, scales = S7::class_double,
+                    mother = S7::class_character, metadata = S7::class_list),
+  validator = function(self) {
+    issues <- character()
+    if (!is.array(self@power) || length(dim(self@power)) != 3L)
+      issues <- c(issues, "@power must be a 3-D array (sample x scale x wavelength)")
+    if (!is.data.frame(self@features)) issues <- c(issues, "@features must be a data.frame")
+    if (length(issues)) issues else NULL
+  })
+
+AgriSPASelection <- S7::new_class(
+  "AgriSPASelection", package = "agriPlantStress",
+  properties = list(selection = S7::class_any, cv_results = S7::class_any,
+                    metadata = S7::class_list),
+  validator = function(self) {
+    issues <- character()
+    if (!is.data.frame(self@selection)) issues <- c(issues, "@selection must be a data.frame")
+    if (!is.data.frame(self@cv_results)) issues <- c(issues, "@cv_results must be a data.frame")
+    if (length(issues)) issues else NULL
+  })

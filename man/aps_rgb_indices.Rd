@@ -21,4 +21,12 @@ aps_rgb_traits(x, mask = NULL, symptom_rule = c("red_yellow","none"))
 }
 \value{List, logical matrix, or trait data frame.}
 \details{These color rules are descriptive features, not validated nutrient- or disease-diagnosis algorithms.}
+\examples{
+img <- array(0.4, dim = c(10, 12, 3))
+img[, , 2] <- 0.8
+x <- aps_rgb(img)
+aps_rgb_indices(x)
+mask <- aps_rgb_segment(x)
+aps_rgb_traits(x, mask = mask)
+}
 \keyword{methods}

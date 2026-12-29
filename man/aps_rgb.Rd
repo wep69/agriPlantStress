@@ -16,4 +16,15 @@ aps_read_rgb(path, instrument = NULL, protocol = NULL)
 \item{path}{PNG file.}
 }
 \value{AgriRGB.}
+\examples{
+img <- array(0.5, dim = c(10, 12, 3))
+img[, , 2] <- 0.8
+x <- aps_rgb(img)
+dim(x@image)
+## Reading PNG files uses the optional png backend (Suggests):
+if (requireNamespace("png", quietly = TRUE)) {
+  demo <- aps_read_rgb(file.path(aps_demo_path("rgb"), "leaf_control.png"))
+  dim(demo@image)
+}
+}
 \keyword{methods}
